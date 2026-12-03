@@ -1,0 +1,1 @@
+{"search_origin":null,"selected_provider":null,"selected_slot":null,"selection":"maximum eligible paired L2 speedup across both enrolled model families; identity if none","sha256":"83806f1e3becd57fa06eca447f68429c502ef3bf4fbd46d2d1434bbbdb6f44ec","spec":{"edits":[],"knobs":{"chunks":"1680,1680,1680,1680,1680,1600","hostbuf":"thp","read_threads":2,"wake":"spin"}}}

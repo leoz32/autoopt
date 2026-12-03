@@ -1,0 +1,277 @@
+"""Local provider registry, public status and JSON-only inference transports."""
+import fcntl
+import json
+import os
+from pathlib import Path
+import re
+import shlex
+import shutil
+import subprocess
+import tempfile
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+from .schemas import ROOT, save
+
+CONFIG = ROOT / ".local_providers.json"
+DEFAULTS = {
+    "codex_cli": ("", "", "OPENAI_API_KEY"),
+    "claude_code": ("", "", "ANTHROPIC_API_KEY"),
+    "deepseek_r1": ("https://api.deepseek.com/v1", "deepseek-reasoner", "DEEPSEEK_API_KEY"),
+    "deepseek": ("https://api.deepseek.com/v1", "deepseek-chat", "DEEPSEEK_API_KEY"),
+    "openai": ("https://api.openai.com/v1", "gpt-4.1", "OPENAI_API_KEY"),
+    "gemini": ("https://generativelanguage.googleapis.com/v1beta", "gemini-2.5-flash", "GEMINI_API_KEY"),
+    "openai_compatible": ("http://127.0.0.1:11434/v1", "", "AUTOOPT_COMPATIBLE_KEY"),
+}
+CLIS = {"codex_cli", "claude_code"}
+ROLES = ("planner", "coder")
+
+
+def read_config():
+    return json.loads(CONFIG.read_text()) if CONFIG.exists() else {"providers": {}, "roles": {}}
+
+
+def executable(ident):
+    if ident == "codex_cli":
+        return shutil.which("codex")
+    if ident == "claude_code":
+        path = shutil.which("claude")
+        if path:
+            return path
+        alias = shutil.which("cc")
+        if alias:
+            try:
+                version = subprocess.run([alias, "--version"], capture_output=True, text=True, timeout=2)
+                if "claude" in version.stdout.lower():
+                    return alias
+            except (OSError, subprocess.TimeoutExpired):
+                pass
+    return None
+
+
+def config(ident):
+    url, model, env = DEFAULTS[ident]
+    model=os.environ.get({"openai":"AUTOOPT_OPENAI_MODEL","gemini":"AUTOOPT_GEMINI_MODEL"}.get(ident,"AUTOOPT_"+ident.upper()+"_MODEL"),model)
+    item = {"base_url": url, "model": model, "timeout_s": 90 if ident in ("codex_cli","deepseek_r1") else (45 if ident=="deepseek" else 60), "temperature": 0.2,
+            "reasoning": "", "args_template": "", **read_config()["providers"].get(ident, {})}
+    # A key associated with one service never follows a change of host.
+    same_host=urllib.parse.urlsplit(item["base_url"]).netloc==urllib.parse.urlsplit(url).netloc
+    item["api_key"] = item.get("api_key") or (os.environ.get(env, "") if same_host else "")
+    return item
+
+
+def status(ident):
+    cfg = config(ident)
+    has_key = bool(cfg.pop("api_key"))
+    path = executable(ident) if ident in CLIS else None
+    marker = False
+    if ident == "codex_cli":
+        marker = (Path(os.environ.get("CODEX_HOME", Path.home()/".codex"))/"auth.json").is_file()
+    if ident == "claude_code":
+        marker = (Path.home()/".claude/.credentials.json").is_file() or bool(os.getenv("CLAUDE_CODE_OAUTH_TOKEN"))
+        if path and not marker and not has_key:
+            try:
+                proc = subprocess.run([path, "auth", "status", "--json"], capture_output=True, timeout=2)
+                marker = proc.returncode == 0 and json.loads(proc.stdout).get("loggedIn") is True
+            except (ValueError, OSError, subprocess.TimeoutExpired):
+                pass
+    ready = bool(path and (has_key or marker)) if ident in CLIS else bool(cfg["model"] and (has_key or ident=="openai_compatible"))
+    return {**cfg,"id":ident,"available":ready,"executable":path,"has_key":has_key,
+            "credential_status":("credential_detected" if marker or has_key else "not_detected"),
+            "login_command":{"codex_cli":"codex login","claude_code":"claude auth login"}.get(ident)}
+
+
+def update(ident=None, values=None, *, roles=None):
+    lock = ROOT/"runs/.locks/providers-config.guard"
+    lock.parent.mkdir(parents=True,exist_ok=True)
+    with lock.open("a") as fp:
+        fcntl.flock(fp,fcntl.LOCK_EX)
+        data = read_config()
+        if roles is not None:
+            if set(roles)-set(ROLES) or any(v not in (*DEFAULTS,"synthesis") for v in roles.values()):
+                raise ValueError("invalid role binding")
+            data["roles"].update(roles)
+        else:
+            if ident not in DEFAULTS:
+                raise ValueError("unknown provider")
+            allowed = {"base_url","model","api_key","temperature","reasoning","timeout_s","args_template"}
+            if set(values)-allowed:
+                raise ValueError("unknown provider option")
+            cfg = dict(data["providers"].get(ident,{}))
+            for k,v in values.items():
+                if k=="api_key" and not v:
+                    continue
+                if k not in ("timeout_s","temperature") and (not isinstance(v,str) or len(v)>4096):
+                    raise ValueError("invalid provider option")
+                cfg[k]=v
+            timeout=float(cfg.get("timeout_s",60)); temp=float(cfg.get("temperature",.2))
+            if not 0<timeout<=3600 or not 0<=temp<=2:
+                raise ValueError("invalid timeout or temperature")
+            url=cfg.get("base_url")
+            if url:
+                parts=urllib.parse.urlsplit(url)
+                if parts.scheme not in ("https","http") or not parts.hostname or parts.username or parts.password or parts.query or parts.fragment:
+                    raise ValueError("expected provider base URL without embedded credentials")
+                if parts.scheme=="http" and parts.hostname not in ("localhost","127.0.0.1","::1"):
+                    raise ValueError("remote providers require HTTPS")
+                old_url=data["providers"].get(ident,{}).get("base_url",DEFAULTS[ident][0])
+                if parts.netloc!=urllib.parse.urlsplit(old_url).netloc and not values.get("api_key"):
+                    cfg.pop("api_key",None)
+            if cfg.get("reasoning","") not in ("","minimal","low","medium","high","xhigh"):
+                raise ValueError("unsupported reasoning level")
+            data["providers"][ident]=cfg
+        save(CONFIG,data)  # save() atomically replaces using a 0600 NamedTemporaryFile.
+        CONFIG.chmod(0o600)
+
+
+def role(which):
+    bound = os.getenv("AUTOOPT_"+which.upper()+"_PROVIDER") or read_config()["roles"].get(which)
+    if bound:
+        if bound not in (*DEFAULTS,"synthesis","command"):
+            raise ValueError("unknown provider")
+        return bound if bound in ("synthesis","command") or status(bound)["available"] else "synthesis"
+    if os.getenv("AUTOOPT_LLM_CMD"):
+        return "command"
+    for ident in ("openai","gemini","deepseek"):
+        if os.getenv(DEFAULTS[ident][2]):
+            return ident
+    return "synthesis"
+
+
+class ResponseFormatError(ValueError):
+    def __init__(self,answer):
+        super().__init__("provider final response is not a JSON object")
+        self.answer=answer
+
+
+def extract(value):
+    if isinstance(value,dict):
+        if isinstance(value.get("result"),str) and value["result"].lstrip().startswith(("{","```")):
+            return extract(value["result"])
+        return value
+    if not isinstance(value,str):raise ResponseFormatError("")
+    content=value.strip()
+    match=re.fullmatch(r"\x60{3}(?:json)?\s*(.*?)\s*\x60{3}",content,re.S|re.I)
+    text=match[1] if match else content
+    try:
+        data=json.loads(text)
+    except json.JSONDecodeError:
+        # A single bounded formatting repair: extract a complete JSON object
+        # with a decoder (braces inside quoted source strings stay intact).
+        begin=text.find("{")
+        if begin<0:raise ResponseFormatError(text) from None
+        try:data,_=json.JSONDecoder().raw_decode(text,begin)
+        except json.JSONDecodeError:raise ResponseFormatError(text) from None
+    if not isinstance(data,dict):
+        raise ResponseFormatError(content)
+    return extract(data)
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self,*args):
+        raise ValueError("provider endpoint redirected")
+
+
+def _invoke(ident, request, timeout):
+    """Return only final structured output and transport metadata, never private reasoning."""
+    t=time.monotonic()
+    cfg=config(ident) if ident!="command" else {"model":"","timeout_s":timeout}
+    timeout=max(.05,min(float(timeout),float(cfg["timeout_s"])))
+    from .privacy import clean
+    safe_request=clean(request)
+    if isinstance(safe_request,dict) and ident=='deepseek_r1':
+        safe_request={**safe_request,'public_explanation':'Include a short public rationale citing a counter and a falsifiable prediction, alongside the requested JSON fields.'}
+    prompt=json.dumps(safe_request,ensure_ascii=False)
+    model=cfg["model"] or (os.getenv("AUTOOPT_CODEX_MODEL","") if ident=="codex_cli" else "")
+    if ident in CLIS or ident=="command":
+        with tempfile.TemporaryDirectory(prefix="autoopt-provider-") as d:
+            result=Path(d)/"reply"
+            template=cfg.get("args_template")
+            binary=executable(ident)
+            if ident=="command":
+                cmd=shlex.split(os.environ["AUTOOPT_LLM_CMD"])
+            elif not binary:
+                raise ValueError("CLI unavailable")
+            elif template:
+                cmd=[binary,*[v.replace("{model}",model).replace("{output}",str(result)).replace("{reasoning}",cfg["reasoning"]) for v in shlex.split(template)]]
+            elif ident=="codex_cli":
+                cmd=[binary,"exec","--ephemeral","--skip-git-repo-check","--sandbox","read-only","-o",str(result)]
+                if os.getenv("AUTOOPT_CODEX_ISOLATED")=="1":cmd+=["--ignore-user-config"]
+                if model: cmd+=["--model",model]
+                effort=cfg.get("reasoning") or os.getenv("AUTOOPT_CLI_REASONING","")
+                if effort:cmd+=["-c","model_reasoning_effort="+json.dumps(effort)]
+                cmd+=["-"]
+            else:
+                cmd=[binary,"-p","--output-format","json","--tools",""]
+                if model:cmd+=["--model",model]
+            with tempfile.TemporaryFile() as err:
+                proc=subprocess.run(cmd,input=prompt,text=True,capture_output=False,stdout=subprocess.PIPE,
+                                    stderr=err,cwd=d,timeout=timeout)
+            if proc.returncode:
+                raise RuntimeError(f"{ident} exited {proc.returncode}")
+            obj=extract(result.read_text() if result.exists() else proc.stdout)
+    else:
+        base=cfg["base_url"].rstrip("/"); key=cfg["api_key"]
+        headers={"Content-Type":"application/json"}
+        if ident=="gemini":
+            url=base+"/models/"+urllib.parse.quote(model,safe="")+":generateContent"
+            body={"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseMimeType":"application/json","temperature":cfg["temperature"]}}
+            headers["x-goog-api-key"]=key
+        else:
+            url=base if base.endswith("/chat/completions") else base+"/chat/completions"
+            body={"model":model,"messages":[{"role":"user","content":prompt}]}
+            if model!="deepseek-reasoner":
+                body.update(response_format={"type":"json_object"},temperature=cfg["temperature"])
+            if key:headers["Authorization"]="Bearer "+key
+        req=urllib.request.Request(url,data=json.dumps(body).encode(),headers=headers)
+        with urllib.request.build_opener(NoRedirect()).open(req,timeout=timeout) as response:
+            raw=json.load(response)
+        if ident=="gemini":
+            obj=extract("".join(part.get("text","") for part in raw["candidates"][0]["content"]["parts"] if not part.get("thought")))
+        else:
+            model=raw.get("model",model)
+            obj=extract(raw["choices"][0]["message"]["content"])
+    for forbidden in ("reasoning_content","thinking","chain_of_thought"):
+        obj.pop(forbidden,None)
+    meta={"provider":ident,"requested_model":cfg["model"] or model or "CLI default","model":model or "CLI default","latency_ms":round((time.monotonic()-t)*1000,1)}
+    if ident=="deepseek_r1" or model=="deepseek-reasoner":
+        h=obj.get('hypothesis','')
+        final_reason=obj.get('rationale') or (h.get('bottleneck','') if isinstance(h,dict) else h)
+        meta["reasoning_summary"]=str(final_reason or obj.get("decision",""))[:400]
+        meta["summary_source"]="public final decision"
+    return clean(obj),clean(meta)
+
+
+def invoke(ident, request, timeout=60):
+    start=time.monotonic()
+    limit=min(timeout,45 if ident=="deepseek" else 90 if ident in ("deepseek_r1","codex_cli") else timeout)
+    try:
+        return _invoke(ident,request,limit)
+    except ResponseFormatError as exc:
+        left=limit-(time.monotonic()-start)
+        if left<1:raise
+        obj,meta=_invoke(ident,{"instruction":"Repair the final answer into exactly one valid JSON object. Preserve the source edit and its meaning. Omit commentary.","final_answer":exc.answer[:40000]},left)
+        meta.update(format_retry=1,latency_ms=round((time.monotonic()-start)*1000,1))
+        return obj,meta
+
+
+def test_provider(ident, timeout=10):
+    start=time.monotonic()
+    try:
+        answer,meta=invoke(ident,{"instruction":'Return JSON only: {"status":"ok"}'},timeout)
+        return {**meta,"connected":True,"json_ok":answer.get("status")=="ok"}
+    except Exception as exc:
+        return {"provider":ident,"connected":False,"json_ok":False,"latency_ms":round((time.monotonic()-start)*1000,1),"error":type(exc).__name__,"http_status":getattr(exc,"code",None)}
+
+
+def public():
+    return {"providers":[status(p) for p in DEFAULTS],"roles":{r:role(r) for r in ROLES}}
+
+
+def login(ident):
+    if ident not in CLIS:
+        raise ValueError("configure API credentials in the local provider hub")
+    return {"provider":ident,"terminal_command":status(ident)["login_command"],"status":status(ident)["credential_status"]}
+

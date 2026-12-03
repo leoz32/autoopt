@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="674" viewBox="0 0 1200 674" role="img" aria-labelledby="title description">
+<title id="title">Request costs and transfer across reference tiers</title>
+<desc id="description">The serial baseline measures host costs. Luna Full compares replaying the source choice with two searches on the target.</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#496071"/></marker></defs>
+<rect x="0" y="0" width="1200" height="674" rx="0" fill="#ffffff"/>
+<text x="36" y="43" dy="0.34em" font-size="29" font-weight="700" text-anchor="start" fill="#132e40">Request costs and transfer across reference tiers</text>
+<text x="36" y="78" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#496071">The serial baseline measures host costs. Luna Full compares replaying the source choice with two searches on the target.</text>
+<text x="36" y="124" dy="0.34em" font-size="22" font-weight="700" text-anchor="start" fill="#132e40">Host staging and copy share</text>
+<text x="596" y="124" dy="0.34em" font-size="22" font-weight="700" text-anchor="start" fill="#132e40">Target speedup over six workloads</text>
+<text x="36" y="156" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">Mean fraction of L1 request time</text>
+<text x="596" y="156" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">Geometric means at L3. Bold marks the leader in each order.</text>
+<text x="267" y="201" dy="0.34em" font-size="17" font-weight="700" text-anchor="middle" fill="#2460a7">sm_86</text>
+<text x="36" y="247" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">Paged attention</text>
+<text x="267" y="244" dy="0.34em" font-size="18" font-weight="400" text-anchor="middle" fill="#132e40">51.8%</text>
+<rect x="226" y="262" width="82" height="6" rx="0" fill="#eff4f6"/>
+<rect x="226" y="262" width="42.4794" height="6" rx="0" fill="#2460a7"/>
+<text x="36" y="300" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">GEMM + SiLU</text>
+<text x="267" y="297" dy="0.34em" font-size="18" font-weight="400" text-anchor="middle" fill="#132e40">77.1%</text>
+<rect x="226" y="315" width="82" height="6" rx="0" fill="#eff4f6"/>
+<rect x="226" y="315" width="63.182" height="6" rx="0" fill="#2460a7"/>
+<text x="36" y="353" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">Residual RMSNorm</text>
+<text x="267" y="350" dy="0.34em" font-size="18" font-weight="400" text-anchor="middle" fill="#132e40">71.5%</text>
+<rect x="226" y="368" width="82" height="6" rx="0" fill="#eff4f6"/>
+<rect x="226" y="368" width="58.6684" height="6" rx="0" fill="#2460a7"/>
+<text x="36" y="406" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">Cross-entropy</text>
+<text x="267" y="403" dy="0.34em" font-size="18" font-weight="400" text-anchor="middle" fill="#132e40">46.8%</text>
+<rect x="226" y="421" width="82" height="6" rx="0" fill="#eff4f6"/>
+<rect x="226" y="421" width="38.3872" height="6" rx="0" fill="#2460a7"/>
+<text x="36" y="459" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">CSR SpMV</text>
+<text x="267" y="456" dy="0.34em" font-size="18" font-weight="400" text-anchor="middle" fill="#132e40">48.9%</text>
+<rect x="226" y="474" width="82" height="6" rx="0" fill="#eff4f6"/>
+<rect x="226" y="474" width="40.0934" height="6" rx="0" fill="#2460a7"/>
+<text x="36" y="512" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">Halo convolution</text>
+<text x="267" y="509" dy="0.34em" font-size="18" font-weight="400" text-anchor="middle" fill="#132e40">95.6%</text>
+<rect x="226" y="527" width="82" height="6" rx="0" fill="#eff4f6"/>
+<rect x="226" y="527" width="78.3882" height="6" rx="0" fill="#2460a7"/>
+<text x="375" y="201" dy="0.34em" font-size="17" font-weight="700" text-anchor="middle" fill="#ab4b0b">sm_80</text>
+<text x="375" y="244" dy="0.34em" font-size="18" font-weight="400" text-anchor="middle" fill="#132e40">49.2%</text>
+<rect x="334" y="262" width="82" height="6" rx="0" fill="#eff4f6"/>
+<rect x="334" y="262" width="40.3118" height="6" rx="0" fill="#ab4b0b"/>
+<text x="375" y="297" dy="0.34em" font-size="18" font-weight="400" text-anchor="middle" fill="#132e40">80.1%</text>
+<rect x="334" y="315" width="82" height="6" rx="0" fill="#eff4f6"/>
+<rect x="334" y="315" width="65.7092" height="6" rx="0" fill="#ab4b0b"/>
+<text x="375" y="350" dy="0.34em" font-size="18" font-weight="400" text-anchor="middle" fill="#132e40">72.0%</text>
+<rect x="334" y="368" width="82" height="6" rx="0" fill="#eff4f6"/>
+<rect x="334" y="368" width="59.0505" height="6" rx="0" fill="#ab4b0b"/>
+<text x="375" y="403" dy="0.34em" font-size="18" font-weight="400" text-anchor="middle" fill="#132e40">30.8%</text>
+<rect x="334" y="421" width="82" height="6" rx="0" fill="#eff4f6"/>
+<rect x="334" y="421" width="25.24" height="6" rx="0" fill="#ab4b0b"/>
+<text x="375" y="456" dy="0.34em" font-size="18" font-weight="400" text-anchor="middle" fill="#132e40">49.1%</text>
+<rect x="334" y="474" width="82" height="6" rx="0" fill="#eff4f6"/>
+<rect x="334" y="474" width="40.2434" height="6" rx="0" fill="#ab4b0b"/>
+<text x="375" y="509" dy="0.34em" font-size="18" font-weight="400" text-anchor="middle" fill="#132e40">95.8%</text>
+<rect x="334" y="527" width="82" height="6" rx="0" fill="#eff4f6"/>
+<rect x="334" y="527" width="78.5264" height="6" rx="0" fill="#ab4b0b"/>
+<text x="483" y="201" dy="0.34em" font-size="17" font-weight="700" text-anchor="middle" fill="#007562">sm_90*</text>
+<text x="483" y="244" dy="0.34em" font-size="18" font-weight="400" text-anchor="middle" fill="#132e40">51.7%</text>
+<rect x="442" y="262" width="82" height="6" rx="0" fill="#eff4f6"/>
+<rect x="442" y="262" width="42.4289" height="6" rx="0" fill="#007562"/>
+<text x="483" y="297" dy="0.34em" font-size="18" font-weight="400" text-anchor="middle" fill="#132e40">66.3%</text>
+<rect x="442" y="315" width="82" height="6" rx="0" fill="#eff4f6"/>
+<rect x="442" y="315" width="54.3485" height="6" rx="0" fill="#007562"/>
+<text x="483" y="350" dy="0.34em" font-size="18" font-weight="400" text-anchor="middle" fill="#132e40">57.2%</text>
+<rect x="442" y="368" width="82" height="6" rx="0" fill="#eff4f6"/>
+<rect x="442" y="368" width="46.9241" height="6" rx="0" fill="#007562"/>
+<text x="483" y="403" dy="0.34em" font-size="18" font-weight="400" text-anchor="middle" fill="#132e40">35.4%</text>
+<rect x="442" y="421" width="82" height="6" rx="0" fill="#eff4f6"/>
+<rect x="442" y="421" width="29.0001" height="6" rx="0" fill="#007562"/>
+<text x="483" y="456" dy="0.34em" font-size="18" font-weight="400" text-anchor="middle" fill="#132e40">45.6%</text>
+<rect x="442" y="474" width="82" height="6" rx="0" fill="#eff4f6"/>
+<rect x="442" y="474" width="37.3986" height="6" rx="0" fill="#007562"/>
+<text x="483" y="509" dy="0.34em" font-size="18" font-weight="400" text-anchor="middle" fill="#132e40">84.4%</text>
+<rect x="442" y="527" width="82" height="6" rx="0" fill="#eff4f6"/>
+<rect x="442" y="527" width="69.2017" height="6" rx="0" fill="#007562"/>
+<text x="596" y="201" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">Transfer</text>
+<text x="827" y="201" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#496071">Order</text>
+<text x="918" y="201" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#496071">Replay</text>
+<text x="1013" y="201" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#496071">Cold</text>
+<text x="1111" y="201" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#496071">Conditioned</text>
+<path d="M596 221H1164" fill="none" stroke="#d3dfe5" stroke-width="1.5"/>
+<text x="596" y="247" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">sm_86 → sm_80</text>
+<text x="827" y="236" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#496071">ABBA</text>
+<rect x="879" y="226" width="78" height="20" rx="3" fill="#d1eee5"/>
+<text x="918" y="236" dy="0.34em" font-size="17" font-weight="700" text-anchor="middle" fill="#007562">2.143</text>
+<text x="1013" y="236" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#132e40">1.523</text>
+<text x="1111" y="236" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#132e40">1.263</text>
+<text x="827" y="258" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#496071">BAAB</text>
+<text x="918" y="258" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#132e40">1.529</text>
+<rect x="974" y="248" width="78" height="20" rx="3" fill="#d1eee5"/>
+<text x="1013" y="258" dy="0.34em" font-size="17" font-weight="700" text-anchor="middle" fill="#007562">1.676</text>
+<text x="1111" y="258" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#132e40">1.382</text>
+<path d="M596 274H1164" fill="none" stroke="#d3dfe5" stroke-width="1.5"/>
+<text x="596" y="300" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">sm_86 → sm_90*</text>
+<text x="827" y="289" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#496071">ABBA</text>
+<text x="918" y="289" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#132e40">4.880</text>
+<rect x="974" y="279" width="78" height="20" rx="3" fill="#d1eee5"/>
+<text x="1013" y="289" dy="0.34em" font-size="17" font-weight="700" text-anchor="middle" fill="#007562">5.020</text>
+<text x="1111" y="289" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#132e40">3.562</text>
+<text x="827" y="311" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#496071">BAAB</text>
+<text x="918" y="311" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#132e40">4.516</text>
+<rect x="974" y="301" width="78" height="20" rx="3" fill="#d1eee5"/>
+<text x="1013" y="311" dy="0.34em" font-size="17" font-weight="700" text-anchor="middle" fill="#007562">5.283</text>
+<text x="1111" y="311" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#132e40">4.717</text>
+<path d="M596 327H1164" fill="none" stroke="#d3dfe5" stroke-width="1.5"/>
+<text x="596" y="353" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">sm_80 → sm_86</text>
+<text x="827" y="342" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#496071">ABBA</text>
+<text x="918" y="342" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#132e40">1.359</text>
+<rect x="974" y="332" width="78" height="20" rx="3" fill="#d1eee5"/>
+<text x="1013" y="342" dy="0.34em" font-size="17" font-weight="700" text-anchor="middle" fill="#007562">1.593</text>
+<text x="1111" y="342" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#132e40">1.453</text>
+<text x="827" y="364" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#496071">BAAB</text>
+<text x="918" y="364" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#132e40">1.405</text>
+<rect x="974" y="354" width="78" height="20" rx="3" fill="#d1eee5"/>
+<text x="1013" y="364" dy="0.34em" font-size="17" font-weight="700" text-anchor="middle" fill="#007562">1.646</text>
+<text x="1111" y="364" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#132e40">1.438</text>
+<path d="M596 380H1164" fill="none" stroke="#d3dfe5" stroke-width="1.5"/>
+<text x="596" y="406" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">sm_80 → sm_90*</text>
+<text x="827" y="395" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#496071">ABBA</text>
+<text x="918" y="395" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#132e40">2.010</text>
+<rect x="974" y="385" width="78" height="20" rx="3" fill="#d1eee5"/>
+<text x="1013" y="395" dy="0.34em" font-size="17" font-weight="700" text-anchor="middle" fill="#007562">5.020</text>
+<text x="1111" y="395" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#132e40">4.489</text>
+<text x="827" y="417" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#496071">BAAB</text>
+<text x="918" y="417" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#132e40">2.059</text>
+<text x="1013" y="417" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#132e40">5.283</text>
+<rect x="1072" y="407" width="78" height="20" rx="3" fill="#d1eee5"/>
+<text x="1111" y="417" dy="0.34em" font-size="17" font-weight="700" text-anchor="middle" fill="#007562">5.347</text>
+<path d="M596 433H1164" fill="none" stroke="#d3dfe5" stroke-width="1.5"/>
+<text x="596" y="459" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">sm_90* → sm_86</text>
+<text x="827" y="448" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#496071">ABBA</text>
+<text x="918" y="448" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#132e40">1.607</text>
+<text x="1013" y="448" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#132e40">1.593</text>
+<rect x="1072" y="438" width="78" height="20" rx="3" fill="#d1eee5"/>
+<text x="1111" y="448" dy="0.34em" font-size="17" font-weight="700" text-anchor="middle" fill="#007562">1.800</text>
+<text x="827" y="470" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#496071">BAAB</text>
+<text x="918" y="470" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#132e40">1.608</text>
+<text x="1013" y="470" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#132e40">1.646</text>
+<rect x="1072" y="460" width="78" height="20" rx="3" fill="#d1eee5"/>
+<text x="1111" y="470" dy="0.34em" font-size="17" font-weight="700" text-anchor="middle" fill="#007562">1.733</text>
+<path d="M596 486H1164" fill="none" stroke="#d3dfe5" stroke-width="1.5"/>
+<text x="596" y="512" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">sm_90* → sm_80</text>
+<text x="827" y="501" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#496071">ABBA</text>
+<text x="918" y="501" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#132e40">1.228</text>
+<text x="1013" y="501" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#132e40">1.523</text>
+<rect x="1072" y="491" width="78" height="20" rx="3" fill="#d1eee5"/>
+<text x="1111" y="501" dy="0.34em" font-size="17" font-weight="700" text-anchor="middle" fill="#007562">1.738</text>
+<text x="827" y="523" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#496071">BAAB</text>
+<text x="918" y="523" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#132e40">1.445</text>
+<rect x="974" y="513" width="78" height="20" rx="3" fill="#d1eee5"/>
+<text x="1013" y="523" dy="0.34em" font-size="17" font-weight="700" text-anchor="middle" fill="#007562">1.676</text>
+<text x="1111" y="523" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#132e40">1.471</text>
+<path d="M36 557H1164" fill="none" stroke="#d3dfe5" stroke-width="1.5"/>
+<rect x="36" y="580" width="14" height="14" rx="2" fill="#2460a7"/>
+<text x="59" y="587" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">sm_86 GDDR6X</text>
+<rect x="215" y="580" width="14" height="14" rx="2" fill="#ab4b0b"/>
+<text x="238" y="587" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">sm_80 HBM2</text>
+<rect x="394" y="580" width="14" height="14" rx="2" fill="#007562"/>
+<text x="417" y="587" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">sm_90 Hopper*</text>
+<text x="36" y="620" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">* The Hopper trace covers a virtualized allocation.</text>
+<text x="596" y="587" dy="0.34em" font-size="18" font-weight="700" text-anchor="start" fill="#132e40">Conditioned transfer beats cold search in 17 of 36 cases</text>
+<text x="596" y="620" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">under ABBA. The lead persists in both orders in 12 cases.</text>
+</svg>

@@ -1,0 +1,1 @@
+{"slot":1,"parent_sha":"4c7cd124058a88370ecb058c72b5a1ade13d9613097ffc1ab47ade09d2faa699","status":"coder_failed","inference_s":143.38081283299834,"observations":[],"eval_s":0,"charged_eval_s":0,"origin":"open_model","planned_layer":"program","mechanism":"pooled_conv_register_reuse","elapsed_s":230.1338831660105,"cumulative_eval_s":0,"running_best_L1_speedup":1.0}

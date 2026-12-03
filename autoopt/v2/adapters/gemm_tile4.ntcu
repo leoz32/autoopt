@@ -1,0 +1,54 @@
+__global__ void gemm(float* a, float* b, float* y, int m, int n, int k) {
+    int tx = threadIdx.x;
+    int ty = threadIdx.y;
+    int col = blockIdx.x * 4 + tx;
+    int row = blockIdx.y * 4 + ty;
+    int safe_row = 0;
+    int safe_col = 0;
+    if (row < m) { safe_row = row; }
+    if (col < n) { safe_col = col; }
+    int ia = safe_row*k + tx;
+    int ib = ty*n + safe_col;
+    int address = 4*(ty*4+tx);
+    int ar = 16*ty;
+    int bc = 4*tx;
+    int row_stride = 16*n;
+    int t = 0;
+    float z = 0.0f;
+    float sum = 0.0f;
+    // Outputs 0..7: A, B, product, remaining K, A pointer, B pointer, temp, sum.
+    // Inputs 8..19: k, ia, ib, base A, base B, tx, ty, shared offset, A row,
+    // B column, stride to next B tile, and constant 4. Branches are CTA-uniform.
+    asm("MOV %3, %8, RZ, 0, 0;"
+        "IMUL %4, %9, %19, 0, 0;"
+        "IADD %4, %4, %11, 0, 0;"
+        "IMUL %5, %10, %19, 0, 0;"
+        "IADD %5, %5, %12, 0, 0;"
+        "MOV32I %7, 0, 0;"
+        "tile: MOV32I %0, 0, 0;"
+        "MOV32I %1, 0, 0;"
+        "SETP P0, %13, %3, 2, 3;"
+        "@P0 LD %0, [%4+0], 56, 0;"
+        "SETP P0, %14, %3, 2, 3;"
+        "@P0 LD %1, [%5+0], 56, 0;"
+        "ST %0, [%15+0], 57, 1;"
+        "ST %1, [%15+64], 57, 1;"
+        "BAR RZ, RZ, RZ, 0, 0;"
+        "LD %0, [%16+0], 57, 0; LD %1, [%17+64], 57, 0;"
+        "FMUL %2, %0, %1, 0, 0; FADD %7, %7, %2, 0, 0;"
+        "LD %0, [%16+4], 57, 0; LD %1, [%17+80], 57, 0;"
+        "FMUL %2, %0, %1, 0, 0; FADD %7, %7, %2, 0, 0;"
+        "LD %0, [%16+8], 57, 0; LD %1, [%17+96], 57, 0;"
+        "FMUL %2, %0, %1, 0, 0; FADD %7, %7, %2, 0, 0;"
+        "LD %0, [%16+12], 57, 0; LD %1, [%17+112], 57, 0;"
+        "FMUL %2, %0, %1, 0, 0; FADD %7, %7, %2, 0, 0;"
+        "BAR RZ, RZ, RZ, 0, 0;"
+        "ISUB %3, %3, %19, 0, 0;"
+        "MOV32I %6, 16, 0; IADD %4, %4, %6, 0, 0;"
+        "IADD %5, %5, %18, 0, 0;"
+        "SETP P0, %3, RZ, 4, 3; @P0 BRA tile;"
+        : "=f"(z), "=f"(z), "=f"(z), "=r"(t), "=r"(t), "=r"(t), "=r"(t), "=f"(sum)
+        : "r"(k), "r"(ia), "r"(ib), "l"(a), "l"(b), "r"(tx), "r"(ty), "r"(address),
+          "r"(ar), "r"(bc), "r"(row_stride), "r"(4));
+    if (row < m && col < n) { y[row*n + col] = sum; }
+}

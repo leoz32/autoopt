@@ -1,0 +1,140 @@
+{
+  "title": "OpenROAD detailed routing acceleration",
+  "goal": "Accelerate an OpenROAD stage with GPU code. Compare matched stage and full-flow elapsed time and retain the corresponding outputs.",
+  "mutable_layers": [
+    "Profile placement, routing and extraction. Select a subproblem, data structure, batch size, CPU/GPU split and commit policy.",
+    "Edit tool sources, kernels, layout, transfers or scheduling. Use compiler, allocator and CPU variants as controls. Verify GPU work for device claims.",
+    "Record any equivalent algorithm settings and repeat the relevant quality checks."
+  ],
+  "frozen": [
+    "Freeze the design, RTL, PDK and constraints, including CORE_UTIL=30, RTL_NUM_LANES=4, RTL_SIMT_STACK_DEPTH=8 and KEEP_HIER=1.",
+    "Match inputs, source baseline and resources across CPU and GPU runs. Record patches, GPU switches and timer scope. Retain quality checks.",
+    "Match flow endpoints, process rules and routing convergence criteria."
+  ],
+  "profile": [
+    "Profile time and memory by stage, then hot functions. Include packing, transfers, startup, synchronization, fallback and iterations where applicable.",
+    "For routing, count GPU proposals, paths accepted on the live graph, rejection reasons, CPU retries and local markers. Use identical source inputs."
+  ],
+  "levels": [
+    {
+      "name": "Matched local screening",
+      "measure": "Replay real snapshots against a CPU reference. Time graph construction, search, movement and the complete request.",
+      "gate": "Apply the registered correctness checks. Report kernel and inclusive timing separately."
+    },
+    {
+      "name": "Native integration",
+      "measure": "Integrate the screened source into OpenROAD. Replay a routing worker and record process time, GPU paths adopted and local DRC.",
+      "gate": "Trace inputs and source identity. Verify adoption and writeback in logs and apply the registered local quality checks."
+    },
+    {
+      "name": "Stage comparison",
+      "measure": "Run CPU and GPU versions from the same checkpoint. For routing, start from 5_grt.odb and retain 6_route.odb, route.def, final violations and wall time.",
+      "gate": "Repeat the native candidate on identical inputs and require stage completion and acceptable final routing quality."
+    },
+    {
+      "name": "Full design validation",
+      "measure": "Compare RTL-to-GDS runs from the original entry point. Report stage and total time with matched DRC, LVS, extraction and timing analysis.",
+      "gate": "Check area, cell count, routing violations, WNS, TNS and foundry DRC/LVS. List missing results, tool limitations and baseline violations. Limit each claim to the validated scope."
+    }
+  ],
+  "resources": [
+    "Run CPU controls, cold starts and interleaved GPU comparisons with matched hardware and quotas.",
+    "Screen correctness and CPU snapshots locally. Record device occupancy, tool versions and final verification cost separately."
+  ],
+  "sources": {
+    "course_flow": "gpu_course_sync_20261122/wsl_home/gpu_course/pa2/NutShellGPUbackend/README.md",
+    "entrypoint": "pa2_gpu_drt/run06.py",
+    "stage": "gpu_course_sync_20261122/wsl_home/gpu_course/pa2/NutShellGPUbackend/flow/06_detail_route.tcl",
+    "integration": "pa2_gpu_drt/integration/openroad-b16bda7e.patch",
+    "worker_readme": "pa2_gpu_drt/results/packed_worker/README.md",
+    "worker_cpu_a": "pa2_gpu_drt/results/packed_worker/cpuA/replay-6qmib_hm/summary.json",
+    "worker_gpu_a": "pa2_gpu_drt/results/packed_worker/packedA/replay-zbt4efac/summary.json",
+    "quality_gate": "autoopt/openroad/compare_qor.py"
+  },
+  "evidence": [
+    {
+      "source": "worker_cpu_a",
+      "label": "First archived CPU worker process time (s)",
+      "pointer": [
+        "elapsed_s"
+      ]
+    },
+    {
+      "source": "worker_gpu_a",
+      "label": "First matched batched GPU worker process time (s)",
+      "pointer": [
+        "elapsed_s"
+      ]
+    },
+    {
+      "source": "worker_gpu_a",
+      "label": "Local DRC markers in the archived GPU worker",
+      "pointer": [
+        "drc",
+        "violations"
+      ]
+    }
+  ],
+  "handoff": "Retain the patch, build and input hashes, timings, adoption evidence, quality reports and stopping reason. Link stage and chip claims to their own outputs.",
+  "task_id": "pa2-contest",
+  "deterministic_metric": false,
+  "allowed_layers": [
+    "probe",
+    "program_kernel",
+    "io_or_host_device",
+    "backend_algo",
+    "joint_2x2"
+  ],
+  "mutable_files_allowlist": [
+    "candidate_search.h",
+    "pa2/queues.h"
+  ],
+  "knob_domain": {},
+  "frozen_invariants_check": [
+    "frozen RTL/specification macros and reference flow",
+    "independent reference path and quality reports",
+    "actual worker adoption required for online claim"
+  ],
+  "fidelity_rungs": {
+    "L0": {
+      "entrypoint": "tile1",
+      "estimated_host_s": 4,
+      "gate": "Check paths, costs and status against the native reference on the smallest tile.",
+      "quality_guardrails": [
+        "frozen RTL/specification macros and reference flow",
+        "independent reference path and quality reports",
+        "actual worker adoption required for online claim"
+      ]
+    },
+    "L1": {
+      "entrypoint": "tile28",
+      "estimated_host_s": 5,
+      "gate": "Replay 119 ordered requests on 28 snapshots with three internal timings. Check each path and cost. Report search and inclusive times.",
+      "quality_guardrails": [
+        "frozen RTL/specification macros and reference flow",
+        "independent reference path and quality reports",
+        "actual worker adoption required for online claim"
+      ]
+    },
+    "L2": {
+      "entrypoint": "worker_or_process_replay",
+      "estimated_host_s": 35,
+      "gate": "Run up to two independent AB/BA process pairs. Require identical paths and both ratios above 1.02. Verify native calls, adoption and geometry separately.",
+      "quality_guardrails": [
+        "frozen RTL/specification macros and reference flow",
+        "independent reference path and quality reports",
+        "actual worker adoption required for online claim"
+      ]
+    },
+    "L3": {
+      "entrypoint": "stage06_and_fullflow_gate",
+      "estimated_host_s": 9714,
+      "gate": "Check area, cell count, routing violations, WNS, TNS and foundry DRC/LVS. List missing results, tool limitations and baseline violations. Limit each claim to the validated scope.",
+      "quality_guardrails": [
+        "frozen RTL/specification macros and reference flow",
+        "independent reference path and quality reports",
+        "actual worker adoption required for online claim"
+      ]
+    }
+  }
+}

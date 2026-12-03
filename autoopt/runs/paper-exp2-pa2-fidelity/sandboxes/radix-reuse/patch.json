@@ -1,0 +1,1 @@
+{"region_replace":[{"path":"candidate_search.h","old":"struct Candidate {","new":"struct Candidate {\n  RadixQueue retained;"},{"path":"candidate_search.h","old":"std::priority_queue<Entry, std::vector<Entry>, std::greater<Entry>> queue;","new":"auto& queue = retained; queue.clear();"}]}

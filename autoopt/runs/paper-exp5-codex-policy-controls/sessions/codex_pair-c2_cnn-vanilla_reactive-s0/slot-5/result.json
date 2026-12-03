@@ -1,0 +1,1 @@
+{"slot":5,"parent_sha":"4c7cd124058a88370ecb058c72b5a1ade13d9613097ffc1ab47ade09d2faa699","status":"coder_failed","inference_s":112.410204084008,"observations":[],"eval_s":0,"charged_eval_s":0,"origin":"open_model","planned_layer":"program","mechanism":"conv1_horizontal_load_reuse","elapsed_s":302.10557845799485,"cumulative_eval_s":3.939528707996942,"running_best_L1_speedup":1.0}

@@ -1,0 +1,43 @@
+{
+  "status": "passed",
+  "scope": "command, timing protocol and CPU/GPU comparison construction; no H20 process launched",
+  "checks": {
+    "pa1": {
+      "task": "pa1",
+      "candidate_id": "local-candidate",
+      "mode": "dry-run",
+      "weights_sha256": "bdd03223eb1ce4739ba3c05461e8758f5873c246eb65713c6612c83054fbd999",
+      "timing_scope": "full request; fastest-1000 mean in ms"
+    },
+    "pa1-unified": {
+      "task": "pa1-unified",
+      "mode": "dry-run",
+      "expected_weight_sha256": null,
+      "scope": "separate train/infer contract; no guide timing comparison"
+    },
+    "pa2": {
+      "task": "pa2",
+      "candidate_id": "packed-v3-server",
+      "mode": "dry-run",
+      "requested_gpu_variant": "packed",
+      "trust_ratio": 2.0,
+      "scope": "same OpenROAD build, CPU and GPU flags; stage06/full reported independently",
+      "guard": "require CPU path isolation, GPU adoption without API errors, matching bundle execution, routed ODB/DEF, final DRV; full QoR checks foundry DRC, LVS, WNS/TNS, cells, area",
+      "paired_stages": [
+        "06",
+        "full"
+      ],
+      "targets_per_stage": [
+        "cpu",
+        "gpu"
+      ],
+      "stage_plan": "../runs/paper-exp2-pa2-fidelity/stage06-interface.json"
+    },
+    "canonical_unified": {
+      "task": "pa1-unified",
+      "candidate_id": "unified-c2-canonical-fp16",
+      "mode": "dry-run",
+      "scope": "checked command generation including CUDA logits verifier; server compilation and GPU logits pending"
+    }
+  }
+}

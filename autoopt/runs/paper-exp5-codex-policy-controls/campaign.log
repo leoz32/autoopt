@@ -1,0 +1,16 @@
+codex_pair layernorm_affine vanilla_reactive 0 finished 1.0325477781686012
+codex_pair stencil_conv2d vanilla_reactive 1 finished 1.2490870488322718
+codex_pair gemm_tiled vanilla_reactive 1 finished 1.0
+codex_pair stencil_conv2d single_layer 0 finished 1.2346176445899437
+codex_pair stencil_conv2d single_layer 1 finished 1.2485833740104841
+codex_pair layernorm_affine single_layer 0 finished 1.1570823435430637
+codex_pair stencil_conv2d vanilla_reactive 0 finished 1.0
+codex_pair gemm_tiled single_layer 0 finished 1.0
+codex_pair layernorm_affine single_layer 1 finished 1.9855613574668796
+codex_pair gemm_tiled vanilla_reactive 0 finished 1.0345238135619093
+codex_pair gemm_tiled single_layer 1 finished 1.0218140030421003
+codex_pair layernorm_affine vanilla_reactive 1 finished 1.0
+codex_pair c2_cnn single_layer 1 finished 1.035961339450252
+codex_pair c2_cnn single_layer 0 finished 1.0566062624697017
+codex_pair c2_cnn vanilla_reactive 1 finished 1.028697307901548
+codex_pair c2_cnn vanilla_reactive 0 finished 1.0

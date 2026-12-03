@@ -1,0 +1,33 @@
+{
+  "pa1": {
+    "objective": "minimize simulated cycles per image on the same images, weights and batch schedule",
+    "domain": "registered program variants and resource-constrained configuration changes in pa1.adapter",
+    "invariants": [
+      "execute the complete CycleSim pipeline",
+      "fixed input, model and output semantics within study"
+    ],
+    "full_acceptance": "compare predictions and achieve at least 96% on the full 10000-image MNIST test set",
+    "screening": "a subset can rank proposals only within that subset"
+  },
+  "pa2": {
+    "objective": "minimize same-work wall time at the explicitly recorded measurement scope",
+    "domain": "registered queue implementations in frozen exported DRT graphs",
+    "invariants": [
+      "same RTL and design constraints",
+      "same graph bytes and route requests",
+      "validate each path against the reference"
+    ],
+    "full_acceptance": "same design, knobs and tool conditions; check final routed artifacts, area, cells, DRV, WNS, TNS, DRC and LVS on complete runs",
+    "screening": "a path replay cannot establish worker, stage or full-flow QoR or speed"
+  },
+  "openroad": {
+    "objective": "minimize OpenROAD process wall time on the same serialized worker in the local course image",
+    "domain": "registered CPU allocator parameters",
+    "invariants": [
+      "same OpenROAD build, worker snapshot, thread count and Docker limits",
+      "worker write-back and exact geometric marker multiset"
+    ],
+    "full_acceptance": "same design, knobs and tool conditions; check final routed artifacts, area, cells, DRV, WNS, TNS, DRC and LVS on complete runs",
+    "screening": "worker-local DRC is not final chip quality"
+  }
+}

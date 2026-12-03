@@ -1,0 +1,8 @@
+.local_providers.json
+.local_remote.json
+*.local.md
+
+
+.local_custom_tasks/
+
+runs/.generic-cache/

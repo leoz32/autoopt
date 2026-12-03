@@ -1,0 +1,28 @@
+{
+  "worker_command_s": 36.821186,
+  "elapsed_s": 37.6972,
+  "cpu_user_s": 38.2019,
+  "cpu_system_s": 0.222,
+  "max_rss_kib": 468600,
+  "rc": 0,
+  "returned": true,
+  "worker": "/tmp/input/workerx193200_y193200",
+  "openroad": "/nix/store/7g30wn9qnkcvnkk5h9q1cqk0yl86qxil-openroad/bin/openroad",
+  "plugin": null,
+  "compilers_at_start": 0,
+  "compilers_at_end": 0,
+  "reported_final_markers": 107,
+  "worker_updated": "true",
+  "drc": {
+    "bytes": 14916,
+    "sha256": "968cfa3a1e5365f3062f4111e44dd240ad10357dffcfb7f4f61389213f02bef0",
+    "violations": 107,
+    "marker_multiset_sha256": "8b1528a7fdefc0bfa4185da5646b97d75ad71a585a121f168df80ab1bab4c802",
+    "types": {
+      "Cut Spacing": 1,
+      "Metal Spacing": 38,
+      "Min Hole": 1,
+      "Short": 67
+    }
+  }
+}

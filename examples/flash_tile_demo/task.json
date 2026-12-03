@@ -1,0 +1,74 @@
+{
+  "id": "paged-sdpa-cpu",
+  "workspace_dir": "project",
+  "description": "FP32 scaled dot-product attention over permuted four-key KV pages, with stable online softmax. Improve complete request time under an accurate independent double precision oracle. Reuse tile scores where useful.",
+  "editable_files": {
+    "kernel.cpp": {
+      "cpu_attention": "(?ms)^    // AUTOOPT BEGIN cpu_attention\\n(?P<body>.*?)^    // AUTOOPT END cpu_attention$"
+    }
+  },
+  "frozen_files": [
+    "common.h",
+    "host.cpp",
+    "judge.py"
+  ],
+  "knobs_domain": {
+    "kv_tile": [
+      4,
+      8,
+      16,
+      32
+    ]
+  },
+  "default_knobs": {
+    "kv_tile": 8
+  },
+  "build_cmd": [
+    "c++",
+    "-O3",
+    "-std=c++17",
+    "host.cpp",
+    "kernel.cpp",
+    "-o",
+    "attention"
+  ],
+  "deterministic": false,
+  "resource": "cpu",
+  "timeout_s": 65,
+  "result": {
+    "format": "json",
+    "metric": "metric",
+    "correct": "correct",
+    "counters": "counters",
+    "unit": "ms",
+    "direction": "min"
+  },
+  "l0_oracle_cmd": [
+    "python3",
+    "-I",
+    "judge.py",
+    "L0",
+    "{kv_tile}"
+  ],
+  "l1_screen_cmd": [
+    "python3",
+    "-I",
+    "judge.py",
+    "L1",
+    "{kv_tile}"
+  ],
+  "l2_confirm_cmd": [
+    "python3",
+    "-I",
+    "judge.py",
+    "L2",
+    "{kv_tile}"
+  ],
+  "l3_holdout_cmd": [
+    "python3",
+    "-I",
+    "judge.py",
+    "L3",
+    "{kv_tile}"
+  ]
+}

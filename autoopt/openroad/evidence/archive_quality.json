@@ -1,0 +1,102 @@
+{
+  "ranking_same_archive": {
+    "baseline": {
+      "csv": "../../gpu_course_sync_20261122/wsl_home/gpu_course/pa2/part1_openroad/results/baseline_result_run1.csv",
+      "total_cells": 24275.0,
+      "chip_area_um2": 879206.28,
+      "WNS": -259.24,
+      "TNS": -593471.81,
+      "DRV_count": 0.0,
+      "DRC_result": "NA",
+      "LVS_result": "NA"
+    },
+    "candidate": {
+      "csv": "../../gpu_course_sync_20261122/wsl_home/gpu_course/pa2/part1_openroad/results/baseline_result_run1.csv",
+      "total_cells": 24275.0,
+      "chip_area_um2": 879206.28,
+      "WNS": -259.24,
+      "TNS": -593471.81,
+      "DRV_count": 0.0,
+      "DRC_result": "NA",
+      "LVS_result": "NA"
+    },
+    "checks": {
+      "total_cells": "pass",
+      "chip_area_um2": "pass",
+      "WNS": "pass",
+      "TNS": "pass",
+      "DRV_count": "pass",
+      "DRC": "missing",
+      "LVS": "missing"
+    },
+    "chip_qor_gate": "missing"
+  },
+  "ranking_vs_signoff_archive": {
+    "baseline": {
+      "csv": "../../gpu_course_sync_20261122/wsl_home/gpu_course/pa2/part1_openroad/results/baseline_result_run1.csv",
+      "total_cells": 24275.0,
+      "chip_area_um2": 879206.28,
+      "WNS": -259.24,
+      "TNS": -593471.81,
+      "DRV_count": 0.0,
+      "DRC_result": "NA",
+      "LVS_result": "NA"
+    },
+    "candidate": {
+      "csv": "../../gpu_course_sync_20261122/wsl_home/gpu_course/pa2/part1_openroad/results/baseline_result_run2_drclvs.csv",
+      "total_cells": 24275.0,
+      "chip_area_um2": 879206.28,
+      "WNS": -259.24,
+      "TNS": -593471.81,
+      "DRV_count": 0.0,
+      "DRC_result": "Fail",
+      "LVS_result": "Fail",
+      "foundry_drc_items": 8,
+      "foundry_drc_by_rule": {
+        "'li.3'": 8
+      }
+    },
+    "checks": {
+      "total_cells": "pass",
+      "chip_area_um2": "pass",
+      "WNS": "pass",
+      "TNS": "pass",
+      "DRV_count": "pass",
+      "DRC": "fail",
+      "LVS": "fail"
+    },
+    "chip_qor_gate": "fail"
+  },
+  "ranking_vs_fence_archive": {
+    "baseline": {
+      "csv": "../../gpu_course_sync_20261122/wsl_home/gpu_course/pa2/part1_openroad/results/baseline_result_run1.csv",
+      "total_cells": 24275.0,
+      "chip_area_um2": 879206.28,
+      "WNS": -259.24,
+      "TNS": -593471.81,
+      "DRV_count": 0.0,
+      "DRC_result": "NA",
+      "LVS_result": "NA"
+    },
+    "candidate": {
+      "csv": "../../gpu_course_sync_20261122/wsl_home/gpu_course/pa2/part1_openroad/results/fence/baseline_result.csv",
+      "total_cells": 24275.0,
+      "chip_area_um2": 879206.28,
+      "WNS": -238.34,
+      "TNS": -337512.03,
+      "DRV_count": 1285.0,
+      "DRC_result": "NA",
+      "LVS_result": "NA"
+    },
+    "checks": {
+      "total_cells": "pass",
+      "chip_area_um2": "pass",
+      "WNS": "pass",
+      "TNS": "pass",
+      "DRV_count": "fail",
+      "DRC": "missing",
+      "LVS": "missing"
+    },
+    "chip_qor_gate": "fail"
+  }
+}

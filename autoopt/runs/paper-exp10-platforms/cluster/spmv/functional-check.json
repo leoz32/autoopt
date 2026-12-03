@@ -1,0 +1,1 @@
+{"checks":{"cost_sensitive_selection":true,"equal_seats":true,"heldout_after_all_seals":true,"inclusive_selects_direct":true,"paired_order_reversal_detected":true,"pure_falls_back":true},"gpu_measured":false,"scope":"synthetic decision logic only"}

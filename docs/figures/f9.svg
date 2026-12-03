@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title description">
+<title id="title">Device admission and search throughput</title>
+<desc id="description">Each observation records the state of one device at one poll. A device can appear in several polls.</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#496071"/></marker></defs>
+<rect x="0" y="0" width="1200" height="420" rx="0" fill="#ffffff"/>
+<text x="36" y="43" dy="0.34em" font-size="29" font-weight="700" text-anchor="start" fill="#132e40">Device admission and search throughput</text>
+<text x="36" y="78" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#496071">Each observation records the state of one device at one poll. A device can appear in several polls.</text>
+<text x="36" y="128" dy="0.34em" font-size="22" font-weight="700" text-anchor="start" fill="#132e40">Recorded reference tiers</text>
+<rect x="36" y="166" width="14" height="14" rx="2" fill="#007562"/>
+<text x="59" y="173" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Idle</text>
+<rect x="139" y="166" width="14" height="14" rx="2" fill="#2460a7"/>
+<text x="162" y="173" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Leased</text>
+<rect x="260" y="166" width="14" height="14" rx="2" fill="#ab4b0b"/>
+<text x="283" y="173" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Busy</text>
+<rect x="398" y="166" width="14" height="14" rx="2" fill="#496071"/>
+<text x="421" y="173" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Unknown</text>
+<text x="36" y="223" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">sm_86 GDDR6X</text>
+<g><title>idle · 13/80 polls</title>
+<rect x="208" y="211" width="43.0625" height="24" rx="0" fill="#007562"/>
+<text x="229.531" y="223" dy="0.34em" font-size="15" font-weight="700" text-anchor="middle" fill="#ffffff">13</text>
+</g>
+<g><title>leased · 3/80 polls</title>
+<rect x="251.062" y="211" width="9.9375" height="24" rx="0" fill="#2460a7"/>
+</g>
+<g><title>external busy · 64/80 polls</title>
+<rect x="261" y="211" width="212" height="24" rx="0" fill="#ab4b0b"/>
+<text x="367" y="223" dy="0.34em" font-size="15" font-weight="700" text-anchor="middle" fill="#ffffff">64</text>
+</g>
+<text x="576" y="223" dy="0.34em" font-size="17" font-weight="400" text-anchor="end" fill="#496071">80 polls</text>
+<text x="36" y="273" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">sm_80 HBM2</text>
+<g><title>idle · 7/80 polls</title>
+<rect x="208" y="261" width="23.1875" height="24" rx="0" fill="#007562"/>
+</g>
+<g><title>leased · 3/80 polls</title>
+<rect x="231.188" y="261" width="9.9375" height="24" rx="0" fill="#2460a7"/>
+</g>
+<g><title>external busy · 70/80 polls</title>
+<rect x="241.125" y="261" width="231.875" height="24" rx="0" fill="#ab4b0b"/>
+<text x="357.062" y="273" dy="0.34em" font-size="15" font-weight="700" text-anchor="middle" fill="#ffffff">70</text>
+</g>
+<text x="576" y="273" dy="0.34em" font-size="17" font-weight="400" text-anchor="end" fill="#496071">80 polls</text>
+<text x="36" y="323" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">sm_90 Hopper*</text>
+<g><title>idle · 2/10 polls</title>
+<rect x="208" y="311" width="53" height="24" rx="0" fill="#007562"/>
+<text x="234.5" y="323" dy="0.34em" font-size="15" font-weight="700" text-anchor="middle" fill="#ffffff">2</text>
+</g>
+<g><title>leased · 2/10 polls</title>
+<rect x="261" y="311" width="53" height="24" rx="0" fill="#2460a7"/>
+<text x="287.5" y="323" dy="0.34em" font-size="15" font-weight="700" text-anchor="middle" fill="#ffffff">2</text>
+</g>
+<g><title>telemetry missing · 6/10 polls</title>
+<rect x="314" y="311" width="159" height="24" rx="0" fill="#496071"/>
+<text x="393.5" y="323" dy="0.34em" font-size="15" font-weight="700" text-anchor="middle" fill="#ffffff">6</text>
+</g>
+<text x="576" y="323" dy="0.34em" font-size="17" font-weight="400" text-anchor="end" fill="#496071">10 polls</text>
+<text x="36" y="380" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">* Virtualized allocation. Bar lengths show shares of polls.</text>
+<text x="622" y="128" dy="0.34em" font-size="22" font-weight="700" text-anchor="start" fill="#132e40">Controller measurements</text>
+<text x="622" y="178" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">CycleSim sessions per hour</text>
+<text x="1164" y="178" dy="0.34em" font-size="19" font-weight="700" text-anchor="end" fill="#007562">106.47</text>
+<path d="M622 196H1164" fill="none" stroke="#d3dfe5" stroke-width="1.5"/>
+<text x="622" y="218" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">Peak concurrent simulator sessions</text>
+<text x="1164" y="218" dy="0.34em" font-size="19" font-weight="700" text-anchor="end" fill="#007562">18</text>
+<path d="M622 236H1164" fill="none" stroke="#d3dfe5" stroke-width="1.5"/>
+<text x="622" y="258" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">Share of repeated execution keys across sessions</text>
+<text x="1164" y="258" dy="0.34em" font-size="19" font-weight="700" text-anchor="end" fill="#007562">24.6%</text>
+<path d="M622 276H1164" fill="none" stroke="#d3dfe5" stroke-width="1.5"/>
+<text x="622" y="298" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">Device admission checks passed</text>
+<text x="1164" y="298" dy="0.34em" font-size="19" font-weight="700" text-anchor="end" fill="#007562">38/38</text>
+<path d="M622 316H1164" fill="none" stroke="#d3dfe5" stroke-width="1.5"/>
+<text x="622" y="338" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">Invalid edits blocked</text>
+<text x="1164" y="338" dy="0.34em" font-size="19" font-weight="700" text-anchor="end" fill="#007562">7/7</text>
+<path d="M622 356H1164" fill="none" stroke="#d3dfe5" stroke-width="1.5"/>
+<text x="622" y="380" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">Throughput includes time spent waiting for model responses.</text>
+</svg>

@@ -1,0 +1,1 @@
+{"checks":{"detached_after_exit":true,"hangup":true,"term":true},"scope":"Isolated worker and CPU-only child processes, no device execution"}

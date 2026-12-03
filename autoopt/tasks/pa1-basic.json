@@ -1,0 +1,133 @@
+{
+  "title": "CUDA CNN inference",
+  "goal": "Reduce the time to classify 10,000 raw MNIST images with fixed c2 weights, accuracy and request boundaries.",
+  "mutable_layers": [
+    "Fuse CUDA operators, vectorize loads or change thread mapping.",
+    "Tune tiles, streams, reader threads, pinned buffers and copy overlap.",
+    "Evaluate alternate implementations under separate controls that account for weight residency and preparation."
+  ],
+  "frozen": [
+    "Both CNN tasks use the same 2,930 weights, input semantics and class mapping. Start from the archived FP16x2 implementation and preserve its precision for scheduling comparisons.",
+    "Each reference request opens the IDX file and reads all images. Include parsing, preprocessing, upload, inference, prediction download and synchronization. Match inputs, weight lifetime, warm-up, timing boundaries and aggregation.",
+    "Check the unified interface separately. Training takes float32 NCHW images and int32 labels. Inference takes float32 NCHW images and returns one class per image. Reserve test labels for evaluation."
+  ],
+  "profile": [
+    "Measure file I/O, PCIe transfers in each direction, kernel execution, synchronization and overlap across the full request.",
+    "Record latency distributions, prediction hashes, GPU, driver, compiler flags and reader count. Use device profiling to explain measured hot spots."
+  ],
+  "levels": [
+    {
+      "name": "Model and interface",
+      "measure": "Verify input and weight hashes, compilation, train and inference interfaces and output shapes.",
+      "gate": "Freeze the c2 weights. Inference must return exactly N valid labels."
+    },
+    {
+      "name": "Focused trials",
+      "measure": "Compare reader counts, tile sizes or pipelines over a few matched requests. Time individual stages as well.",
+      "gate": "Scheduling edits at fixed precision must match every prediction. Report precision changes separately and recheck accuracy."
+    },
+    {
+      "name": "Full request validation",
+      "measure": "Warm up on 100 complete requests in one process. Time 10,000 more and average the fastest 1,000 in milliseconds per 10,000 images.",
+      "gate": "Require at least 96% accuracy on 10,000 images and stable repeated outputs on the same device and timing boundary. Verify train and inference interfaces separately."
+    }
+  ],
+  "resources": [
+    "Use a CUDA toolchain and comparable host. Record GPU, CPU topology, NUMA placement, storage and competing load.",
+    "The archive contains the raw IDX protocol, fixed model identity and historical device scores. Host checks cover only the interface."
+  ],
+  "sources": {
+    "shared_model": "gpu_course_sync_20261122/wsl_home/gpu_course/pa1/models/manifest_c2.json",
+    "submission_contract": "gpu_course_sync_20261122/wsl_home/gpu_course/pa1/docs/student-readme-2026-10-27.md",
+    "program": "gpu_course_sync_20261122/wsl_home/gpu_course/pa1/part1_cuda/src/guide_bench.cu",
+    "run": "gpu_course_sync_20261122/wsl_home/gpu_course/pa1/part1_cuda/scripts/run_guide_bench.sh",
+    "baseline": "gpu_course_sync_20261122/wsl_home/gpu_course/pa1/part1_cuda/results/guide-confirm-h20-20261022/final_t2_eq6_spin_thp/summary.json"
+  },
+  "evidence": [
+    {
+      "source": "baseline",
+      "label": "Archived mean of the fastest request decile (ms per 10,000 images)",
+      "pointer": [
+        "stats",
+        "score_ms_per_10k_fastest_mean"
+      ]
+    },
+    {
+      "source": "baseline",
+      "label": "Correct predictions with the archived FP16x2 implementation",
+      "pointer": [
+        "config",
+        "accuracy"
+      ]
+    },
+    {
+      "source": "baseline",
+      "label": "Median request latency from the same run (ms per 10,000 images)",
+      "pointer": [
+        "stats",
+        "median_ms"
+      ]
+    }
+  ],
+  "handoff": "If transfers or I/O dominate, test chunking and overlap while preserving the input and weight lifetimes. Account for any offline preprocessing.",
+  "task_id": "pa1-basic",
+  "deterministic_metric": false,
+  "allowed_layers": [
+    "probe",
+    "program_kernel",
+    "io_or_host_device",
+    "joint_2x2"
+  ],
+  "mutable_files_allowlist": [
+    "guide_bench.cu",
+    "main.cu"
+  ],
+  "knob_domain": {},
+  "frozen_invariants_check": [
+    "original inputs and labels isolation",
+    "complete timed request and sync",
+    "no NVIDIA maths library in candidate"
+  ],
+  "fidelity_rungs": {
+    "L0": {
+      "entrypoint": "host_contract",
+      "estimated_host_s": 1,
+      "gate": "Check host inputs, checkpoints and invalid shapes. Match model fingerprints before comparing entry points. Verify outputs on the target GPU.",
+      "quality_guardrails": [
+        "original inputs and labels isolation",
+        "complete timed request and sync",
+        "no NVIDIA maths library in candidate"
+      ]
+    },
+    "L1": {
+      "entrypoint": "request_breakdown",
+      "estimated_host_s": 5,
+      "gate": "Scheduling edits at fixed precision must match every prediction. Report precision changes separately and recheck accuracy.",
+      "quality_guardrails": [
+        "original inputs and labels isolation",
+        "complete timed request and sync",
+        "no NVIDIA maths library in candidate"
+      ]
+    },
+    "L2": {
+      "entrypoint": "h20_request_pair",
+      "estimated_host_s": 15,
+      "gate": "Require at least 96% accuracy on 10,000 images and stable repeated outputs on the same device and timing boundary. Verify train and inference interfaces separately.",
+      "quality_guardrails": [
+        "original inputs and labels isolation",
+        "complete timed request and sync",
+        "no NVIDIA maths library in candidate"
+      ]
+    },
+    "L3": {
+      "entrypoint": "full_h20_guide",
+      "estimated_host_s": 45,
+      "gate": "Require at least 96% accuracy on 10,000 images and stable repeated outputs on the same device and timing boundary. Verify train and inference interfaces separately.",
+      "quality_guardrails": [
+        "original inputs and labels isolation",
+        "complete timed request and sync",
+        "no NVIDIA maths library in candidate"
+      ]
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "scope": "single live CPU worker, 148 guide nets, epoch 0",
+  "host": "macOS-27.0-arm64-arm-64bit-Mach-O",
+  "image": "sha256:8f2021abf12d55915117cf15836a714622d211bf6c65edceda569fbe39e1d057",
+  "openroad": "b16bda7e82721d10566ff7e2b68f1ff0be9f9e38",
+  "archive_sha256": "5d0443d53397b4cff4622a3941d9f785c7123c07c4685ac46362c99c4d78604e",
+  "expected_marker_multiset_sha256": "8b1528a7fdefc0bfa4185da5646b97d75ad71a585a121f168df80ab1bab4c802",
+  "threads": 2,
+  "runs": [
+    {
+      "run": "1-baseline",
+      "mode": "baseline",
+      "correct": true,
+      "elapsed_s": 37.6972,
+      "worker_command_s": 36.821186,
+      "source": "1-baseline/replay-1br5abzj/summary.json"
+    },
+    {
+      "run": "2-tcache32",
+      "mode": "tcache32",
+      "correct": true,
+      "elapsed_s": 38.1517,
+      "worker_command_s": 37.325008,
+      "source": "2-tcache32/replay-xdaep7ly/summary.json"
+    },
+    {
+      "run": "3-tcache32",
+      "mode": "tcache32",
+      "correct": true,
+      "elapsed_s": 38.1186,
+      "worker_command_s": 37.264831,
+      "source": "3-tcache32/replay-n7j05eg0/summary.json"
+    },
+    {
+      "run": "4-baseline",
+      "mode": "baseline",
+      "correct": true,
+      "elapsed_s": 37.6444,
+      "worker_command_s": 36.783681,
+      "source": "4-baseline/replay-6te51wfm/summary.json"
+    }
+  ],
+  "process_mean_s": {
+    "baseline": 37.6708,
+    "tcache32": 38.135149999999996
+  },
+  "speedup": 0.9878235695939311
+}

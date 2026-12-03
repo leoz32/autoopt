@@ -1,0 +1,18 @@
+{
+  "stage5_sha256": "dc0e15ad7ebcd467c8ec470e2b213be218b28e011c469c8b132352b1ac0a12cd",
+  "worker_sha256": {
+    "init_globals.bin": "0dd3ee7f37d58e82de7c25fb64fc4bd893a4b3ab20260d3a8a38077fddb85397",
+    "design.odb": "ba9fcbc678ce9198fa489bbabbf925dde4dd86f206fb317662374458741e5ea5",
+    "workerx193200_y193200/updates.bin": "5e5ae1e1b5281f9e2b3394430b12997db0aa1a4b40829387cbad43ea212426ac",
+    "workerx193200_y193200/viadata.bin": "28632800208c8a14e2c8844d70065c01ec830975843d3b8dd94f7594d867bd03",
+    "workerx193200_y193200/worker.bin": "140b390e9f3b1abea192e43b418003ef57f2a30032f6e48f99c770788f9805f6",
+    "workerx193200_y193200/worker_globals.bin": "9037990aa5d2e288171d9228a41102354bbcfcd4fbaa99f0b8a84581220af138"
+  },
+  "region_dbu": [
+    200000,
+    200000,
+    200100,
+    200100
+  ],
+  "provenance": "PA2 v3 capture manifest, OpenROAD b16bda7e"
+}

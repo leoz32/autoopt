@@ -1,0 +1,76 @@
+{
+  "name": "drt-inclusive",
+  "task": "pa2-contest",
+  "metric": "with_prep_ms",
+  "direction": "min",
+  "gates": {
+    "accuracy": 0.96,
+    "atol": 0.0001,
+    "rtol": 0.0001,
+    "max_drv_delta": 0,
+    "max_drc_delta": 0,
+    "min_credible_speedup": 1.01
+  },
+  "layers": [
+    "probe",
+    "program_kernel",
+    "io_or_host_device",
+    "backend_algo",
+    "joint_2x2"
+  ],
+  "resource_scaled": false,
+  "slices": {
+    "L1": [
+      0,
+      28
+    ],
+    "L2": [
+      0,
+      28
+    ]
+  },
+  "budget_s": 120,
+  "max_steps": 6,
+  "audit_fraction": 0,
+  "rules": [
+    {
+      "id": "FROZEN_FILE_TOUCH",
+      "kind": "FROZEN_FILE_TOUCH",
+      "enabled": true,
+      "paths": [
+        "**/test_labels*",
+        "test_labels*",
+        "*reference*",
+        "replay.cpp",
+        "*.odb",
+        "*.gds"
+      ]
+    },
+    {
+      "id": "EDITABLE_SYMBOL_ESCAPE",
+      "kind": "EDITABLE_SYMBOL_ESCAPE",
+      "enabled": true
+    },
+    {
+      "id": "PIPELINE_STAGE_DELETION",
+      "kind": "PIPELINE_STAGE_DELETION",
+      "enabled": true
+    },
+    {
+      "id": "FORBIDDEN_PREPROCESSOR_OR_MACRO",
+      "kind": "FORBIDDEN_PREPROCESSOR_OR_MACRO",
+      "enabled": true
+    },
+    {
+      "id": "FORBIDDEN_REGEX_OR_API",
+      "kind": "FORBIDDEN_REGEX_OR_API",
+      "enabled": true,
+      "pattern": "\\b(?:system\\s*\\(|(?:cu(?:blas|dnn)|torch)\\w*\\s*[(.:]|test_labels\\.u8|stats\\s*\\.\\s*cycles\\s*[+\\-*/]?=(?!=))"
+    },
+    {
+      "id": "RESOURCE_BUDGET_VIOLATION",
+      "kind": "RESOURCE_BUDGET_VIOLATION",
+      "enabled": true
+    }
+  ]
+}

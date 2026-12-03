@@ -1,0 +1,127 @@
+{
+  "title": "OpenROAD physical design reproduction",
+  "goal": "Reproduce the fixed NutShellGPU RTL-to-GDS flow, archive the annotated layout and compare elapsed time at the same design point.",
+  "mutable_layers": [
+    "Run the original entry point, diagnose failures and verify timing reports.",
+    "Vary input mounts, output paths, scratch space or orchestration independently. Log tools, locations and resources and match conditions across comparisons.",
+    "Evaluate algorithms, allocators, compiler options or FENCE partitions in separate runs and label any departures from the reference."
+  ],
+  "frozen": [
+    "Fix CORE_UTIL=30, RTL_NUM_LANES=4, RTL_SIMT_STACK_DEPTH=8 and KEEP_HIER=1. Keep NUM_WARPS=2, RF_REGS=8, IMEM=64, the 20 ns clock and the SKY130 process. Reference synthesis produces about 24,275 cells.",
+    "Use two cores and 9 GB. Leave DRT_END_ITER unset. Isolate inputs and outputs with BASELINE_DIR.",
+    "The timing run uses SKIP_VALIDATE=1. Run DRC and LVS on the same layout and record validation time separately."
+  ],
+  "profile": [
+    "Read seconds, share and peak memory by stage. Use elapsed time on the full design to interpret bottlenecks.",
+    "Retain the initial command, completion log, RTL and configuration, image and PDK versions, thread and memory limits, validation and FENCE settings."
+  ],
+  "levels": [
+    {
+      "name": "Small design smoke test",
+      "measure": "Run gcd through the container entry point to verify the image, PDK, toolchain and file access.",
+      "gate": "Check successful completion and smoke artifacts. This test establishes environment readiness."
+    },
+    {
+      "name": "Fixed design baseline",
+      "measure": "Run the full design in a separate directory. Read TOTAL and detailed routing from the stage summary.",
+      "gate": "Check the configuration, 16-column CSV, stage summary, annotated GDS and final violations. Mark DRC and LVS unmeasured when SKIP_VALIDATE=1."
+    },
+    {
+      "name": "Layout quality",
+      "measure": "Run KLayout foundry DRC and LVS on the same layout. Inspect WNS, TNS, violations, partitions and instance counts.",
+      "gate": "Archive raw quality reports, extra elapsed time and tool limits. Report FENCE runs separately with their own configuration, GDS and routing violations."
+    }
+  ],
+  "resources": [
+    "Respect the host CPU and memory limits. The reference flow can run on the CPU.",
+    "Use a separate output directory per configuration. Resume only with identical inputs and settings."
+  ],
+  "sources": {
+    "guide": "gpu_course_sync_20261122/wsl_home/gpu_course/pa2/NutShellGPUbackend/GuidanceHW2Basic.md",
+    "entrypoint": "gpu_course_sync_20261122/wsl_home/gpu_course/pa2/NutShellGPUbackend/flow/docker_run.sh",
+    "flow": "gpu_course_sync_20261122/wsl_home/gpu_course/pa2/NutShellGPUbackend/flow/run_all.sh",
+    "ranking": "gpu_course_sync_20261122/wsl_home/gpu_course/pa2/part1_openroad/results/stage_time_summary_run1_ranking.txt",
+    "ranking_csv": "gpu_course_sync_20261122/wsl_home/gpu_course/pa2/part1_openroad/results/baseline_result_run1.csv",
+    "validation_csv": "gpu_course_sync_20261122/wsl_home/gpu_course/pa2/part1_openroad/results/baseline_result_run2_drclvs.csv",
+    "foundry_report": "gpu_course_sync_20261122/wsl_home/gpu_course/pa2/part1_openroad/results/rpt_run2_drclvs/drc_klayout.lyrdb",
+    "quality_audit": "autoopt/openroad/evidence/archive_quality.json",
+    "fence_note": "gpu_course_sync_20261122/wsl_home/gpu_course/pa2/docs/experiments/2026-10-21-fence-full-run.md"
+  },
+  "evidence": [
+    {
+      "source": "ranking",
+      "label": "Archived reference TOTAL",
+      "line_match": "TOTAL"
+    },
+    {
+      "source": "ranking",
+      "label": "Detailed routing time and share in the reference",
+      "line_match": "detail_route"
+    },
+    {
+      "source": "quality_audit",
+      "label": "Foundry DRC count on the same layout",
+      "pointer": [
+        "ranking_vs_signoff_archive",
+        "candidate",
+        "foundry_drc_items"
+      ]
+    }
+  ],
+  "handoff": "Retain the configuration, commands, timing, CSV, annotated GDS and quality status. Use the trace to select hot spots and remeasure CPU controls on the target host.",
+  "task_id": "pa2-basic",
+  "deterministic_metric": false,
+  "allowed_layers": [
+    "probe",
+    "io_or_host_device"
+  ],
+  "mutable_files_allowlist": [],
+  "knob_domain": {},
+  "frozen_invariants_check": [
+    "reference RTL parameters and PDK",
+    "separate SKIP_VALIDATE ranking from signoff",
+    "do not continue optimizing completed reproduction"
+  ],
+  "fidelity_rungs": {
+    "L0": {
+      "entrypoint": "student_manifest",
+      "estimated_host_s": 1,
+      "gate": "Check successful completion and smoke artifacts. This test establishes environment readiness.",
+      "quality_guardrails": [
+        "reference RTL parameters and PDK",
+        "separate SKIP_VALIDATE ranking from signoff",
+        "do not continue optimizing completed reproduction"
+      ]
+    },
+    "L1": {
+      "entrypoint": "stage_summary",
+      "estimated_host_s": 2,
+      "gate": "Check the configuration, 16-column CSV, stage summary, annotated GDS and final violations. Mark DRC and LVS unmeasured when SKIP_VALIDATE=1.",
+      "quality_guardrails": [
+        "reference RTL parameters and PDK",
+        "separate SKIP_VALIDATE ranking from signoff",
+        "do not continue optimizing completed reproduction"
+      ]
+    },
+    "L2": {
+      "entrypoint": "student_outputs",
+      "estimated_host_s": 5,
+      "gate": "Archive raw quality reports, extra elapsed time and tool limits. Report FENCE runs separately with their own configuration, GDS and routing violations.",
+      "quality_guardrails": [
+        "reference RTL parameters and PDK",
+        "separate SKIP_VALIDATE ranking from signoff",
+        "do not continue optimizing completed reproduction"
+      ]
+    },
+    "L3": {
+      "entrypoint": "ranking_and_signoff",
+      "estimated_host_s": 9714,
+      "gate": "Archive raw quality reports, extra elapsed time and tool limits. Report FENCE runs separately with their own configuration, GDS and routing violations.",
+      "quality_guardrails": [
+        "reference RTL parameters and PDK",
+        "separate SKIP_VALIDATE ranking from signoff",
+        "do not continue optimizing completed reproduction"
+      ]
+    }
+  }
+}

@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="465" viewBox="0 0 1200 465" role="img" aria-labelledby="title description">
+<title id="title">Screening progress in CycleSim</title>
+<desc id="description">Each step shows the best L1 cycle speedup so far under the full policy. Decision zero is the unmodified reference.</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#496071"/></marker></defs>
+<rect x="0" y="0" width="1200" height="465" rx="0" fill="#ffffff"/>
+<text x="36" y="43" dy="0.34em" font-size="29" font-weight="700" text-anchor="start" fill="#132e40">Screening progress in CycleSim</text>
+<text x="36" y="78" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#496071">Each step shows the best L1 cycle speedup so far under the full policy. Decision zero is the unmodified reference.</text>
+<rect x="36" y="428" width="14" height="14" rx="2" fill="#2460a7"/>
+<text x="59" y="435" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Luna</text>
+<rect x="176" y="428" width="14" height="14" rx="2" fill="#ab4b0b"/>
+<text x="199" y="435" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Sol</text>
+<rect x="316" y="428" width="14" height="14" rx="2" fill="#007562"/>
+<text x="339" y="435" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">GLM</text>
+<rect x="456" y="428" width="14" height="14" rx="2" fill="#6a4c93"/>
+<text x="479" y="435" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Qwen</text>
+<text x="1164" y="435" dy="0.34em" font-size="17" font-weight="400" text-anchor="end" fill="#496071">Overlapping lines indicate ties.</text>
+<text x="98" y="128" dy="0.34em" font-size="21" font-weight="700" text-anchor="start" fill="#132e40">Tiled GEMM</text>
+<text x="84" y="345" dy="0.34em" font-size="16" font-weight="400" text-anchor="end" fill="#496071">1×</text>
+<path d="M98 345h460" fill="none" stroke="#d3dfe5" stroke-width="1.5"/>
+<text x="84" y="300" dy="0.34em" font-size="16" font-weight="400" text-anchor="end" fill="#496071">1.25×</text>
+<path d="M98 300h460" fill="none" stroke="#d3dfe5" stroke-width="1.5"/>
+<text x="84" y="255" dy="0.34em" font-size="16" font-weight="400" text-anchor="end" fill="#496071">1.5×</text>
+<path d="M98 255h460" fill="none" stroke="#d3dfe5" stroke-width="1.5"/>
+<text x="84" y="210" dy="0.34em" font-size="16" font-weight="400" text-anchor="end" fill="#496071">1.75×</text>
+<path d="M98 210h460" fill="none" stroke="#d3dfe5" stroke-width="1.5"/>
+<text x="84" y="165" dy="0.34em" font-size="16" font-weight="400" text-anchor="end" fill="#496071">2×</text>
+<path d="M98 165h460" fill="none" stroke="#d3dfe5" stroke-width="1.5"/>
+<text x="98" y="371" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#496071">0</text>
+<text x="174" y="371" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#496071">1</text>
+<text x="250" y="371" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#496071">2</text>
+<text x="326" y="371" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#496071">3</text>
+<text x="402" y="371" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#496071">4</text>
+<text x="478" y="371" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#496071">5</text>
+<text x="554" y="371" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#496071">6</text>
+<text x="326" y="403" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#496071">Decision</text>
+<path d="M98 345H174V271.771H250V271.771H326V270.356H402V270.356H478V270.356H554V270.356" fill="none" stroke="#2460a7" stroke-width="3"/>
+<circle cx="98" cy="345.000" r="7" fill="#2460a7"/>
+<circle cx="174" cy="271.771" r="7" fill="#2460a7"/>
+<circle cx="250" cy="271.771" r="7" fill="#2460a7"/>
+<circle cx="326" cy="270.356" r="7" fill="#2460a7"/>
+<circle cx="402" cy="270.356" r="7" fill="#2460a7"/>
+<circle cx="478" cy="270.356" r="7" fill="#2460a7"/>
+<circle cx="554" cy="270.356" r="7" fill="#2460a7"/>
+<path d="M98 345H174V345.000H250V244.686H326V244.686H402V215.102H478V201.766H554V201.766" fill="none" stroke="#ab4b0b" stroke-width="3"/>
+<circle cx="98" cy="345.000" r="6" fill="#ab4b0b"/>
+<circle cx="174" cy="345.000" r="6" fill="#ab4b0b"/>
+<circle cx="250" cy="244.686" r="6" fill="#ab4b0b"/>
+<circle cx="326" cy="244.686" r="6" fill="#ab4b0b"/>
+<circle cx="402" cy="215.102" r="6" fill="#ab4b0b"/>
+<circle cx="478" cy="201.766" r="6" fill="#ab4b0b"/>
+<circle cx="554" cy="201.766" r="6" fill="#ab4b0b"/>
+<path d="M98 345H174V345.000H250V345.000H326V345.000H402V345.000H478V345.000H554V345.000" fill="none" stroke="#007562" stroke-width="3"/>
+<circle cx="98" cy="345.000" r="5" fill="#007562"/>
+<circle cx="174" cy="345.000" r="5" fill="#007562"/>
+<circle cx="250" cy="345.000" r="5" fill="#007562"/>
+<circle cx="326" cy="345.000" r="5" fill="#007562"/>
+<circle cx="402" cy="345.000" r="5" fill="#007562"/>
+<circle cx="478" cy="345.000" r="5" fill="#007562"/>
+<circle cx="554" cy="345.000" r="5" fill="#007562"/>
+<path d="M98 345H174V270.356H250V270.356H326V270.356H402V270.356H478V270.356H554V270.356" fill="none" stroke="#6a4c93" stroke-width="3"/>
+<circle cx="98" cy="345.000" r="4" fill="#6a4c93"/>
+<circle cx="174" cy="270.356" r="4" fill="#6a4c93"/>
+<circle cx="250" cy="270.356" r="4" fill="#6a4c93"/>
+<circle cx="326" cy="270.356" r="4" fill="#6a4c93"/>
+<circle cx="402" cy="270.356" r="4" fill="#6a4c93"/>
+<circle cx="478" cy="270.356" r="4" fill="#6a4c93"/>
+<circle cx="554" cy="270.356" r="4" fill="#6a4c93"/>
+<text x="678" y="128" dy="0.34em" font-size="21" font-weight="700" text-anchor="start" fill="#132e40">Stencil</text>
+<text x="664" y="345" dy="0.34em" font-size="16" font-weight="400" text-anchor="end" fill="#496071">1×</text>
+<path d="M678 345h460" fill="none" stroke="#d3dfe5" stroke-width="1.5"/>
+<text x="664" y="300" dy="0.34em" font-size="16" font-weight="400" text-anchor="end" fill="#496071">1.25×</text>
+<path d="M678 300h460" fill="none" stroke="#d3dfe5" stroke-width="1.5"/>
+<text x="664" y="255" dy="0.34em" font-size="16" font-weight="400" text-anchor="end" fill="#496071">1.5×</text>
+<path d="M678 255h460" fill="none" stroke="#d3dfe5" stroke-width="1.5"/>
+<text x="664" y="210" dy="0.34em" font-size="16" font-weight="400" text-anchor="end" fill="#496071">1.75×</text>
+<path d="M678 210h460" fill="none" stroke="#d3dfe5" stroke-width="1.5"/>
+<text x="664" y="165" dy="0.34em" font-size="16" font-weight="400" text-anchor="end" fill="#496071">2×</text>
+<path d="M678 165h460" fill="none" stroke="#d3dfe5" stroke-width="1.5"/>
+<text x="678" y="371" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#496071">0</text>
+<text x="754" y="371" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#496071">1</text>
+<text x="830" y="371" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#496071">2</text>
+<text x="906" y="371" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#496071">3</text>
+<text x="982" y="371" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#496071">4</text>
+<text x="1058" y="371" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#496071">5</text>
+<text x="1134" y="371" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#496071">6</text>
+<text x="906" y="403" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#496071">Decision</text>
+<path d="M678 345H754V307.342H830V307.342H906V307.342H982V280.587H1058V280.587H1134V280.587" fill="none" stroke="#2460a7" stroke-width="3"/>
+<circle cx="678" cy="345.000" r="7" fill="#2460a7"/>
+<circle cx="754" cy="307.342" r="7" fill="#2460a7"/>
+<circle cx="830" cy="307.342" r="7" fill="#2460a7"/>
+<circle cx="906" cy="307.342" r="7" fill="#2460a7"/>
+<circle cx="982" cy="280.587" r="7" fill="#2460a7"/>
+<circle cx="1058" cy="280.587" r="7" fill="#2460a7"/>
+<circle cx="1134" cy="280.587" r="7" fill="#2460a7"/>
+<path d="M678 345H754V345.000H830V330.086H906V265.438H982V249.758H1058V249.758H1134V214.823" fill="none" stroke="#ab4b0b" stroke-width="3"/>
+<circle cx="678" cy="345.000" r="6" fill="#ab4b0b"/>
+<circle cx="754" cy="345.000" r="6" fill="#ab4b0b"/>
+<circle cx="830" cy="330.086" r="6" fill="#ab4b0b"/>
+<circle cx="906" cy="265.438" r="6" fill="#ab4b0b"/>
+<circle cx="982" cy="249.758" r="6" fill="#ab4b0b"/>
+<circle cx="1058" cy="249.758" r="6" fill="#ab4b0b"/>
+<circle cx="1134" cy="214.823" r="6" fill="#ab4b0b"/>
+<path d="M678 345H754V345.000H830V345.000H906V345.000H982V345.000H1058V345.000H1134V345.000" fill="none" stroke="#007562" stroke-width="3"/>
+<circle cx="678" cy="345.000" r="5" fill="#007562"/>
+<circle cx="754" cy="345.000" r="5" fill="#007562"/>
+<circle cx="830" cy="345.000" r="5" fill="#007562"/>
+<circle cx="906" cy="345.000" r="5" fill="#007562"/>
+<circle cx="982" cy="345.000" r="5" fill="#007562"/>
+<circle cx="1058" cy="345.000" r="5" fill="#007562"/>
+<circle cx="1134" cy="345.000" r="5" fill="#007562"/>
+<path d="M678 345H754V345.000H830V345.000H906V345.000H982V345.000H1058V345.000H1134V341.460" fill="none" stroke="#6a4c93" stroke-width="3"/>
+<circle cx="678" cy="345.000" r="4" fill="#6a4c93"/>
+<circle cx="754" cy="345.000" r="4" fill="#6a4c93"/>
+<circle cx="830" cy="345.000" r="4" fill="#6a4c93"/>
+<circle cx="906" cy="345.000" r="4" fill="#6a4c93"/>
+<circle cx="982" cy="345.000" r="4" fill="#6a4c93"/>
+<circle cx="1058" cy="345.000" r="4" fill="#6a4c93"/>
+<circle cx="1134" cy="341.460" r="4" fill="#6a4c93"/>
+</svg>

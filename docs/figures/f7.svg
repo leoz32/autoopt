@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="462" viewBox="0 0 1200 462" role="img" aria-labelledby="title description">
+<title id="title">Model roles and joint edits in CycleSim</title>
+<desc id="description">One experiment varies the planner and coder. A separate stencil replay measures two edits from the same parent.</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#496071"/></marker></defs>
+<rect x="0" y="0" width="1200" height="462" rx="0" fill="#ffffff"/>
+<text x="36" y="43" dy="0.34em" font-size="29" font-weight="700" text-anchor="start" fill="#132e40">Model roles and joint edits in CycleSim</text>
+<text x="36" y="78" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#496071">One experiment varies the planner and coder. A separate stencil replay measures two edits from the same parent.</text>
+<text x="36" y="128" dy="0.34em" font-size="22" font-weight="700" text-anchor="start" fill="#132e40">Planner and coder combinations</text>
+<text x="36" y="160" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">L3 geometric mean on tiled GEMM and stencil</text>
+<text x="36" y="204" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">Planner</text>
+<text x="188" y="204" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#496071">Luna</text>
+<text x="288" y="204" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#496071">Sol</text>
+<text x="388" y="204" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#496071">GLM</text>
+<text x="488" y="204" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#496071">Qwen</text>
+<text x="36" y="253" dy="0.34em" font-size="18" font-weight="700" text-anchor="start" fill="#132e40">Luna</text>
+<rect x="140" y="234" width="96" height="38" rx="0" fill="#d1eee5"/>
+<text x="188" y="253" dy="0.34em" font-size="18" font-weight="700" text-anchor="middle" fill="#132e40">1.722×</text>
+<rect x="240" y="234" width="96" height="38" rx="0" fill="#dfecfc"/>
+<text x="288" y="253" dy="0.34em" font-size="18" font-weight="700" text-anchor="middle" fill="#132e40">1.479×</text>
+<rect x="340" y="234" width="96" height="38" rx="0" fill="#dfecfc"/>
+<text x="388" y="253" dy="0.34em" font-size="18" font-weight="700" text-anchor="middle" fill="#132e40">1.457×</text>
+<rect x="440" y="234" width="96" height="38" rx="0" fill="#d1eee5"/>
+<text x="488" y="253" dy="0.34em" font-size="18" font-weight="700" text-anchor="middle" fill="#132e40">1.615×</text>
+<text x="36" y="295" dy="0.34em" font-size="18" font-weight="700" text-anchor="start" fill="#132e40">Sol</text>
+<rect x="140" y="276" width="96" height="38" rx="0" fill="#eff4f6"/>
+<text x="188" y="295" dy="0.34em" font-size="18" font-weight="400" text-anchor="middle" fill="#132e40">—</text>
+<rect x="240" y="276" width="96" height="38" rx="0" fill="#007562"/>
+<text x="288" y="295" dy="0.34em" font-size="18" font-weight="700" text-anchor="middle" fill="#ffffff">2.447×</text>
+<rect x="340" y="276" width="96" height="38" rx="0" fill="#eff4f6"/>
+<text x="388" y="295" dy="0.34em" font-size="18" font-weight="400" text-anchor="middle" fill="#132e40">—</text>
+<rect x="440" y="276" width="96" height="38" rx="0" fill="#eff4f6"/>
+<text x="488" y="295" dy="0.34em" font-size="18" font-weight="400" text-anchor="middle" fill="#132e40">—</text>
+<text x="36" y="337" dy="0.34em" font-size="18" font-weight="700" text-anchor="start" fill="#132e40">GLM</text>
+<rect x="140" y="318" width="96" height="38" rx="0" fill="#eff4f6"/>
+<text x="188" y="337" dy="0.34em" font-size="18" font-weight="400" text-anchor="middle" fill="#132e40">—</text>
+<rect x="240" y="318" width="96" height="38" rx="0" fill="#eff4f6"/>
+<text x="288" y="337" dy="0.34em" font-size="18" font-weight="400" text-anchor="middle" fill="#132e40">—</text>
+<rect x="340" y="318" width="96" height="38" rx="0" fill="#eff4f6"/>
+<text x="388" y="337" dy="0.34em" font-size="18" font-weight="700" text-anchor="middle" fill="#132e40">1.000×</text>
+<rect x="440" y="318" width="96" height="38" rx="0" fill="#eff4f6"/>
+<text x="488" y="337" dy="0.34em" font-size="18" font-weight="400" text-anchor="middle" fill="#132e40">—</text>
+<text x="36" y="379" dy="0.34em" font-size="18" font-weight="700" text-anchor="start" fill="#132e40">Qwen</text>
+<rect x="140" y="360" width="96" height="38" rx="0" fill="#eff4f6"/>
+<text x="188" y="379" dy="0.34em" font-size="18" font-weight="400" text-anchor="middle" fill="#132e40">—</text>
+<rect x="240" y="360" width="96" height="38" rx="0" fill="#eff4f6"/>
+<text x="288" y="379" dy="0.34em" font-size="18" font-weight="400" text-anchor="middle" fill="#132e40">—</text>
+<rect x="340" y="360" width="96" height="38" rx="0" fill="#eff4f6"/>
+<text x="388" y="379" dy="0.34em" font-size="18" font-weight="400" text-anchor="middle" fill="#132e40">—</text>
+<rect x="440" y="360" width="96" height="38" rx="0" fill="#d1eee5"/>
+<text x="488" y="379" dy="0.34em" font-size="18" font-weight="700" text-anchor="middle" fill="#132e40">1.827×</text>
+<text x="36" y="426" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">Columns identify the coder. Dashes mark untested pairs.</text>
+<text x="606" y="128" dy="0.34em" font-size="22" font-weight="700" text-anchor="start" fill="#132e40">Stencil interaction</text>
+<text x="606" y="160" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">Held-out cycles, lower is faster</text>
+<text x="606" y="215" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">Parent</text>
+<rect x="751" y="206" width="300" height="18" rx="0" fill="#496071"/>
+<text x="1164" y="215" dy="0.34em" font-size="18" font-weight="700" text-anchor="end" fill="#132e40">826,059</text>
+<text x="606" y="257" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">Program</text>
+<rect x="751" y="248" width="297.332" height="18" rx="0" fill="#2460a7"/>
+<text x="1164" y="257" dy="0.34em" font-size="18" font-weight="700" text-anchor="end" fill="#132e40">818,712</text>
+<text x="606" y="299" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">Architecture</text>
+<rect x="751" y="290" width="208.455" height="18" rx="0" fill="#ab4b0b"/>
+<text x="1164" y="299" dy="0.34em" font-size="18" font-weight="700" text-anchor="end" fill="#132e40">573,988</text>
+<text x="606" y="341" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">Joint</text>
+<rect x="751" y="332" width="206.229" height="18" rx="0" fill="#007562"/>
+<text x="1164" y="341" dy="0.34em" font-size="18" font-weight="700" text-anchor="end" fill="#132e40">567,858</text>
+<text x="606" y="391" dy="0.34em" font-size="18" font-weight="700" text-anchor="start" fill="#132e40">Combining both edits beats the faster edit by 1.011×.</text>
+<text x="606" y="426" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">Extra cycles saved relative to additive gains   -1,217</text>
+</svg>

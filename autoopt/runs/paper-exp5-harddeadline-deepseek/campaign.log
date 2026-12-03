@@ -1,0 +1,25 @@
+deepseek_pair stencil_conv2d vanilla_reactive 0 finished 1.0
+deepseek_pair stencil_conv2d vanilla_reactive 1 finished 1.0
+deepseek_pair layernorm_affine autoopt_full 0 finished 1.0
+deepseek_pair layernorm_affine vanilla_reactive 1 finished 1.0
+deepseek_pair gemm_tiled single_layer 1 finished 1.0
+deepseek_pair stencil_conv2d autoopt_full 1 finished 1.0
+deepseek_pair stencil_conv2d single_layer 0 finished 1.0
+deepseek_pair layernorm_affine autoopt_full 1 finished 1.0
+deepseek_pair layernorm_affine vanilla_reactive 0 finished 1.0
+deepseek_pair c2_cnn single_layer 0 finished 1.0
+deepseek_pair gemm_tiled autoopt_full 0 finished 1.0
+deepseek_pair stencil_conv2d autoopt_full 0 finished 1.0
+deepseek_pair layernorm_affine single_layer 0 finished 1.0
+deepseek_pair gemm_tiled vanilla_reactive 1 finished 1.0
+deepseek_pair c2_cnn autoopt_full 0deepseek_pair  finishedgemm_tiled 1.0 single_layer
+ 0deepseek_pair finished  1.0
+gemm_tiled autoopt_full 1 finisheddeepseek_pair  1.0
+gemm_tiled vanilla_reactive 0 finished deepseek_pair layernorm_affine 1.0single_layer 1 finished 1.0
+
+deepseek_pair c2_cnn autoopt_full 1 finished 1.0
+deepseek_pair c2_cnn vanilla_reactive 1 finished 1.0
+deepseek_pair c2_cnn single_layer 1 finished 1.0
+deepseek_pair c2_cnn vanilla_reactive 0 finished 1.0
+deepseek_pair stencil_conv2d single_layer 1 finished 1.0
+primary sessions complete 24

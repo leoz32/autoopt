@@ -1,0 +1,18 @@
+{
+  "base": {
+    "main.cu": "60ed2d789fcc3bcae684186ddaf851b576fe8db523f5d940ec9f10e2b8530682",
+    "CMakeLists.txt": "bbb5b29c15c58c46325aa07f0a348e1f2cc0b3ee14aec9475ecb4a4aa155bc24",
+    "fused.cuh": "df407b5402e375d96159a77c7c63170885df2f3d73b8d41df79fe6d34a7141ff",
+    "fused_h2.cuh": "766d56ac0f8aa4348510ef16efc0384dbf6a997a26a7960f7610be08c60b55f2",
+    "c2_weights.h": "7d304a05f203ce7a3b188b2b43b77c45fa33b9957b3081404d5df6e599803720"
+  },
+  "guide": {
+    "guide_bench.cu": "c3ed882dca8ae2444978ce02ac24353a625807b13edd24c9876064e1d9b5b6ad",
+    "e2e.cuh": "83ed25f0eecaf4c0f9aa8d9e865dda82916b27067411b2ddb5c0af196e3f780f",
+    "fused.cuh": "df407b5402e375d96159a77c7c63170885df2f3d73b8d41df79fe6d34a7141ff",
+    "fused_h2.cuh": "766d56ac0f8aa4348510ef16efc0384dbf6a997a26a7960f7610be08c60b55f2",
+    "fused_h2_u8.cuh": "672c41144337041d71b476a7f27f87bec2b5f5860ea95b2705dbe61f1af83491"
+  },
+  "weight_sha256": "bdd03223eb1ce4739ba3c05461e8758f5873c246eb65713c6612c83054fbd999",
+  "expected_candidate_sha256": "13f76e0d3c1faebe0d524b682bb75c4d0a941322493623349aef334902e5028e"
+}

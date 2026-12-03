@@ -1,0 +1,1 @@
+{"slot":6,"parent_sha":"ab54028a087b9861bbe4dca9b494ca9fa08c110d6b32a1dfb8c1964b597a8e33","status":"coder_failed","inference_s":89.92737583300914,"observations":[],"eval_s":0,"charged_eval_s":0,"origin":"open_model","planned_layer":"program","mechanism":"per_k_slice_smem_ab","elapsed_s":108.58333958301228,"cumulative_eval_s":0.8525820419890806,"running_best_L1_speedup":1.0}

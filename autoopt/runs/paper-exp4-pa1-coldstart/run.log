@@ -1,0 +1,54 @@
+L0 baseline_unopt: 24160.875 reference
+L1 baseline_unopt: 5120.45 reference
+L0 split48: 24160.875 reference
+L1 split48: 4699.12 verified_gain
+L0 reverse_rr: 24155.625 reference
+L1 reverse_rr: 5029.65 verified_gain
+L0 partial_fc: 23466.875 reference
+L1 partial_fc: 4997.715 verified_gain
+L0 partial_fc: 23466.875 reference
+L1 partial_fc: 4997.715 verified_gain
+L0 conv_shift: 24156.5 reference
+L1 conv_shift: 5065.555 verified_gain
+L0 elide_dead_move: 24159.875 reference
+L1 elide_dead_move: 5071.205 verified_gain
+L0 partial_fc_split48: 23466.875 reference
+L1 partial_fc_split48: 4509.275 verified_gain
+L0 partial_fc: 23466.875 reference
+L1 partial_fc: 4997.715 verified_gain
+L0 split48: 24160.875 reference
+L1 split48: 4699.12 verified_gain
+L2 baseline_unopt: 3839.9733333333334 reference
+L2 split48: 3498.5933333333332 verified_gain
+L2 partial_fc: 3726.4616666666666 verified_gain
+L2 partial_fc: 3726.4616666666666 verified_gain
+L2 conv_shift: 3764.7083333333335 verified_gain
+L2 partial_fc_split48: 3471.7533333333336 verified_gain
+L2 split48: 3498.5933333333332 verified_gain
+L3 baseline_unopt: 3536.834 reference
+L3 partial_fc: 3404.866 verified_gain
+L3 partial_fc_split48: 3073.694 verified_gain
+L3 split48: 3110.673 verified_gain
+[
+  {
+    "policy": "vanilla_reactive",
+    "winner": "split48",
+    "L1_speedup": 1.089661468530278,
+    "L2_speedup": 1.097576359260579,
+    "L3_speedup": 1.1369996139099159
+  },
+  {
+    "policy": "forgekernel_like_single_layer",
+    "winner": "partial_fc",
+    "L1_speedup": 1.0245582231079602,
+    "L2_speedup": 1.0304609779518283,
+    "L3_speedup": 1.0387586471831785
+  },
+  {
+    "policy": "autoopt_full",
+    "winner": "partial_fc_split48",
+    "L1_speedup": 1.1355373092126784,
+    "L2_speedup": 1.1060616825696141,
+    "L3_speedup": 1.150678629687926
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "formal_driver.py.txt": {
+    "delete_byte_offsets_zero_based": [
+      5400,
+      5402,
+      5403,
+      5405
+    ],
+    "registered_sha256": "05b70afd6429fd277a546af8b17cdeebc53b3f2a9d71dc7e872ad6754ce58b94"
+  },
+  "native_kernels_and_oracles.py.txt": {
+    "delete_byte_offsets_zero_based": [
+      4604,
+      4606,
+      4607,
+      4609,
+      13541,
+      13543,
+      13544,
+      13546
+    ],
+    "registered_sha256": "e7f513d77477fae5f4311bdb57bab4183512d929a303fc0b748dff466c96dceb"
+  }
+}

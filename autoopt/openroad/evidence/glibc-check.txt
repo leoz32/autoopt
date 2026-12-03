@@ -1,0 +1,8 @@
+ld.so (GNU libc) stable release version 2.39.
+glibc.malloc.tcache_count: 0x0 (min: 0x0, max: 0xffffffffffffffff)
+glibc.malloc.tcache_count: 0x20 (min: 0x0, max: 0xffffffffffffffff)
+total 84960
+dr-xr-xr-x 2 root root     4096 Jan  1  1970 .
+dr-xr-xr-x 3 root root     4096 Jan  1  1970 ..
+-r-xr-xr-x 1 root root 86970560 Jan  1  1970 .openroad-wrapped
+-r-xr-xr-x 1 root root    15920 Jan  1  1970 openroad

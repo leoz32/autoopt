@@ -1,0 +1,15 @@
+gemm_tiled 0 L0 8279 None
+layernorm_affine 0 L0 9847 None
+stencil_conv2d 0 L0 20160 None
+gemm_tiled 0 L1 46068 None
+layernorm_affine 0 L1 33705 None
+stencil_conv2d 0 L1 38829 None
+c2_cnn 1 L0 190334 None
+c2_cnn 0 L0 196703 None
+stencil_conv2d 0 L2 74724 None
+layernorm_affine 0 L2 88118 None
+gemm_tiled 0 L2 136802 None
+c2_cnn 1 L1 395221 None
+c2_cnn 0 L1 411681 None
+c2_cnn 1 L2 572824 None
+c2_cnn 0 L2 633929 None

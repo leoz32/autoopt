@@ -1,0 +1,224 @@
+# AutoOpt
+
+[![Artifact verification](https://github.com/leoz32/autoopt/actions/workflows/ci.yml/badge.svg)](https://github.com/leoz32/autoopt/actions/workflows/ci.yml)
+![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-32658a)
+![NVIDIA Volta through Blackwell](https://img.shields.io/badge/NVIDIA-sm__70–sm__120-477619)
+[![License](https://img.shields.io/badge/license-MIT-48566a)](LICENSE)
+
+AutoOpt searches for changes to GPU programs, simulated microarchitecture and host software. It uses profiles and previous experiments to choose **where to intervene** and **which measurement can justify adopting the change**.
+
+A faster sparse kernel can lose its advantage when the caller sorts rows and restores output order. A routing algorithm can win on query time and lose on process time. AutoOpt records both measurements, preserves failed predictions and evaluates the selected implementation on a reserved input.
+
+[Quickstart](#quickstart) · [GPU targets](#gpu-targets) · [Studio gallery](#web-studio) · [Results](#recorded-experiments) · [Offline verification](#offline-verification)
+
+## Universal NVIDIA GPU Target Selector & Auto-Detection
+
+Discover local or remote devices from Volta through Blackwell (`sm_70–sm_120`). Select a target in the browser, inspect its compiler plan and run a measured workload. On a CPU-only machine, explore the archived experiments and run the standalone routing replay.
+
+![Three layers connect task contracts and the Studio to the search controller, NVIDIA devices, CycleSim and OpenROAD.](docs/figures/f1.svg)
+
+The planner predicts a measurable effect. The coder edits a named parent. An independent evaluator checks the contract, screens candidates and reserves the expensive target run for a sealed choice. A shared ledger connects every proposal to its inputs, source changes, counter observations and device allocation. [System design](autoopt/DESIGN.md) · [Experimental decisions](autoopt/DECISIONS.md)
+
+![Search from correctness checks through screening and paired validation to holdout evaluation. Transfer compares a direct replay with cold and source-conditioned search.](docs/figures/f2.svg)
+
+## Quickstart
+
+Use Git and Python 3.11 or newer. Browsing recorded studies needs only the Python standard library. These examples run without a model account on a fresh checkout.
+
+```sh
+git clone https://github.com/leoz32/autoopt.git
+cd autoopt
+python3 -m autoopt.cli gpu-probe
+python3 -m autoopt.cli serve --port 8765
+```
+
+Open [Web Studio](http://127.0.0.1:8765). The server binds to loopback. Start with **GPU Targets & Matrix** to inspect the local compiler plan or open a recorded comparison. Use a second terminal for the examples below.
+
+### Run a local GPU benchmark
+
+On a Linux NVIDIA workstation, put `nvidia-smi` and `nvcc` on the path and install a host compiler compatible with the toolkit. This sparse matrix experiment screens six implementations, charges preparation to the request and measures the selected variants. It uses a deterministic candidate menu. Omit `--gpu` to let the scheduler select an eligible device.
+
+```sh
+python3 -m autoopt.v2.exp10_spmv --measure local --gpu 0 --output ../csr-run
+```
+
+Inspect the device report first if the worker reports missing telemetry, an occupied device or an unavailable compiler. Keep outputs in a fresh directory. A missing NVIDIA driver produces an unavailable probe result and an empty device list.
+
+### Replay a routing workload on the CPU
+
+Install a C++17 compiler. The bundled capture contains 28 routing snapshots and 119 ordered requests. Start a fresh study to compare path, cost and status against an independent reference. The search budget excludes some mandatory setup and verification time.
+
+```sh
+python3 autoopt/intake.py openroad-drt
+python3 -m autoopt.cli step --task openroad-drt --study reviewer-routing --budget-s 30
+python3 -m autoopt.cli board --study reviewer-routing
+```
+
+Other built-in contracts are `cuda-cnn`, `cyclesim-cnn` and `openroad-flow`. Their archived evidence is included. Fresh executions need the matching model, simulator or physical-design inputs. The CLI also accepts the original IDs stored in historical ledgers.
+
+### Bring a project
+
+Declare the reference, editable regions, allowed settings, input levels and oracle commands in a task manifest. The example includes a paged attention implementation and an independent numerical check. Its isolated executor uses Seatbelt on macOS or Bubblewrap with unprivileged user namespaces on Linux.
+
+```sh
+python3 -m autoopt.v2.generic_check
+python3 -m autoopt.cli optimize --task custom:examples/flash_tile_demo/task.json \
+  --study reviewer-attention --budget-s 60 --max-steps 1
+```
+
+The default offline proposer works on a fresh checkout. Selecting a model provider uses the configured account. The Studio can assign different planner and coder roles. [Workspace registration and manifest format](examples/flash_tile_demo/README.md) · [Fixed Hopper CUDA example](examples/flash_tile_demo/task.cuda.json)
+
+## GPU targets
+
+The worker joins the device inventory and process telemetry by UUID. Compute capability selects the code target. Product names below illustrate each family. Discovery and compiler selection have offline fixtures across these families. Physical timing evidence covers the reference tiers listed under [Recorded experiments](#recorded-experiments).
+
+| Architecture | Compute targets | Example devices |
+| --- | --- | --- |
+| Volta | `sm_70` | V100 |
+| Turing | `sm_75` | T4, RTX 2080 Ti |
+| Ampere | `sm_80`, `sm_86` | A100, A40, A10, RTX 3080 and 3090 |
+| Ada Lovelace | `sm_89` | L4, L40S, RTX 4080 and 4090 |
+| Hopper | `sm_90`, optional `sm_90a` | H100, H200 |
+| Blackwell | `sm_100`, `sm_120` | B100, B200, RTX 5090 |
+
+The probe reports visible memory, device scope, driver properties when available, occupancy by other processes and the compiler decision. With native toolkit support, the worker emits SASS and portable PTX. For a newer device it selects the highest compatible generic PTX target the toolkit exposes. The installed driver must support that PTX and the workload must compile for the selected virtual architecture. Architecture-specific Hopper instructions require an explicit compatible target. If the toolkit has dropped an older target and lacks a compatible PTX dialect, select a suitable `nvcc` in the registry.
+
+[NVIDIA device capabilities](https://developer.nvidia.com/cuda/gpus) · [Legacy capabilities](https://developer.nvidia.com/cuda/legacy-gpus) · [CUDA compiler reference](https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/index.html) · [Blackwell compatibility](https://docs.nvidia.com/cuda/blackwell-compatibility-guide/index.html)
+
+### Local and SSH configuration
+
+`local` works without a configuration file. To register additional devices, place a JSON file at `~/.config/autoopt/targets.json` or set `AUTOOPT_TARGETS_FILE`. Use a host alias from your SSH configuration. The target needs Python, a writable worker directory and the GPU tools. Keep connection settings outside the repository.
+
+```json
+{
+  "targets": {
+    "local": {"mode": "local", "max_leased_gpus": 1},
+    "compute": {
+      "mode": "ssh",
+      "host": "gpu-worker",
+      "nvcc": "nvcc",
+      "work_dir": "~/.cache/autoopt/worker",
+      "max_idle_mib": 300,
+      "max_leased_gpus": 2
+    }
+  }
+}
+```
+
+```sh
+python3 -m autoopt.cli gpu-probe --list
+python3 -m autoopt.cli gpu-probe --target compute
+python3 -m autoopt.v2.exp10_spmv --measure compute --output ../remote-csr
+```
+
+On a mixed host, use the optional `gpu` ordinal to pin separate aliases. The Studio reads registered targets. A probe reports availability at one instant. Admission checks the device again under an exclusive lock before timing. It requires zero compute contexts, zero utilization and memory below the configured limit. An existing idle display context may stay. A foreign compute context or new foreign graphics context interrupts the AutoOpt child and invalidates the block. The scheduler releases devices during model deliberation. Cooperating workers share locks within the same account and lease directory.
+
+### Optional model-driven search
+
+Configure providers under **Model Providers** before starting a live campaign. These commands dispatch model requests and use GPU time. Use one output directory per campaign. Repeat `--platform` for a transfer study and run the deterministic sparse controls for the same targets in that directory before verifying the full study.
+
+```sh
+python3 -m autoopt.v2.exp10_spmv --measure local compute --output ../campaign
+python3 -m autoopt.v2.exp10_cuda --platform local --platform compute --wave 2 --output ../campaign
+python3 -m autoopt.v2.exp10_cuda --platform local --platform compute --wave 3 --output ../campaign
+python3 -m autoopt.v2.verify_gpu --output ../campaign
+```
+
+Wave 2 runs the primary search and directed transfers. Wave 3 fills the remaining model and policy comparisons. Use the recorded Studio views for offline inspection.
+
+## Web Studio
+
+### Select a target and inspect admission
+
+The selector reports live device state and the compilation plan. Recorded reference tiers remain available without a connected device.
+
+![English target selector, supported architectures, leases and recorded tiers](docs/demo/studio-platforms.png)
+
+### Inspect a transfer
+
+Open a direction and workload to compare direct replay, cold search and conditioned transfer. Inspect both process orders, the source choice and the kernel or host changes on the target.
+
+![Directed comparison with paired scores and source differences](docs/demo/studio-transfer.png)
+
+### Follow a search
+
+Compare policies on the same workload. Select a decision to inspect its parent, proposed edit, measured counters and validation outcome.
+
+![Policy trajectories and recorded decisions](docs/demo/studio-evolution.png)
+
+### Exercise a contract
+
+Inspect the editable surface, frozen inputs and resource ceilings. Run the seven violation fixtures and the legal control from the browser.
+
+![Contract editor with seven blocked violations and a passing legal control](docs/demo/studio-guardrails.png)
+
+## Recorded experiments
+
+The archive separates physical request latency, deterministic simulated cycles and CPU process time. A ratio above one favors the selected implementation. The six CUDA workloads cover paged attention, GEMM with SiLU, residual RMS normalization, cross-entropy, sparse matrix multiplication and halo convolution.
+
+| Reference architecture tier | Measurement | Luna Full | Sol Full |
+| --- | --- | ---: | ---: |
+| Ampere GDDR6X · `sm_86` · PCIe | Six CUDA workloads | 1.593× | 1.690× |
+| Ampere HBM2 · `sm_80` · 40 MB L2 | Six CUDA workloads | 1.338× | 1.491× |
+| Hopper HBM3 · `sm_90` · virtualized slice | Six CUDA workloads | 5.020× | 6.183× |
+| CycleSim · 16 simulated multiprocessors · 64 KiB SRAM each | Cycles per workload | [Policy matrix](docs/figures/f3.svg) | [Trajectories](docs/figures/f4.svg) |
+| OpenROAD detailed routing · CPU host | Replay and native process time | [Worker results](docs/figures/f8.svg) | [Protocol](autoopt/v2/EDA_CPU.md) |
+
+CUDA entries are geometric means of held-out synchronized request ratios. Of 144 primary sessions, 143 yielded scores. One GLM sparse search exhausted its budget without an evaluable edit. The Hopper allocation exposed 8,806 MiB. Its sparse result is sensitive to long requests. Luna Full scored 28.215× using the registered process medians and 3.433× when pooling arithmetic means across both orders. Memory labels describe the reference tier. Timers cannot isolate achieved memory bandwidth or cache behavior.
+
+![Held-out results by workload, architecture tier, model and policy](docs/figures/f3.svg)
+
+### Does source experience transfer?
+
+Across six ordered directions and six workloads, conditioned search beat cold search in 17 of 36 primary comparisons. Twelve wins persisted when the order reversed. Three of six directional rankings changed leaders. Each comparison matches the target device across arms. Some directions reuse a cold selection. When a device became unavailable, the archive retained the checkpoint and recorded any replacement and new timings.
+
+In one cross-entropy transfer from `sm_80` to `sm_86`, all arms used the same vectorized reduction. Direct replay kept four streams and reached 2.047×. Conditioned search chose one stream and reached 2.458×. Cold search also selected pinned staging memory and reached 3.017×. The host policy changed which implementation won.
+
+![Staging fractions and both timing orders for every transfer direction](docs/figures/f5.svg)
+
+### When does a controller component help?
+
+On four matched CycleSim workloads, Luna Full achieved 1.533×. Pooling history reduced the mean to 1.457×. Removing the cost divisor raised it to 1.955×. Each configuration uses one seed. These results expose a tradeoff in how the controller allocates a small search budget. [Search trajectories](docs/figures/f4.svg) · [Role pairings and common-parent controls](docs/figures/f7.svg)
+
+![CycleSim component ablations and matched model controls](docs/figures/f6.svg)
+
+### Does a local gain survive integration?
+
+On held-out routing snapshots the query-only choice spent 0.71 ms searching and 116.64 ms in the process. The cost-aware choice finished in 66.33 ms. A separate native worker experiment combined early rejection with jemalloc and achieved 1.033× with all 107 geometry markers matching. This result covers one restored worker. [Native evidence](autoopt/v2/EDA_CPU.md) · [Admission and throughput](docs/figures/f9.svg)
+
+![Routing selection, native worker checks and sparse row sorting by reference tier](docs/figures/f8.svg)
+
+## Offline verification
+
+Run the release check in a fresh full clone before creating local run state. It verifies the English and manuscript exclusions, archive contents, size limits, seven study manifests, platform index, evaluator identities and reconstructed decisions. Maintainers can supply a private file with `identifiers` and `ports` arrays through `AUTOOPT_PRIVACY_POLICY`. The history check scans all objects reachable from the supplied revision.
+
+```sh
+python3 -B tools/check_publication.py
+python3 -B tools/release_check.py --history HEAD
+python3 -B -m autoopt.v2.check_gpu_targets
+python3 -B -m autoopt.v2.verify_gpu
+python3 -B -m autoopt.web.check_http
+python3 -B tools/render_figures.py
+git diff --exit-code -- docs/figures
+```
+
+For interactive tests install Chrome or Chromium and a recent Node.js with global WebSocket support. Set `CHROME_EXECUTABLE` when needed. Run `python3 -B -m autoopt.web.check_ui` and `python3 -B -m autoopt.web.check_platforms --browser`. Use `check_ui --capture-demo` through the same module to refresh the gallery.
+
+The reader opens compressed JSON, per-study ZIP files and indexed XZ bundles directly. Identical evidence may share a relative symlink. To inspect unpacked records, use `python3 -m autoopt.packed_evidence --unpack` in a disposable copy. Source normalization metadata records how to recover registered evaluator bytes. Historical IDs remain stable across exports.
+
+This edition starts a new public history. Use a fresh clone if you have an earlier checkout.
+
+## Repository structure
+
+| Path | Contents |
+| --- | --- |
+| [autoopt/cli.py](autoopt/cli.py) | Command line, task aliases and Studio launcher |
+| [autoopt/tasks](autoopt/tasks/) | Built-in contracts and acceptance criteria |
+| [autoopt/v2](autoopt/v2/) | Planner, coder, guards, ledger, schedulers and measurement adapters |
+| [GPU target engine](autoopt/v2/gpu_targets.py) | Capability discovery, device properties and compiler selection |
+| [autoopt/web](autoopt/web/) | Studio server, client and browser tests |
+| [autoopt/runs](autoopt/runs/) | Recorded studies, decisions, measurements and manifests |
+| [fixtures](fixtures/) | Routing inputs and native replay headers |
+| [examples](examples/) | Standalone attention project and task manifests |
+| [tools](tools/) | Verification, packaging and deterministic SVG generation |
+| [docs/figures](docs/figures/) · [docs/demo](docs/demo/) | Generated diagrams, charts and Studio captures |

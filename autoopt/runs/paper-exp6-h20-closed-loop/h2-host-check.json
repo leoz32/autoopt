@@ -1,0 +1,1 @@
+{"scope":"CPU oracle smoke","elements_checked":7119,"corruption_controls":5,"max_abs_error":2.76678348e-07,"gpu_metric":null,"cuda_execution":false,"remote_execution":false,"manifest_entries":24,"shared_harness_sha256":"342101c6fafcd2989e4b9ba7bf6e71ea74cae75595b2469f4365a815898f5989","candidate_sha256":"de254e98fcf5054d52d407f29d44d35204a6c1d1d6b71b3604b1fcf8e144603d"}

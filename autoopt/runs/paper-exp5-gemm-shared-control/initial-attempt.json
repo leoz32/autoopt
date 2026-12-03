@@ -1,0 +1,1 @@
+{"phase":"first compile of tiled source","result":"rejected","reason":"NTCC rejects inline assembly inside a source-level loop. Move the uniform loop into the top-level assembly template.","observed_cells":["L0-00.json"],"tiled_simulations":0,"changed":"assembly spelling only; shapes, hardware, scalar observation and four-cell selection preserved."}

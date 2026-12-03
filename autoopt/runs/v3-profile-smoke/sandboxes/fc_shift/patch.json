@@ -1,0 +1,1 @@
+{"region_replace":[{"path":"c2f.ntcu","old":"        \"MOV32I %1, 16, 0;\"\n        \"IDIV %12, %2, %1, 0, 0;\"\n        \"MOV32I","new":"        \"MOV32I %1, 4, 0;\"\n        \"SHR %12, %2, %1, 0, 0;\"\n        \"MOV32I","count":2}]}

@@ -1,0 +1,1 @@
+[{"provider":"deepseek","model":"deepseek-flash","latency_ms":530.0,"connected":true,"json_ok":true},{"provider":"deepseek_r1","model":"deepseek-flash","latency_ms":554.1,"reasoning_summary":"","summary_source":"public final decision","connected":true,"json_ok":true},{"provider":"codex_cli","model":"gpt-6.2-sol","latency_ms":55668.0,"connected":true,"json_ok":true}]

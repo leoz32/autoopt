@@ -1,0 +1,1 @@
+{"study":"paper-exp4-live-llm","provider":"codex_cli","live":true,"steps":[{"step":"provider_or_candidate_failure","error":"TimeoutExpired","detail":""}],"prior_attempt":"initial-attempt.json","scope":"bounded assembly-edit exercise using one known search slice; separate from the cold-start policy comparison","successful_model_calls":0}

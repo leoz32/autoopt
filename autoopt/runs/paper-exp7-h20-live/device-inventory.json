@@ -1,0 +1,1 @@
+{"available":true,"gpus":[{"capacity_mib":8758,"capacity_scope":"logical device","index":0,"inventory_source":"CUDA Driver API","name":"NVIDIA H20","sm_utilization":null,"used_mib":null}],"node":"h20-node-0","reason":null,"ssh_controlmaster_reused":true}
