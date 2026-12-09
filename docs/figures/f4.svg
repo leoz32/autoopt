@@ -54,19 +54,22 @@
 <text x="343" y="442" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">AutoOpt-KB</text>
 <rect x="462" y="435" width="14" height="14" rx="2" fill="#007562"/>
 <text x="485" y="442" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">AutoOpt-Evolve</text>
-<text x="620" y="128" dy="0.34em" font-size="21" font-weight="700" text-anchor="start" fill="#132e40">Ampere sm_86 OpenTuner &amp; PA2 GPU (vs CPU)</text>
-<text x="620" y="186" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">OpenTuner (B18)</text>
-<rect x="845" y="175" width="33.834" height="22" rx="0" fill="#2460a7"/>
-<text x="889.834" y="186" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#132e40">1.69×</text>
-<text x="620" y="234" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">PA2 Kernel-Only</text>
-<rect x="845" y="223" width="103.18" height="22" rx="0" fill="#496071"/>
-<text x="959.18" y="234" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#132e40">5.16×</text>
-<text x="620" y="282" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">PA2 Naive AI</text>
-<rect x="845" y="271" width="112.998" height="22" rx="0" fill="#ab4b0b"/>
-<text x="968.998" y="282" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#132e40">5.65×</text>
-<text x="620" y="330" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#132e40">PA2 AutoOpt-Evolve</text>
-<rect x="845" y="319" width="253.7" height="22" rx="0" fill="#007562"/>
-<text x="1109.7" y="330" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">12.69×</text>
-<text x="620" y="392" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">OpenTuner 3-seed B6/B12/B18: 1.51× / 1.68× / 1.69×</text>
+<text x="620" y="128" dy="0.34em" font-size="20" font-weight="700" text-anchor="start" fill="#132e40">Ampere sm_86 / sm_80 OpenTuner &amp; PA2 GPU (vs CPU)</text>
+<text x="620" y="178" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#132e40">OpenTuner (sm_86, B18)</text>
+<rect x="845" y="168" width="33.834" height="20" rx="0" fill="#2460a7"/>
+<text x="889.834" y="178" dy="0.34em" font-size="16" font-weight="700" text-anchor="start" fill="#132e40">1.69×</text>
+<text x="620" y="218" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#132e40">OpenTuner (sm_80, B18)</text>
+<rect x="845" y="208" width="33.462" height="20" rx="0" fill="#2460a7"/>
+<text x="889.462" y="218" dy="0.34em" font-size="16" font-weight="700" text-anchor="start" fill="#132e40">1.67×</text>
+<text x="620" y="258" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#132e40">PA2 Kernel-Only (sm_86)</text>
+<rect x="845" y="248" width="103.18" height="20" rx="0" fill="#496071"/>
+<text x="959.18" y="258" dy="0.34em" font-size="16" font-weight="700" text-anchor="start" fill="#132e40">5.16×</text>
+<text x="620" y="298" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#132e40">PA2 Naive AI (sm_86)</text>
+<rect x="845" y="288" width="112.998" height="20" rx="0" fill="#ab4b0b"/>
+<text x="968.998" y="298" dy="0.34em" font-size="16" font-weight="700" text-anchor="start" fill="#132e40">5.65×</text>
+<text x="620" y="338" dy="0.34em" font-size="16" font-weight="700" text-anchor="start" fill="#132e40">PA2 AutoOpt (sm_86)</text>
+<rect x="845" y="328" width="253.7" height="20" rx="0" fill="#007562"/>
+<text x="1109.7" y="338" dy="0.34em" font-size="16" font-weight="700" text-anchor="start" fill="#007562">12.69×</text>
+<text x="620" y="392" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">OpenTuner B18 (3s): 1.69× (sm_86) / 1.67× (sm_80)</text>
 <text x="620" y="442" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">PA2 GPU paths match CPU Dijkstra 100% bit-for-bit across 12 unseen L3 tiles.</text>
 </svg>

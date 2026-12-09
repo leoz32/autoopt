@@ -451,21 +451,24 @@ def convergence(sim, v10):
     for i, (_, lbl, col) in enumerate(specs):
         f.key(36 + i * 142, 442, col, lbl)
 
-    f.text(620, 128, "Ampere sm_86 OpenTuner & PA2 GPU (vs CPU)", 21, INK, True)
+    f.text(620, 128, "Ampere sm_86 / sm_80 OpenTuner & PA2 GPU (vs CPU)", 20, INK, True)
+    ota = v10.get("open_cuda", {}).get("opentuner", {}).get("a100", {}).get("summary_geomean_3seed", {})
     ot_vals = [ot.get(b, {}).get("median", 1.0) for b in ("B6", "B12", "B18")]
+    ota_vals = [ota.get(b, {}).get("median", 1.0) for b in ("B6", "B12", "B18")]
     bars = [
-        ("OpenTuner (B18)", ot_vals[-1], BLUE),
-        ("PA2 Kernel-Only", pa2.get("kernel_only", {}).get("vs_cpu", {}).get("median", 5.159), MUTED),
-        ("PA2 Naive AI", pa2.get("naive_ai", {}).get("vs_cpu", {}).get("median", 5.650), AMBER),
-        ("PA2 AutoOpt-Evolve", pa2.get("autoopt_evolve", {}).get("vs_cpu", {}).get("median", 12.685), TEAL),
+        ("OpenTuner (sm_86, B18)", ot_vals[-1], BLUE),
+        ("OpenTuner (sm_80, B18)", ota_vals[-1], BLUE),
+        ("PA2 Kernel-Only (sm_86)", pa2.get("kernel_only", {}).get("vs_cpu", {}).get("median", 5.159), MUTED),
+        ("PA2 Naive AI (sm_86)", pa2.get("naive_ai", {}).get("vs_cpu", {}).get("median", 5.650), AMBER),
+        ("PA2 AutoOpt (sm_86)", pa2.get("autoopt_evolve", {}).get("vs_cpu", {}).get("median", 12.685), TEAL),
     ]
     scale = 260.0 / max([v for _, v, _ in bars] + [13.0])
     for i, (lbl, v, col) in enumerate(bars):
-        yy = 186 + i * 48
-        f.text(620, yy, lbl, 17, INK, i == 3)
-        f.box(845, yy - 11, v * scale, 22, col)
-        f.text(856 + v * scale, yy, f"{v:.2f}×", 17, col if i == 3 else INK, True)
-    f.text(620, 392, f"OpenTuner 3-seed B6/B12/B18: {ot_vals[0]:.2f}× / {ot_vals[1]:.2f}× / {ot_vals[2]:.2f}×", 16, MUTED)
+        yy = 178 + i * 40
+        f.text(620, yy, lbl, 16, INK, i == 4)
+        f.box(845, yy - 10, v * scale, 20, col)
+        f.text(856 + v * scale, yy, f"{v:.2f}×", 16, col if i == 4 else INK, True)
+    f.text(620, 392, f"OpenTuner B18 (3s): {ot_vals[2]:.2f}× (sm_86) / {ota_vals[2]:.2f}× (sm_80)", 16, MUTED)
     f.text(620, 442, "PA2 GPU paths match CPU Dijkstra 100% bit-for-bit across 12 unseen L3 tiles.", 16, MUTED)
     f.save(4)
 

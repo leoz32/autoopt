@@ -791,10 +791,2364 @@
     "distilled_cards_autoopt": {
       "positive": 32,
       "refuted": 38
+    },
+    "by_model": {
+      "codex_luna": {
+        "workloads": {
+          "gemm_tiled": {
+            "naive_ai": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "B6": {
+                "n": 3,
+                "median": 1.0,
+                "min": 1.0,
+                "max": 1.3291,
+                "geomean": 1.0995,
+                "values": [
+                  1.0,
+                  1.0,
+                  1.3291
+                ]
+              },
+              "B12": {
+                "n": 3,
+                "median": 1.5058,
+                "min": 1.0,
+                "max": 1.771,
+                "geomean": 1.3867,
+                "values": [
+                  1.771,
+                  1.0,
+                  1.5058
+                ]
+              },
+              "B18": {
+                "n": 3,
+                "median": 1.771,
+                "min": 1.35,
+                "max": 1.7807,
+                "geomean": 1.6207,
+                "values": [
+                  1.771,
+                  1.35,
+                  1.7807
+                ]
+              },
+              "auto_2x2_triggers": 0,
+              "target_l1": 2.0,
+              "slots_to_target": [
+                null,
+                null,
+                null
+              ],
+              "median_slots_to_target": null,
+              "hit_rate": "0/3"
+            },
+            "program_only": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "B6": {
+                "n": 3,
+                "median": 1.3768,
+                "min": 1.3621,
+                "max": 1.5888,
+                "geomean": 1.439,
+                "values": [
+                  1.3621,
+                  1.3768,
+                  1.5888
+                ]
+              },
+              "B12": {
+                "n": 3,
+                "median": 1.5888,
+                "min": 1.3621,
+                "max": 1.7805,
+                "geomean": 1.5677,
+                "values": [
+                  1.3621,
+                  1.7805,
+                  1.5888
+                ]
+              },
+              "B18": {
+                "n": 3,
+                "median": 1.5888,
+                "min": 1.3621,
+                "max": 1.7805,
+                "geomean": 1.5677,
+                "values": [
+                  1.3621,
+                  1.7805,
+                  1.5888
+                ]
+              },
+              "auto_2x2_triggers": 0,
+              "target_l1": 2.0,
+              "slots_to_target": [
+                null,
+                null,
+                null
+              ],
+              "median_slots_to_target": null,
+              "hit_rate": "0/3"
+            },
+            "autoopt_evolve": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "B6": {
+                "n": 3,
+                "median": 1.6307,
+                "min": 1.0087,
+                "max": 1.6307,
+                "geomean": 1.3894,
+                "values": [
+                  1.6307,
+                  1.0087,
+                  1.6307
+                ]
+              },
+              "B12": {
+                "n": 3,
+                "median": 2.1742,
+                "min": 1.6307,
+                "max": 2.3273,
+                "geomean": 2.0207,
+                "values": [
+                  1.6307,
+                  2.3273,
+                  2.1742
+                ]
+              },
+              "B18": {
+                "n": 3,
+                "median": 2.3273,
+                "min": 2.2369,
+                "max": 2.568,
+                "geomean": 2.3734,
+                "values": [
+                  2.568,
+                  2.3273,
+                  2.2369
+                ]
+              },
+              "auto_2x2_triggers": 2,
+              "target_l1": 2.0,
+              "slots_to_target": [
+                null,
+                null,
+                7
+              ],
+              "median_slots_to_target": 7.0,
+              "hit_rate": "1/3"
+            },
+            "autoopt_evolve_kb": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "B6": {
+                "n": 3,
+                "median": 1.6307,
+                "min": 1.6307,
+                "max": 2.4056,
+                "geomean": 1.8563,
+                "values": [
+                  1.6307,
+                  2.4056,
+                  1.6307
+                ]
+              },
+              "B12": {
+                "n": 3,
+                "median": 2.1742,
+                "min": 2.1372,
+                "max": 2.292,
+                "geomean": 2.2002,
+                "values": [
+                  2.1742,
+                  2.1372,
+                  2.292
+                ]
+              },
+              "B18": {
+                "n": 3,
+                "median": 2.2369,
+                "min": 2.1372,
+                "max": 2.292,
+                "geomean": 2.2211,
+                "values": [
+                  2.2369,
+                  2.1372,
+                  2.292
+                ]
+              },
+              "auto_2x2_triggers": 2,
+              "target_l1": 2.0,
+              "slots_to_target": [
+                12,
+                7,
+                9
+              ],
+              "median_slots_to_target": 9.0,
+              "hit_rate": "3/3"
+            }
+          },
+          "layernorm_affine": {
+            "naive_ai": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "B6": {
+                "n": 3,
+                "median": 1.8111,
+                "min": 1.762,
+                "max": 1.8465,
+                "geomean": 1.8062,
+                "values": [
+                  1.8465,
+                  1.8111,
+                  1.762
+                ]
+              },
+              "B12": {
+                "n": 3,
+                "median": 1.8111,
+                "min": 1.762,
+                "max": 1.8465,
+                "geomean": 1.8062,
+                "values": [
+                  1.8465,
+                  1.8111,
+                  1.762
+                ]
+              },
+              "B18": {
+                "n": 3,
+                "median": 1.8465,
+                "min": 1.6354,
+                "max": 2.016,
+                "geomean": 1.8259,
+                "values": [
+                  1.8465,
+                  1.6354,
+                  2.016
+                ]
+              },
+              "auto_2x2_triggers": 0,
+              "target_l1": 2.5,
+              "slots_to_target": [
+                null,
+                null,
+                null
+              ],
+              "median_slots_to_target": null,
+              "hit_rate": "0/3"
+            },
+            "program_only": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "B6": {
+                "n": 3,
+                "median": 1.0664,
+                "min": 1.0663,
+                "max": 1.772,
+                "geomean": 1.2631,
+                "values": [
+                  1.772,
+                  1.0664,
+                  1.0663
+                ]
+              },
+              "B12": {
+                "n": 3,
+                "median": 1.1114,
+                "min": 1.0669,
+                "max": 1.7777,
+                "geomean": 1.2822,
+                "values": [
+                  1.7777,
+                  1.0669,
+                  1.1114
+                ]
+              },
+              "B18": {
+                "n": 3,
+                "median": 1.7777,
+                "min": 1.0669,
+                "max": 2.016,
+                "geomean": 1.5637,
+                "values": [
+                  1.7777,
+                  1.0669,
+                  2.016
+                ]
+              },
+              "auto_2x2_triggers": 0,
+              "target_l1": 2.5,
+              "slots_to_target": [
+                null,
+                null,
+                null
+              ],
+              "median_slots_to_target": null,
+              "hit_rate": "0/3"
+            },
+            "autoopt_evolve": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "B6": {
+                "n": 3,
+                "median": 2.0193,
+                "min": 1.7994,
+                "max": 3.2131,
+                "geomean": 2.2686,
+                "values": [
+                  1.7994,
+                  3.2131,
+                  2.0193
+                ]
+              },
+              "B12": {
+                "n": 3,
+                "median": 3.3811,
+                "min": 2.0193,
+                "max": 3.4206,
+                "geomean": 2.8584,
+                "values": [
+                  2.0193,
+                  3.4206,
+                  3.3811
+                ]
+              },
+              "B18": {
+                "n": 3,
+                "median": 3.3811,
+                "min": 3.2809,
+                "max": 3.4206,
+                "geomean": 3.3603,
+                "values": [
+                  3.2809,
+                  3.4206,
+                  3.3811
+                ]
+              },
+              "auto_2x2_triggers": 3,
+              "target_l1": 2.5,
+              "slots_to_target": [
+                null,
+                null,
+                null
+              ],
+              "median_slots_to_target": null,
+              "hit_rate": "0/3"
+            },
+            "autoopt_evolve_kb": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "B6": {
+                "n": 3,
+                "median": 2.2851,
+                "min": 1.9061,
+                "max": 3.1924,
+                "geomean": 2.4047,
+                "values": [
+                  1.9061,
+                  3.1924,
+                  2.2851
+                ]
+              },
+              "B12": {
+                "n": 3,
+                "median": 2.4477,
+                "min": 1.9458,
+                "max": 3.1924,
+                "geomean": 2.4774,
+                "values": [
+                  1.9458,
+                  3.1924,
+                  2.4477
+                ]
+              },
+              "B18": {
+                "n": 3,
+                "median": 2.6463,
+                "min": 2.4219,
+                "max": 3.1924,
+                "geomean": 2.7351,
+                "values": [
+                  2.4219,
+                  3.1924,
+                  2.6463
+                ]
+              },
+              "auto_2x2_triggers": 3,
+              "target_l1": 2.5,
+              "slots_to_target": [
+                null,
+                null,
+                null
+              ],
+              "median_slots_to_target": null,
+              "hit_rate": "0/3"
+            }
+          },
+          "stencil_conv2d": {
+            "naive_ai": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "B6": {
+                "n": 3,
+                "median": 1.0,
+                "min": 1.0,
+                "max": 1.1988,
+                "geomean": 1.0623,
+                "values": [
+                  1.1988,
+                  1.0,
+                  1.0
+                ]
+              },
+              "B12": {
+                "n": 3,
+                "median": 1.4064,
+                "min": 1.1988,
+                "max": 1.4783,
+                "geomean": 1.3558,
+                "values": [
+                  1.1988,
+                  1.4064,
+                  1.4783
+                ]
+              },
+              "B18": {
+                "n": 3,
+                "median": 1.474,
+                "min": 1.264,
+                "max": 1.4783,
+                "geomean": 1.4017,
+                "values": [
+                  1.264,
+                  1.474,
+                  1.4783
+                ]
+              },
+              "auto_2x2_triggers": 0,
+              "target_l1": 1.4,
+              "slots_to_target": [
+                null,
+                12,
+                8
+              ],
+              "median_slots_to_target": 10.0,
+              "hit_rate": "2/3"
+            },
+            "program_only": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "B6": {
+                "n": 3,
+                "median": 1.0,
+                "min": 1.0,
+                "max": 1.4613,
+                "geomean": 1.1348,
+                "values": [
+                  1.0,
+                  1.0,
+                  1.4613
+                ]
+              },
+              "B12": {
+                "n": 3,
+                "median": 1.4234,
+                "min": 1.0,
+                "max": 1.4783,
+                "geomean": 1.2814,
+                "values": [
+                  1.4234,
+                  1.0,
+                  1.4783
+                ]
+              },
+              "B18": {
+                "n": 3,
+                "median": 1.4234,
+                "min": 1.2067,
+                "max": 1.4783,
+                "geomean": 1.3643,
+                "values": [
+                  1.4234,
+                  1.2067,
+                  1.4783
+                ]
+              },
+              "auto_2x2_triggers": 0,
+              "target_l1": 1.4,
+              "slots_to_target": [
+                11,
+                null,
+                4
+              ],
+              "median_slots_to_target": 7.5,
+              "hit_rate": "2/3"
+            },
+            "autoopt_evolve": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "B6": {
+                "n": 3,
+                "median": 1.0,
+                "min": 1.0,
+                "max": 1.3127,
+                "geomean": 1.0949,
+                "values": [
+                  1.3127,
+                  1.0,
+                  1.0
+                ]
+              },
+              "B12": {
+                "n": 3,
+                "median": 1.3146,
+                "min": 1.3127,
+                "max": 2.097,
+                "geomean": 1.5353,
+                "values": [
+                  1.3127,
+                  1.3146,
+                  2.097
+                ]
+              },
+              "B18": {
+                "n": 3,
+                "median": 2.177,
+                "min": 1.3127,
+                "max": 2.1943,
+                "geomean": 1.8441,
+                "values": [
+                  1.3127,
+                  2.1943,
+                  2.177
+                ]
+              },
+              "auto_2x2_triggers": 1,
+              "target_l1": 1.4,
+              "slots_to_target": [
+                null,
+                13,
+                12
+              ],
+              "median_slots_to_target": 12.5,
+              "hit_rate": "2/3"
+            },
+            "autoopt_evolve_kb": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "B6": {
+                "n": 3,
+                "median": 1.3146,
+                "min": 1.3146,
+                "max": 1.3146,
+                "geomean": 1.3146,
+                "values": [
+                  1.3146,
+                  1.3146,
+                  1.3146
+                ]
+              },
+              "B12": {
+                "n": 3,
+                "median": 2.097,
+                "min": 1.3146,
+                "max": 2.3122,
+                "geomean": 1.8541,
+                "values": [
+                  2.097,
+                  1.3146,
+                  2.3122
+                ]
+              },
+              "B18": {
+                "n": 3,
+                "median": 2.097,
+                "min": 1.3146,
+                "max": 2.3122,
+                "geomean": 1.8541,
+                "values": [
+                  2.097,
+                  1.3146,
+                  2.3122
+                ]
+              },
+              "auto_2x2_triggers": 0,
+              "target_l1": 1.4,
+              "slots_to_target": [
+                7,
+                null,
+                11
+              ],
+              "median_slots_to_target": 9.0,
+              "hit_rate": "2/3"
+            }
+          }
+        },
+        "geomean_across_workloads": {
+          "naive_ai": {
+            "B6": {
+              "n": 3,
+              "median": 1.3033,
+              "min": 1.2189,
+              "max": 1.328,
+              "geomean": 1.2825,
+              "values": [
+                1.3033,
+                1.2189,
+                1.328
+              ]
+            },
+            "B12": {
+              "n": 3,
+              "median": 1.5768,
+              "min": 1.3657,
+              "max": 1.577,
+              "geomean": 1.5031,
+              "values": [
+                1.5768,
+                1.3657,
+                1.577
+              ]
+            },
+            "B18": {
+              "n": 3,
+              "median": 1.6049,
+              "min": 1.4819,
+              "max": 1.7443,
+              "geomean": 1.6068,
+              "values": [
+                1.6049,
+                1.4819,
+                1.7443
+              ]
+            }
+          },
+          "program_only": {
+            "B6": {
+              "n": 3,
+              "median": 1.3414,
+              "min": 1.1366,
+              "max": 1.3528,
+              "geomean": 1.2729,
+              "values": [
+                1.3414,
+                1.1366,
+                1.3528
+              ]
+            },
+            "B12": {
+              "n": 3,
+              "median": 1.3769,
+              "min": 1.2385,
+              "max": 1.5105,
+              "geomean": 1.3708,
+              "values": [
+                1.5105,
+                1.2385,
+                1.3769
+              ]
+            },
+            "B18": {
+              "n": 3,
+              "median": 1.5105,
+              "min": 1.3185,
+              "max": 1.6792,
+              "geomean": 1.4955,
+              "values": [
+                1.5105,
+                1.3185,
+                1.6792
+              ]
+            }
+          },
+          "autoopt_evolve": {
+            "B6": {
+              "n": 3,
+              "median": 1.4877,
+              "min": 1.4799,
+              "max": 1.5676,
+              "geomean": 1.5112,
+              "values": [
+                1.5676,
+                1.4799,
+                1.4877
+              ]
+            },
+            "B12": {
+              "n": 3,
+              "median": 2.1873,
+              "min": 1.629,
+              "max": 2.4888,
+              "geomean": 2.0698,
+              "values": [
+                1.629,
+                2.1873,
+                2.4888
+              ]
+            },
+            "B18": {
+              "n": 3,
+              "median": 2.544,
+              "min": 2.228,
+              "max": 2.5947,
+              "geomean": 2.45,
+              "values": [
+                2.228,
+                2.5947,
+                2.544
+              ]
+            }
+          },
+          "autoopt_evolve_kb": {
+            "B6": {
+              "n": 3,
+              "median": 1.6983,
+              "min": 1.5987,
+              "max": 2.1613,
+              "geomean": 1.8037,
+              "values": [
+                1.5987,
+                2.1613,
+                1.6983
+              ]
+            },
+            "B12": {
+              "n": 3,
+              "median": 2.0777,
+              "min": 2.0701,
+              "max": 2.3496,
+              "geomean": 2.162,
+              "values": [
+                2.0701,
+                2.0777,
+                2.3496
+              ]
+            },
+            "B18": {
+              "n": 3,
+              "median": 2.248,
+              "min": 2.0777,
+              "max": 2.4115,
+              "geomean": 2.2416,
+              "values": [
+                2.248,
+                2.0777,
+                2.4115
+              ]
+            }
+          }
+        },
+        "online_auto_2x2_triggers_autoopt": 6,
+        "superadditive_auto_2x2": 1,
+        "distilled_cards_autoopt": {
+          "positive": 32,
+          "refuted": 38
+        }
+      },
+      "opencode_glm": {
+        "workloads": {
+          "c2_cnn": {
+            "naive_ai": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "B6": {
+                "n": 3,
+                "median": 1.0,
+                "min": 1.0,
+                "max": 1.0,
+                "geomean": 1.0,
+                "values": [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              },
+              "B12": {
+                "n": 3,
+                "median": 1.0,
+                "min": 1.0,
+                "max": 1.0,
+                "geomean": 1.0,
+                "values": [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              },
+              "B18": {
+                "n": 3,
+                "median": 1.0,
+                "min": 1.0,
+                "max": 1.0,
+                "geomean": 1.0,
+                "values": [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              },
+              "auto_2x2_triggers": 0,
+              "target_l1": 1.5,
+              "slots_to_target": [
+                null,
+                null,
+                null
+              ],
+              "median_slots_to_target": null,
+              "hit_rate": "0/3"
+            },
+            "program_only": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "B6": {
+                "n": 3,
+                "median": 1.0,
+                "min": 1.0,
+                "max": 1.0,
+                "geomean": 1.0,
+                "values": [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              },
+              "B12": {
+                "n": 3,
+                "median": 1.0,
+                "min": 1.0,
+                "max": 1.0,
+                "geomean": 1.0,
+                "values": [
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              },
+              "B18": {
+                "n": 3,
+                "median": 1.0,
+                "min": 1.0,
+                "max": 1.0052,
+                "geomean": 1.0017,
+                "values": [
+                  1.0,
+                  1.0052,
+                  1.0
+                ]
+              },
+              "auto_2x2_triggers": 0,
+              "target_l1": 1.5,
+              "slots_to_target": [
+                null,
+                null,
+                null
+              ],
+              "median_slots_to_target": null,
+              "hit_rate": "0/3"
+            },
+            "autoopt_evolve": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "B6": {
+                "n": 3,
+                "median": 1.0,
+                "min": 1.0,
+                "max": 1.68,
+                "geomean": 1.1888,
+                "values": [
+                  1.0,
+                  1.68,
+                  1.0
+                ]
+              },
+              "B12": {
+                "n": 3,
+                "median": 1.6731,
+                "min": 1.0,
+                "max": 1.68,
+                "geomean": 1.4113,
+                "values": [
+                  1.6731,
+                  1.68,
+                  1.0
+                ]
+              },
+              "B18": {
+                "n": 3,
+                "median": 1.6731,
+                "min": 1.0,
+                "max": 1.68,
+                "geomean": 1.4113,
+                "values": [
+                  1.6731,
+                  1.68,
+                  1.0
+                ]
+              },
+              "auto_2x2_triggers": 1,
+              "target_l1": 1.5,
+              "slots_to_target": [
+                11,
+                2,
+                null
+              ],
+              "median_slots_to_target": 6.5,
+              "hit_rate": "2/3"
+            },
+            "autoopt_evolve_kb": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "B6": {
+                "n": 3,
+                "median": 1.773,
+                "min": 1.0,
+                "max": 1.773,
+                "geomean": 1.4649,
+                "values": [
+                  1.0,
+                  1.773,
+                  1.773
+                ]
+              },
+              "B12": {
+                "n": 3,
+                "median": 1.773,
+                "min": 1.68,
+                "max": 1.773,
+                "geomean": 1.7414,
+                "values": [
+                  1.68,
+                  1.773,
+                  1.773
+                ]
+              },
+              "B18": {
+                "n": 3,
+                "median": 1.773,
+                "min": 1.6928,
+                "max": 1.773,
+                "geomean": 1.7459,
+                "values": [
+                  1.6928,
+                  1.773,
+                  1.773
+                ]
+              },
+              "auto_2x2_triggers": 0,
+              "target_l1": 1.5,
+              "slots_to_target": [
+                8,
+                2,
+                2
+              ],
+              "median_slots_to_target": 2.0,
+              "hit_rate": "3/3"
+            },
+            "autoopt_evolve_kbd": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "B6": {
+                "n": 3,
+                "median": 1.0,
+                "min": 1.0,
+                "max": 1.773,
+                "geomean": 1.2103,
+                "values": [
+                  1.0,
+                  1.773,
+                  1.0
+                ]
+              },
+              "B12": {
+                "n": 3,
+                "median": 1.68,
+                "min": 1.0,
+                "max": 1.8022,
+                "geomean": 1.4467,
+                "values": [
+                  1.68,
+                  1.8022,
+                  1.0
+                ]
+              },
+              "B18": {
+                "n": 3,
+                "median": 1.68,
+                "min": 1.68,
+                "max": 1.8022,
+                "geomean": 1.7198,
+                "values": [
+                  1.68,
+                  1.8022,
+                  1.68
+                ]
+              },
+              "auto_2x2_triggers": 0,
+              "target_l1": 1.5,
+              "slots_to_target": [
+                8,
+                2,
+                14
+              ],
+              "median_slots_to_target": 8.0,
+              "hit_rate": "3/3"
+            }
+          },
+          "gemm_tiled": {
+            "naive_ai": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "B6": {
+                "n": 3,
+                "median": 1.7559,
+                "min": 1.7058,
+                "max": 1.7939,
+                "geomean": 1.7515,
+                "values": [
+                  1.7559,
+                  1.7939,
+                  1.7058
+                ]
+              },
+              "B12": {
+                "n": 3,
+                "median": 1.7846,
+                "min": 1.7058,
+                "max": 1.7911,
+                "geomean": 1.7601,
+                "values": [
+                  1.7911,
+                  1.7846,
+                  1.7058
+                ]
+              },
+              "B18": {
+                "n": 3,
+                "median": 1.778,
+                "min": 1.7058,
+                "max": 1.7846,
+                "geomean": 1.7558,
+                "values": [
+                  1.778,
+                  1.7846,
+                  1.7058
+                ]
+              },
+              "auto_2x2_triggers": 0,
+              "target_l1": 2.0,
+              "slots_to_target": [
+                null,
+                null,
+                null
+              ],
+              "median_slots_to_target": null,
+              "hit_rate": "0/3"
+            },
+            "program_only": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "B6": {
+                "n": 3,
+                "median": 1.7602,
+                "min": 1.6412,
+                "max": 1.7783,
+                "geomean": 1.7255,
+                "values": [
+                  1.6412,
+                  1.7602,
+                  1.7783
+                ]
+              },
+              "B12": {
+                "n": 3,
+                "median": 1.7602,
+                "min": 1.6412,
+                "max": 1.7782,
+                "geomean": 1.7254,
+                "values": [
+                  1.6412,
+                  1.7602,
+                  1.7782
+                ]
+              },
+              "B18": {
+                "n": 3,
+                "median": 1.7782,
+                "min": 1.6412,
+                "max": 1.7947,
+                "geomean": 1.7366,
+                "values": [
+                  1.6412,
+                  1.7947,
+                  1.7782
+                ]
+              },
+              "auto_2x2_triggers": 0,
+              "target_l1": 2.0,
+              "slots_to_target": [
+                null,
+                null,
+                null
+              ],
+              "median_slots_to_target": null,
+              "hit_rate": "0/3"
+            },
+            "autoopt_evolve": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "B6": {
+                "n": 3,
+                "median": 1.6307,
+                "min": 1.6307,
+                "max": 2.5105,
+                "geomean": 1.8829,
+                "values": [
+                  2.5105,
+                  1.6307,
+                  1.6307
+                ]
+              },
+              "B12": {
+                "n": 3,
+                "median": 2.5909,
+                "min": 2.4732,
+                "max": 2.6171,
+                "geomean": 2.5596,
+                "values": [
+                  2.4732,
+                  2.5909,
+                  2.6171
+                ]
+              },
+              "B18": {
+                "n": 3,
+                "median": 2.4216,
+                "min": 2.2267,
+                "max": 2.445,
+                "geomean": 2.3624,
+                "values": [
+                  2.2267,
+                  2.445,
+                  2.4216
+                ]
+              },
+              "auto_2x2_triggers": 2,
+              "target_l1": 2.0,
+              "slots_to_target": [
+                5,
+                7,
+                13
+              ],
+              "median_slots_to_target": 7.0,
+              "hit_rate": "3/3"
+            },
+            "autoopt_evolve_kb": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "B6": {
+                "n": 3,
+                "median": 2.4411,
+                "min": 2.4115,
+                "max": 2.5865,
+                "geomean": 2.4785,
+                "values": [
+                  2.5865,
+                  2.4411,
+                  2.4115
+                ]
+              },
+              "B12": {
+                "n": 3,
+                "median": 2.475,
+                "min": 2.4411,
+                "max": 2.6077,
+                "geomean": 2.5069,
+                "values": [
+                  2.6077,
+                  2.4411,
+                  2.475
+                ]
+              },
+              "B18": {
+                "n": 3,
+                "median": 2.2374,
+                "min": 2.2318,
+                "max": 2.4239,
+                "geomean": 2.296,
+                "values": [
+                  2.4239,
+                  2.2318,
+                  2.2374
+                ]
+              },
+              "auto_2x2_triggers": 3,
+              "target_l1": 2.0,
+              "slots_to_target": [
+                5,
+                3,
+                4
+              ],
+              "median_slots_to_target": 4.0,
+              "hit_rate": "3/3"
+            },
+            "autoopt_evolve_kbd": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "B6": {
+                "n": 3,
+                "median": 2.3777,
+                "min": 1.6307,
+                "max": 2.3777,
+                "geomean": 2.0968,
+                "values": [
+                  2.3777,
+                  1.6307,
+                  2.3777
+                ]
+              },
+              "B12": {
+                "n": 3,
+                "median": 2.3777,
+                "min": 2.3777,
+                "max": 2.5885,
+                "geomean": 2.446,
+                "values": [
+                  2.3777,
+                  2.5885,
+                  2.3777
+                ]
+              },
+              "B18": {
+                "n": 3,
+                "median": 2.3777,
+                "min": 2.2402,
+                "max": 2.3777,
+                "geomean": 2.331,
+                "values": [
+                  2.3777,
+                  2.2402,
+                  2.3777
+                ]
+              },
+              "auto_2x2_triggers": 2,
+              "target_l1": 2.0,
+              "slots_to_target": [
+                4,
+                7,
+                6
+              ],
+              "median_slots_to_target": 6.0,
+              "hit_rate": "3/3"
+            }
+          },
+          "layernorm_affine": {
+            "naive_ai": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "B6": {
+                "n": 3,
+                "median": 1.8383,
+                "min": 1.8289,
+                "max": 2.0151,
+                "geomean": 1.8922,
+                "values": [
+                  2.0151,
+                  1.8383,
+                  1.8289
+                ]
+              },
+              "B12": {
+                "n": 3,
+                "median": 2.0145,
+                "min": 2.0144,
+                "max": 2.0151,
+                "geomean": 2.0147,
+                "values": [
+                  2.0151,
+                  2.0144,
+                  2.0145
+                ]
+              },
+              "B18": {
+                "n": 3,
+                "median": 2.0144,
+                "min": 2.0144,
+                "max": 2.0151,
+                "geomean": 2.0146,
+                "values": [
+                  2.0151,
+                  2.0144,
+                  2.0144
+                ]
+              },
+              "auto_2x2_triggers": 0,
+              "target_l1": 2.5,
+              "slots_to_target": [
+                null,
+                null,
+                null
+              ],
+              "median_slots_to_target": null,
+              "hit_rate": "0/3"
+            },
+            "program_only": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "B6": {
+                "n": 3,
+                "median": 2.0132,
+                "min": 1.0,
+                "max": 2.0185,
+                "geomean": 1.5958,
+                "values": [
+                  2.0132,
+                  2.0185,
+                  1.0
+                ]
+              },
+              "B12": {
+                "n": 3,
+                "median": 2.0145,
+                "min": 1.0,
+                "max": 2.0185,
+                "geomean": 1.5961,
+                "values": [
+                  2.0145,
+                  2.0185,
+                  1.0
+                ]
+              },
+              "B18": {
+                "n": 3,
+                "median": 2.0133,
+                "min": 2.0133,
+                "max": 2.0145,
+                "geomean": 2.0137,
+                "values": [
+                  2.0145,
+                  2.0133,
+                  2.0133
+                ]
+              },
+              "auto_2x2_triggers": 0,
+              "target_l1": 2.5,
+              "slots_to_target": [
+                null,
+                null,
+                null
+              ],
+              "median_slots_to_target": null,
+              "hit_rate": "0/3"
+            },
+            "autoopt_evolve": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "B6": {
+                "n": 3,
+                "median": 2.6584,
+                "min": 2.6161,
+                "max": 3.3155,
+                "geomean": 2.8463,
+                "values": [
+                  2.6584,
+                  2.6161,
+                  3.3155
+                ]
+              },
+              "B12": {
+                "n": 3,
+                "median": 3.3067,
+                "min": 2.7211,
+                "max": 3.4246,
+                "geomean": 3.1351,
+                "values": [
+                  3.3067,
+                  2.7211,
+                  3.4246
+                ]
+              },
+              "B18": {
+                "n": 3,
+                "median": 3.3845,
+                "min": 3.3067,
+                "max": 3.4246,
+                "geomean": 3.3716,
+                "values": [
+                  3.3067,
+                  3.3845,
+                  3.4246
+                ]
+              },
+              "auto_2x2_triggers": 3,
+              "target_l1": 2.5,
+              "slots_to_target": [
+                null,
+                null,
+                null
+              ],
+              "median_slots_to_target": null,
+              "hit_rate": "0/3"
+            },
+            "autoopt_evolve_kb": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "B6": {
+                "n": 3,
+                "median": 3.2561,
+                "min": 1.0,
+                "max": 3.3655,
+                "geomean": 2.2212,
+                "values": [
+                  3.3655,
+                  1.0,
+                  3.2561
+                ]
+              },
+              "B12": {
+                "n": 3,
+                "median": 3.3934,
+                "min": 1.0,
+                "max": 3.4137,
+                "geomean": 2.2627,
+                "values": [
+                  3.4137,
+                  1.0,
+                  3.3934
+                ]
+              },
+              "B18": {
+                "n": 3,
+                "median": 3.419,
+                "min": 1.0,
+                "max": 3.4326,
+                "geomean": 2.2725,
+                "values": [
+                  3.419,
+                  1.0,
+                  3.4326
+                ]
+              },
+              "auto_2x2_triggers": 3,
+              "target_l1": 2.5,
+              "slots_to_target": [
+                null,
+                null,
+                15
+              ],
+              "median_slots_to_target": 15.0,
+              "hit_rate": "1/3"
+            },
+            "autoopt_evolve_kbd": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "B6": {
+                "n": 3,
+                "median": 3.3374,
+                "min": 1.7831,
+                "max": 3.4541,
+                "geomean": 2.7393,
+                "values": [
+                  3.4541,
+                  3.3374,
+                  1.7831
+                ]
+              },
+              "B12": {
+                "n": 3,
+                "median": 3.3374,
+                "min": 2.0208,
+                "max": 3.4069,
+                "geomean": 2.8429,
+                "values": [
+                  3.4069,
+                  3.3374,
+                  2.0208
+                ]
+              },
+              "B18": {
+                "n": 3,
+                "median": 3.3919,
+                "min": 3.3374,
+                "max": 3.4069,
+                "geomean": 3.3786,
+                "values": [
+                  3.4069,
+                  3.3374,
+                  3.3919
+                ]
+              },
+              "auto_2x2_triggers": 3,
+              "target_l1": 2.5,
+              "slots_to_target": [
+                9,
+                null,
+                null
+              ],
+              "median_slots_to_target": 9.0,
+              "hit_rate": "1/3"
+            }
+          },
+          "stencil_conv2d": {
+            "naive_ai": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "B6": {
+                "n": 3,
+                "median": 1.5215,
+                "min": 1.4301,
+                "max": 1.5225,
+                "geomean": 1.4907,
+                "values": [
+                  1.5215,
+                  1.4301,
+                  1.5225
+                ]
+              },
+              "B12": {
+                "n": 3,
+                "median": 1.4702,
+                "min": 1.4301,
+                "max": 1.4706,
+                "geomean": 1.4568,
+                "values": [
+                  1.4702,
+                  1.4301,
+                  1.4706
+                ]
+              },
+              "B18": {
+                "n": 3,
+                "median": 1.4709,
+                "min": 1.4301,
+                "max": 1.4709,
+                "geomean": 1.4572,
+                "values": [
+                  1.4709,
+                  1.4301,
+                  1.4709
+                ]
+              },
+              "auto_2x2_triggers": 0,
+              "target_l1": 1.4,
+              "slots_to_target": [
+                1,
+                2,
+                2
+              ],
+              "median_slots_to_target": 2.0,
+              "hit_rate": "3/3"
+            },
+            "program_only": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "B6": {
+                "n": 3,
+                "median": 1.5239,
+                "min": 1.4801,
+                "max": 1.5302,
+                "geomean": 1.5112,
+                "values": [
+                  1.4801,
+                  1.5239,
+                  1.5302
+                ]
+              },
+              "B12": {
+                "n": 3,
+                "median": 1.474,
+                "min": 1.4737,
+                "max": 1.4801,
+                "geomean": 1.4759,
+                "values": [
+                  1.4801,
+                  1.4737,
+                  1.474
+                ]
+              },
+              "B18": {
+                "n": 3,
+                "median": 1.4801,
+                "min": 1.4737,
+                "max": 1.4802,
+                "geomean": 1.478,
+                "values": [
+                  1.4801,
+                  1.4737,
+                  1.4802
+                ]
+              },
+              "auto_2x2_triggers": 0,
+              "target_l1": 1.4,
+              "slots_to_target": [
+                1,
+                1,
+                5
+              ],
+              "median_slots_to_target": 1.0,
+              "hit_rate": "3/3"
+            },
+            "autoopt_evolve": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "B6": {
+                "n": 3,
+                "median": 1.3381,
+                "min": 1.3146,
+                "max": 1.5251,
+                "geomean": 1.3895,
+                "values": [
+                  1.5251,
+                  1.3146,
+                  1.3381
+                ]
+              },
+              "B12": {
+                "n": 3,
+                "median": 2.5396,
+                "min": 2.0937,
+                "max": 2.5462,
+                "geomean": 2.3834,
+                "values": [
+                  2.5462,
+                  2.5396,
+                  2.0937
+                ]
+              },
+              "B18": {
+                "n": 3,
+                "median": 2.5396,
+                "min": 2.5035,
+                "max": 2.5443,
+                "geomean": 2.5291,
+                "values": [
+                  2.5443,
+                  2.5396,
+                  2.5035
+                ]
+              },
+              "auto_2x2_triggers": 0,
+              "target_l1": 1.4,
+              "slots_to_target": [
+                1,
+                7,
+                3
+              ],
+              "median_slots_to_target": 3.0,
+              "hit_rate": "3/3"
+            },
+            "autoopt_evolve_kb": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "B6": {
+                "n": 3,
+                "median": 2.5403,
+                "min": 2.5366,
+                "max": 2.5434,
+                "geomean": 2.5401,
+                "values": [
+                  2.5434,
+                  2.5403,
+                  2.5366
+                ]
+              },
+              "B12": {
+                "n": 3,
+                "median": 2.5403,
+                "min": 2.4563,
+                "max": 2.5434,
+                "geomean": 2.513,
+                "values": [
+                  2.5434,
+                  2.5403,
+                  2.4563
+                ]
+              },
+              "B18": {
+                "n": 3,
+                "median": 2.4488,
+                "min": 2.4475,
+                "max": 2.4568,
+                "geomean": 2.451,
+                "values": [
+                  2.4475,
+                  2.4568,
+                  2.4488
+                ]
+              },
+              "auto_2x2_triggers": 3,
+              "target_l1": 1.4,
+              "slots_to_target": [
+                3,
+                1,
+                3
+              ],
+              "median_slots_to_target": 3.0,
+              "hit_rate": "3/3"
+            },
+            "autoopt_evolve_kbd": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "B6": {
+                "n": 3,
+                "median": 2.5296,
+                "min": 2.4513,
+                "max": 2.5417,
+                "geomean": 2.5072,
+                "values": [
+                  2.5417,
+                  2.4513,
+                  2.5296
+                ]
+              },
+              "B12": {
+                "n": 3,
+                "median": 2.4535,
+                "min": 2.4513,
+                "max": 2.5296,
+                "geomean": 2.4779,
+                "values": [
+                  2.4535,
+                  2.4513,
+                  2.5296
+                ]
+              },
+              "B18": {
+                "n": 3,
+                "median": 2.4535,
+                "min": 2.4513,
+                "max": 2.5296,
+                "geomean": 2.4779,
+                "values": [
+                  2.4535,
+                  2.4513,
+                  2.5296
+                ]
+              },
+              "auto_2x2_triggers": 3,
+              "target_l1": 1.4,
+              "slots_to_target": [
+                1,
+                1,
+                4
+              ],
+              "median_slots_to_target": 1.0,
+              "hit_rate": "3/3"
+            }
+          }
+        },
+        "geomean_across_workloads": {
+          "naive_ai": {
+            "B6": {
+              "n": 3,
+              "median": 1.681,
+              "min": 1.677,
+              "max": 1.7526,
+              "geomean": 1.7032,
+              "values": [
+                1.7526,
+                1.677,
+                1.681
+              ]
+            },
+            "B12": {
+              "n": 3,
+              "median": 1.7259,
+              "min": 1.7161,
+              "max": 1.7442,
+              "geomean": 1.7287,
+              "values": [
+                1.7442,
+                1.7259,
+                1.7161
+              ]
+            },
+            "B18": {
+              "n": 3,
+              "median": 1.7259,
+              "min": 1.7161,
+              "max": 1.7402,
+              "geomean": 1.7274,
+              "values": [
+                1.7402,
+                1.7259,
+                1.7161
+              ]
+            }
+          },
+          "program_only": {
+            "B6": {
+              "n": 3,
+              "median": 1.6974,
+              "min": 1.3961,
+              "max": 1.756,
+              "geomean": 1.6084,
+              "values": [
+                1.6974,
+                1.756,
+                1.3961
+              ]
+            },
+            "B12": {
+              "n": 3,
+              "median": 1.6977,
+              "min": 1.3788,
+              "max": 1.7365,
+              "geomean": 1.5959,
+              "values": [
+                1.6977,
+                1.7365,
+                1.3788
+              ]
+            },
+            "B18": {
+              "n": 3,
+              "median": 1.7434,
+              "min": 1.6977,
+              "max": 1.7462,
+              "geomean": 1.729,
+              "values": [
+                1.6977,
+                1.7462,
+                1.7434
+              ]
+            }
+          },
+          "autoopt_evolve": {
+            "B6": {
+              "n": 3,
+              "median": 1.9341,
+              "min": 1.7767,
+              "max": 2.1672,
+              "geomean": 1.9528,
+              "values": [
+                2.1672,
+                1.7767,
+                1.9341
+              ]
+            },
+            "B12": {
+              "n": 3,
+              "median": 2.6573,
+              "min": 2.6161,
+              "max": 2.7512,
+              "geomean": 2.6743,
+              "values": [
+                2.7512,
+                2.6161,
+                2.6573
+              ]
+            },
+            "B18": {
+              "n": 3,
+              "median": 2.7484,
+              "min": 2.6559,
+              "max": 2.7596,
+              "geomean": 2.7209,
+              "values": [
+                2.6559,
+                2.7596,
+                2.7484
+              ]
+            }
+          },
+          "autoopt_evolve_kb": {
+            "B6": {
+              "n": 3,
+              "median": 2.7107,
+              "min": 1.8372,
+              "max": 2.808,
+              "geomean": 2.4092,
+              "values": [
+                2.808,
+                1.8372,
+                2.7107
+              ]
+            },
+            "B12": {
+              "n": 3,
+              "median": 2.7426,
+              "min": 1.8372,
+              "max": 2.829,
+              "geomean": 2.4247,
+              "values": [
+                2.829,
+                1.8372,
+                2.7426
+              ]
+            },
+            "B18": {
+              "n": 3,
+              "median": 2.6593,
+              "min": 1.7634,
+              "max": 2.7272,
+              "geomean": 2.3385,
+              "values": [
+                2.7272,
+                1.7634,
+                2.6593
+              ]
+            }
+          },
+          "autoopt_evolve_kbd": {
+            "B6": {
+              "n": 3,
+              "median": 2.3717,
+              "min": 2.2053,
+              "max": 2.7534,
+              "geomean": 2.4329,
+              "values": [
+                2.7534,
+                2.3717,
+                2.2053
+              ]
+            },
+            "B12": {
+              "n": 3,
+              "median": 2.7087,
+              "min": 2.2992,
+              "max": 2.7666,
+              "geomean": 2.5828,
+              "values": [
+                2.7087,
+                2.7666,
+                2.2992
+              ]
+            },
+            "B18": {
+              "n": 3,
+              "median": 2.7087,
+              "min": 2.6365,
+              "max": 2.7324,
+              "geomean": 2.6923,
+              "values": [
+                2.7087,
+                2.6365,
+                2.7324
+              ]
+            }
+          }
+        },
+        "online_auto_2x2_triggers_autoopt": 6,
+        "superadditive_auto_2x2": 0,
+        "distilled_cards_autoopt": {
+          "positive": 43,
+          "refuted": 81
+        },
+        "geomean_all_workloads": {
+          "naive_ai": {
+            "B6": {
+              "n": 3,
+              "median": 1.4763,
+              "min": 1.4737,
+              "max": 1.5232,
+              "geomean": 1.4909,
+              "values": [
+                1.5232,
+                1.4737,
+                1.4763
+              ]
+            },
+            "B12": {
+              "n": 3,
+              "median": 1.5058,
+              "min": 1.4993,
+              "max": 1.5177,
+              "geomean": 1.5076,
+              "values": [
+                1.5177,
+                1.5058,
+                1.4993
+              ]
+            },
+            "B18": {
+              "n": 3,
+              "median": 1.5058,
+              "min": 1.4994,
+              "max": 1.5151,
+              "geomean": 1.5068,
+              "values": [
+                1.5151,
+                1.5058,
+                1.4994
+              ]
+            }
+          },
+          "program_only": {
+            "B6": {
+              "n": 3,
+              "median": 1.4871,
+              "min": 1.2844,
+              "max": 1.5254,
+              "geomean": 1.4282,
+              "values": [
+                1.4871,
+                1.5254,
+                1.2844
+              ]
+            },
+            "B12": {
+              "n": 3,
+              "median": 1.4873,
+              "min": 1.2724,
+              "max": 1.5127,
+              "geomean": 1.4199,
+              "values": [
+                1.4873,
+                1.5127,
+                1.2724
+              ]
+            },
+            "B18": {
+              "n": 3,
+              "median": 1.5172,
+              "min": 1.4873,
+              "max": 1.521,
+              "geomean": 1.5085,
+              "values": [
+                1.4873,
+                1.521,
+                1.5172
+              ]
+            }
+          },
+          "autoopt_evolve": {
+            "B6": {
+              "n": 3,
+              "median": 1.752,
+              "min": 1.64,
+              "max": 1.7862,
+              "geomean": 1.7249,
+              "values": [
+                1.7862,
+                1.752,
+                1.64
+              ]
+            },
+            "B12": {
+              "n": 3,
+              "median": 2.3419,
+              "min": 2.0813,
+              "max": 2.4295,
+              "geomean": 2.2793,
+              "values": [
+                2.4295,
+                2.3419,
+                2.0813
+              ]
+            },
+            "B18": {
+              "n": 3,
+              "median": 2.3661,
+              "min": 2.1346,
+              "max": 2.4376,
+              "geomean": 2.3091,
+              "values": [
+                2.3661,
+                2.4376,
+                2.1346
+              ]
+            }
+          },
+          "autoopt_evolve_kb": {
+            "B6": {
+              "n": 3,
+              "median": 2.1692,
+              "min": 1.8209,
+              "max": 2.4377,
+              "geomean": 2.1274,
+              "values": [
+                2.1692,
+                1.8209,
+                2.4377
+              ]
+            },
+            "B12": {
+              "n": 3,
+              "median": 2.4592,
+              "min": 1.8209,
+              "max": 2.4834,
+              "geomean": 2.2321,
+              "values": [
+                2.4834,
+                1.8209,
+                2.4592
+              ]
+            },
+            "B18": {
+              "n": 3,
+              "median": 2.403,
+              "min": 1.7658,
+              "max": 2.4207,
+              "geomean": 2.1737,
+              "values": [
+                2.4207,
+                1.7658,
+                2.403
+              ]
+            }
+          },
+          "autoopt_evolve_kbd": {
+            "B6": {
+              "n": 3,
+              "median": 2.1375,
+              "min": 1.8097,
+              "max": 2.2053,
+              "geomean": 2.0433,
+              "values": [
+                2.1375,
+                2.2053,
+                1.8097
+              ]
+            },
+            "B12": {
+              "n": 3,
+              "median": 2.4038,
+              "min": 1.8672,
+              "max": 2.4855,
+              "geomean": 2.2344,
+              "values": [
+                2.4038,
+                2.4855,
+                1.8672
+              ]
+            },
+            "B18": {
+              "n": 3,
+              "median": 2.4038,
+              "min": 2.3973,
+              "max": 2.4196,
+              "geomean": 2.4069,
+              "values": [
+                2.4038,
+                2.3973,
+                2.4196
+              ]
+            }
+          }
+        }
+      }
     }
   },
   "pa2_gpu": {
     "by_host": {
+      "a100": {
+        "autoopt_evolve": {
+          "seeds": [
+            101
+          ],
+          "vs_cpu": {
+            "n": 1,
+            "median": 2.3701,
+            "min": 2.3701,
+            "max": 2.3701,
+            "geomean": 2.3701,
+            "values": [
+              2.3701
+            ]
+          },
+          "vs_serial_gpu": {
+            "n": 1,
+            "median": 1.0013,
+            "min": 1.0013,
+            "max": 1.0013,
+            "geomean": 1.0013,
+            "values": [
+              1.0013
+            ]
+          },
+          "exact_match_all": true,
+          "auto_2x2_triggers": 0,
+          "sealed_specs": [
+            {
+              "mode": "serial",
+              "bundle_chunk": 1,
+              "threads": 256,
+              "shared_compact": false,
+              "heuristic": false,
+              "fast_paths": true,
+              "batch_limit": 8
+            }
+          ]
+        },
+        "kernel_only": {
+          "seeds": [
+            101
+          ],
+          "vs_cpu": {
+            "n": 1,
+            "median": 3.4726,
+            "min": 3.4726,
+            "max": 3.4726,
+            "geomean": 3.4726,
+            "values": [
+              3.4726
+            ]
+          },
+          "vs_serial_gpu": {
+            "n": 1,
+            "median": 1.4551,
+            "min": 1.4551,
+            "max": 1.4551,
+            "geomean": 1.4551,
+            "values": [
+              1.4551
+            ]
+          },
+          "exact_match_all": true,
+          "auto_2x2_triggers": 0,
+          "sealed_specs": [
+            {
+              "mode": "serial",
+              "bundle_chunk": 1,
+              "threads": 512,
+              "shared_compact": true,
+              "heuristic": false,
+              "fast_paths": false,
+              "batch_limit": 8
+            }
+          ]
+        },
+        "naive_ai": {
+          "seeds": [
+            101
+          ],
+          "vs_cpu": {
+            "n": 1,
+            "median": 6.5663,
+            "min": 6.5663,
+            "max": 6.5663,
+            "geomean": 6.5663,
+            "values": [
+              6.5663
+            ]
+          },
+          "vs_serial_gpu": {
+            "n": 1,
+            "median": 2.7136,
+            "min": 2.7136,
+            "max": 2.7136,
+            "geomean": 2.7136,
+            "values": [
+              2.7136
+            ]
+          },
+          "exact_match_all": true,
+          "auto_2x2_triggers": 0,
+          "sealed_specs": [
+            {
+              "mode": "packed",
+              "bundle_chunk": 8,
+              "threads": 512,
+              "shared_compact": false,
+              "heuristic": false,
+              "fast_paths": true,
+              "batch_limit": 32
+            }
+          ]
+        }
+      },
       "rtx3090": {
         "autoopt_evolve": {
           "seeds": [
@@ -912,7 +3266,7 @@
         }
       }
     },
-    "session_count": 1
+    "session_count": 2
   },
   "open_cuda": {
     "vendors": {
@@ -1088,8 +3442,30 @@
     "opentuner": {
       "a100": {
         "tier": "Ampere HBM2 (sm_80)",
-        "tasks_completed": 4,
-        "summary_geomean_3seed": null
+        "tasks_completed": 6,
+        "summary_geomean_3seed": {
+          "B6": {
+            "n": 3,
+            "median": 1.7596,
+            "min": 1.4031,
+            "max": 1.7689,
+            "geomean": 1.6346
+          },
+          "B12": {
+            "n": 3,
+            "median": 1.5963,
+            "min": 1.5286,
+            "max": 1.7356,
+            "geomean": 1.6179
+          },
+          "B18": {
+            "n": 3,
+            "median": 1.6731,
+            "min": 1.6092,
+            "max": 1.6791,
+            "geomean": 1.6535
+          }
+        }
       },
       "rtx3090": {
         "tier": "Ampere GDDR6X (sm_86)",

@@ -188,13 +188,17 @@ Across 36 three-seed CycleSim evolution trajectories (`B = 6 → 12 → 18`) rem
 
 | Method | Environment | B6 | B12 | B18 (range) | Online `2×2` |
 | --- | --- | ---: | ---: | ---: | ---: |
-| `Program-Only` (single-layer) | CycleSim (3×3 seeds) | 1.341× | 1.377× | 1.511× (`1.319..1.679`) | 0 |
+| `Program-Only` (single-layer) | CycleSim (3×3 seeds) | 1.341× | 1.377× | 1.510× (`1.319..1.679`) | 0 |
 | `Naive AI Coding` | CycleSim (3×3 seeds) | 1.303× | 1.577× | 1.605× (`1.482..1.744`) | 0 |
 | **`AutoOpt-Evolve` (cold)** | CycleSim (3×3 seeds) | 1.488× | **2.187×** | **2.544×** (`2.228..2.595`) | **6** |
 | **`AutoOpt-KB` (leave-1-out)** | CycleSim (3×3 seeds) | **1.698×** | 2.078× | 2.248× (`2.078..2.412`) | 5 |
+| `Naive AI` (GLM-4wk incl. `c2_cnn`) | CycleSim (4×3 seeds) | 1.491× | 1.508× | 1.507× (`1.499..1.515`) | 0 |
+| `AutoOpt-KB` (GLM-4wk, un-decayed) | CycleSim (4×3 seeds) | **2.127×** | 2.232× | 2.174× (`1.766..2.421`) | 9 |
+| **`AutoOpt-KBD` (GLM-4wk, Gen-2/3 decay)** | CycleSim (4×3 seeds) | **2.043×** | **2.234×** | **2.407×** (`2.397..2.420`) | **8** |
 | `OpenTuner` (AUC-Bandit) | Ampere `sm_86` (6 CUDA, 3 seeds) | 1.513× | 1.681× | 1.692× (`1.668..1.748`) | 0 |
+| `OpenTuner` (AUC-Bandit) | Ampere `sm_80` (6 CUDA, 3 seeds) | 1.760× | 1.596× | 1.673× (`1.609..1.679`) | 0 |
 
-On real OpenROAD detailed-routing snapshots (`12` unseen `L3` tiles, 100% bit-exact path/cost/status equivalence with CPU Dijkstra) on Ampere `sm_86`, `AutoOpt-Evolve` seals packed multi-tile execution reaching **`12.685×` over CPU (`2.361×` over serial GPU)** vs. `5.159×` (`Kernel-Only`) and `5.650×` (`Naive AI`). Vendor ceilings further confirm why host-layer optimization matters: synchronized pageable requests spend **`75%–95%`** of wall time outside the kernel in `cuBLAS` (`0.129 ms` kernel vs. `1.159 ms` pageable / `0.630 ms` pinned on `sm_86`) and `cuSPARSE` (`0.033 ms` kernel vs. `0.726 ms` pageable / `0.452 ms` pinned on `sm_86`; `0.254 ms` / `1.272 ms` for `cuBLAS` and `0.038 ms` / `0.730 ms` for `cuSPARSE` on `sm_80`).
+On real OpenROAD detailed-routing snapshots (`12` unseen `L3` tiles, 100% bit-exact path/cost/status equivalence with CPU Dijkstra), Ampere `sm_86` `AutoOpt-Evolve` seals packed multi-tile execution reaching **`12.685×` over CPU (`2.361×` over serial GPU)** vs. `5.159×` (`Kernel-Only`) and `5.650×` (`Naive AI`), while on Ampere `sm_80` (seed 101) `Naive AI` reaches `6.566×` over CPU (`2.714×` vs. serial GPU) and `AutoOpt-Evolve`'s L2 confirmation gate rejects an L1 packed candidate after a transient L2 error to retain the bit-exact serial baseline (`2.370×`). Vendor ceilings further confirm why host-layer optimization matters: synchronized pageable requests spend **`75%–95%`** of wall time outside the kernel in `cuBLAS` (`0.129 ms` kernel vs. `1.159 ms` pageable / `0.630 ms` pinned on `sm_86`) and `cuSPARSE` (`0.033 ms` kernel vs. `0.726 ms` pageable / `0.452 ms` pinned on `sm_86`; `0.254 ms` / `1.272 ms` for `cuBLAS` and `0.038 ms` / `0.730 ms` for `cuSPARSE` on `sm_80`).
 
 ### Does a local gain survive integration?
 
