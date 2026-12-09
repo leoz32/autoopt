@@ -13,6 +13,7 @@ from ..packed_evidence import read_json
 from ..v2.schemas import ROOT, RUNS
 
 STUDY = RUNS / "paper-exp10-platforms"
+V10 = RUNS / "paper-v10-self-evolving"
 FIGURES = ROOT.parent / "docs" / "figures"
 TASKS = {
     "cuda_flash_attention": "1 · Flash attention",
@@ -454,6 +455,7 @@ def overview(read):
             "arms": arms,
             "history": worker.get("archived_gpu_exp7", []),
         },
+        "v10": read(V10 / "v10_summary.json", {}) if V10.is_dir() and not V10.is_symlink() else {},
     }
 
 

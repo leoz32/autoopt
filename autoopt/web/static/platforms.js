@@ -375,6 +375,30 @@ function v7Controls(data,filters,recovered){
  }
  return controls?block('Additional controls · Reported separately',controls):'';
 }
+function v10Section(v){
+ if(!v||!Object.keys(v).length)return '';
+ const cs=v.cyclesim||{},gm=cs.geomean_across_workloads||{};
+ const labels={program_only:'Program-Only (single-layer)',naive_ai:'Naive AI Coding',autoopt_evolve:'AutoOpt-Evolve (cold)',autoopt_evolve_kb:'AutoOpt-KB (leave-1-out)',autoopt_evolve_kbd:'AutoOpt-KBD (adaptive decay)'};
+ const simRows=Object.entries(gm).map(([m,s])=>{
+  const trig=m==='autoopt_evolve'?cs.online_auto_2x2_triggers_autoopt:Object.values(cs.workloads||{}).reduce((a,w)=>a+(w[m]?.auto_2x2_triggers||0),0);
+  return '<tr><td>'+esc(labels[m]||m)+'</td><td>'+v7Ratio(s.B6?.median)+'</td><td>'+v7Ratio(s.B12?.median)+'</td><td><strong>'+v7Ratio(s.B18?.median)+'</strong></td><td>'+v7Ratio(s.B18?.min)+'..'+v7Ratio(s.B18?.max)+'</td><td>'+pretty(trig)+'</td></tr>';
+ }).join('');
+ const pa2=v.pa2_gpu?.by_host||{};
+ const paRows=Object.entries(pa2).flatMap(([h,hm])=>Object.entries(hm).map(([m,s])=>'<tr><td>'+esc(h==='rtx3090'?'Ampere sm_86':h)+' · '+esc(labels[m]||m)+'</td><td><strong>'+v7Ratio(s.vs_cpu?.median)+'</strong></td><td>'+v7Ratio(s.vs_serial_gpu?.median)+'</td><td>'+(s.exact_match_all?pill('Bit-exact 12/12'):pill('Failed','warm'))+'</td></tr>')).join('');
+ const vendors=v.open_cuda?.vendors||{},ot=v.open_cuda?.opentuner||{};
+ const vRows=Object.entries(vendors).flatMap(([h,hv])=>[['cublas_pageable','cuBLAS GEMM+SiLU (pageable)'],['cublas_pinned','cuBLAS GEMM+SiLU (pinned)'],['cusparse_pageable','cuSPARSE SpMV (pageable)'],['cusparse_pinned','cuSPARSE SpMV (pinned)']].filter(([k])=>hv[k]).map(([k,lbl])=>{
+  const r=hv[k],hostPct=r.request_ms>0?Math.max(0,100*(r.request_ms-r.kernel_ms)/r.request_ms):0;
+  return '<tr><td>'+esc(hv.arch||h)+' · '+esc(lbl)+'</td><td>'+pretty(r.request_ms)+' ms</td><td>'+pretty(r.kernel_ms)+' ms</td><td>'+pretty(hostPct)+'% host</td></tr>';
+ })).join('');
+ const otLine=Object.entries(ot).map(([h,ov])=>{const s=ov.summary_geomean_3seed;return s?esc(ov.tier||h)+' OpenTuner (3-seed): B6 '+v7Ratio(s.B6?.median)+' → B12 '+v7Ratio(s.B12?.median)+' → B18 '+v7Ratio(s.B18?.median):'';}).filter(Boolean).join(' · ');
+ const cards=cs.distilled_cards_autoopt||{};
+ return block('V10 Self-Evolving Closed Loop · Multi-Generation & External Anchors',
+  '<p class="meta">Three-seed closed-loop trajectories (B = 6 → 12 → 18), online zero-call 2×2 joins, real-GPU PA2 OpenROAD closure, OpenTuner, and native vendor ceilings.'+(cards.positive!=null?' Distilled cards: '+cards.positive+' positive, '+cards.refuted+' refuted.':'')+'</p>'+
+  (simRows?'<h3>CycleSim Multi-Generation Self-Evolution (3 seeds)</h3><div class="tblbox"><table><thead><tr><th>Method</th><th>B6</th><th>B12</th><th>B18</th><th>B18 Spread</th><th>Online 2×2</th></tr></thead><tbody>'+simRows+'</tbody></table></div>':'')+
+  (paRows?'<h3>OpenROAD PA2 Multi-Tile GPU Closure (12 unseen L3 tiles)</h3><div class="tblbox"><table><thead><tr><th>Target · Method</th><th>vs CPU Dijkstra</th><th>vs Serial GPU</th><th>Oracle</th></tr></thead><tbody>'+paRows+'</tbody></table></div>':'')+
+  (vRows?'<h3>Native Vendor Ceilings (cuBLAS / cuSPARSE) & OpenTuner</h3>'+(otLine?'<p class="meta">'+otLine+'</p>':'')+'<div class="tblbox"><table><thead><tr><th>Library · Arch</th><th>Synchronized Request</th><th>Kernel Event</th><th>Host/Transfer Share</th></tr></thead><tbody>'+vRows+'</tbody></table></div>':''));
+}
+
 function drawPlatforms(){
  const d=S.platformData,f=S.platformFilters;
  const keys={platform:'Platform',task:'Task',planner:'Planner',coder:'Coder',policy:'Policies and ablations',source:'Provenance'};
@@ -400,6 +424,7 @@ function drawPlatforms(){
   v7Transfer(d.transfers||[],f)+v7Spmv(d.spmv||[],f)+
   (figures?'<details class="v7-paper card"><summary>Benchmark figures · '+d.figures.length+' </summary><div class="v7-grid">'+figures+'</div></details>':'')+
   ((!f.task||f.task==='eda_openroad_drt')&&(!f.platform||f.platform==='openroad-host')?v7Worker(d.worker):'')+
+  v10Section(d.v10)+
   v7Controls(d,f,recovered)+v7Ablation(plots)+(plots.length?'<div class="v7-grid">'+plots.map(v7Group).join('')+'</div>':empty('No matching results.'));
  for(const k of Object.keys(keys))bind('#v7-'+k,'change',e=>{f[k]=e.target.value;drawPlatforms();$('#v7-'+k).focus()});
  bind('#v7-reset','click',()=>{S.platformFilters={};drawPlatforms()});
