@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="415" viewBox="0 0 1200 415" role="img" aria-labelledby="title description">
-<title id="title">Which parts of the controller affect the result?</title>
-<desc id="description">CycleSim holds the device budget fixed. Each panel uses matched workloads and one seed per configuration.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="435" viewBox="0 0 1200 435" role="img" aria-labelledby="title description">
+<title id="title">1-generation ablations, V10 static divisor removal &amp; KB warm-start</title>
+<desc id="description">1-gen ablation revealed cost-divisor over-penalization (1.533× vs 1.955×), guiding V10 boundary-aligned promotion and KB reuse.</desc>
 <style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}</style>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#496071"/></marker></defs>
-<rect x="0" y="0" width="1200" height="415" rx="0" fill="#ffffff"/>
-<text x="36" y="43" dy="0.34em" font-size="29" font-weight="700" text-anchor="start" fill="#132e40">Which parts of the controller affect the result?</text>
-<text x="36" y="78" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#496071">CycleSim holds the device budget fixed. Each panel uses matched workloads and one seed per configuration.</text>
-<text x="36" y="130" dy="0.34em" font-size="22" font-weight="700" text-anchor="start" fill="#132e40">Luna component ablations</text>
+<rect x="0" y="0" width="1200" height="435" rx="0" fill="#ffffff"/>
+<text x="36" y="43" dy="0.34em" font-size="29" font-weight="700" text-anchor="start" fill="#132e40">1-generation ablations, V10 static divisor removal &amp; KB warm-start</text>
+<text x="36" y="78" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#496071">1-gen ablation revealed cost-divisor over-penalization (1.533× vs 1.955×), guiding V10 boundary-aligned promotion and KB reuse.</text>
+<text x="36" y="130" dy="0.34em" font-size="22" font-weight="700" text-anchor="start" fill="#132e40">1-gen Luna ablations</text>
 <text x="36" y="163" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">L3 geometric mean across four workloads</text>
-<text x="36" y="212" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">Full controller</text>
+<text x="36" y="212" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">Full (with divisor)</text>
 <rect x="244" y="204" width="260" height="16" rx="0" fill="#eff4f6"/>
 <rect x="244" y="204" width="199.354" height="16" rx="0" fill="#007562"/>
 <text x="590" y="212" dy="0.34em" font-size="19" font-weight="700" text-anchor="end" fill="#132e40">1.533×</text>
@@ -24,25 +24,29 @@
 <rect x="244" y="321" width="260" height="16" rx="0" fill="#eff4f6"/>
 <rect x="244" y="321" width="178.422" height="16" rx="0" fill="#2460a7"/>
 <text x="590" y="329" dy="0.34em" font-size="19" font-weight="700" text-anchor="end" fill="#132e40">1.372×</text>
-<text x="36" y="368" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">Remove cost divisor</text>
+<text x="36" y="368" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">Drop cost divisor</text>
 <rect x="244" y="360" width="260" height="16" rx="0" fill="#eff4f6"/>
-<rect x="244" y="360" width="254.206" height="16" rx="0" fill="#2460a7"/>
+<rect x="244" y="360" width="254.206" height="16" rx="0" fill="#ab4b0b"/>
 <text x="590" y="368" dy="0.34em" font-size="19" font-weight="700" text-anchor="end" fill="#132e40">1.955×</text>
-<text x="644" y="130" dy="0.34em" font-size="22" font-weight="700" text-anchor="start" fill="#132e40">GLM model comparison</text>
-<text x="644" y="163" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">Tiled GEMM and stencil across all three policies</text>
-<text x="644" y="202" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">Model</text>
-<text x="785" y="202" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">First builds passed</text>
-<text x="1164" y="202" dy="0.34em" font-size="17" font-weight="400" text-anchor="end" fill="#496071">L3 geomean</text>
-<text x="644" y="246" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">GLM Flash</text>
-<rect x="785" y="238" width="160" height="16" rx="0" fill="#eff4f6"/>
-<rect x="785" y="238" width="49.2308" height="16" rx="0" fill="#2460a7"/>
-<text x="962" y="246" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">8/26</text>
-<text x="1164" y="246" dy="0.34em" font-size="19" font-weight="700" text-anchor="end" fill="#132e40">1.153×</text>
-<text x="644" y="293" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">GLM-5.3</text>
-<rect x="785" y="285" width="160" height="16" rx="0" fill="#eff4f6"/>
-<rect x="785" y="285" width="160" height="16" rx="0" fill="#2460a7"/>
-<text x="962" y="293" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">5/5</text>
-<text x="1164" y="293" dy="0.34em" font-size="19" font-weight="700" text-anchor="end" fill="#132e40">1.237×</text>
-<text x="644" y="344" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">Build rates use attempted compilations. Speedups include</text>
-<text x="644" y="368" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">sessions that retained the reference.</text>
+<text x="644" y="130" dy="0.34em" font-size="22" font-weight="700" text-anchor="start" fill="#132e40">V10 KB warm-start &amp; GLM</text>
+<text x="644" y="163" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">Leave-one-workload-out B6 geomean &amp; build rates</text>
+<text x="644" y="212" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">Cold Gen-1 B6</text>
+<rect x="825" y="204" width="190" height="16" rx="0" fill="#eff4f6"/>
+<rect x="825" y="204" width="143.564" height="16" rx="0" fill="#2460a7"/>
+<text x="1164" y="212" dy="0.34em" font-size="19" font-weight="700" text-anchor="end" fill="#2460a7">1.511×</text>
+<text x="644" y="251" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">LOO-KB Gen-1 B6</text>
+<rect x="825" y="243" width="190" height="16" rx="0" fill="#eff4f6"/>
+<rect x="825" y="243" width="171.352" height="16" rx="0" fill="#007562"/>
+<text x="1164" y="251" dy="0.34em" font-size="19" font-weight="700" text-anchor="end" fill="#007562">1.804×</text>
+<text x="644" y="305" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">GLM Flash</text>
+<rect x="785" y="297" width="160" height="16" rx="0" fill="#eff4f6"/>
+<rect x="785" y="297" width="49.2308" height="16" rx="0" fill="#2460a7"/>
+<text x="962" y="305" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">8/26</text>
+<text x="1164" y="305" dy="0.34em" font-size="19" font-weight="700" text-anchor="end" fill="#132e40">1.153×</text>
+<text x="644" y="349" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">GLM-5.3</text>
+<rect x="785" y="341" width="160" height="16" rx="0" fill="#eff4f6"/>
+<rect x="785" y="341" width="160" height="16" rx="0" fill="#2460a7"/>
+<text x="962" y="349" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">5/5</text>
+<text x="1164" y="349" dy="0.34em" font-size="19" font-weight="700" text-anchor="end" fill="#132e40">1.237×</text>
+<text x="644" y="398" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">LOO-KB uses 0 target samples and lifts Gen-1 geomean +19%.</text>
 </svg>

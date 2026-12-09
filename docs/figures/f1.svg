@@ -1,61 +1,61 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="684" viewBox="0 0 1200 684" role="img" aria-labelledby="title description">
-<title id="title">AutoOpt system architecture</title>
-<desc id="description">A contract defines legal edits to the program, architecture and host. The controller chooses a change and a test to justify it.</desc>
+<title id="title">AutoOpt-Evolve self-evolving system architecture</title>
+<desc id="description">A contract defines legal edits across program, architecture and host layers. The controller aligns boundaries and distills mechanism cards.</desc>
 <style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}</style>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#496071"/></marker></defs>
 <rect x="0" y="0" width="1200" height="684" rx="0" fill="#ffffff"/>
-<text x="36" y="43" dy="0.34em" font-size="29" font-weight="700" text-anchor="start" fill="#132e40">AutoOpt system architecture</text>
-<text x="36" y="78" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#496071">A contract defines legal edits to the program, architecture and host. The controller chooses a change and a test to justify it.</text>
+<text x="36" y="43" dy="0.34em" font-size="29" font-weight="700" text-anchor="start" fill="#132e40">AutoOpt-Evolve self-evolving system architecture</text>
+<text x="36" y="78" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#496071">A contract defines legal edits across program, architecture and host layers. The controller aligns boundaries and distills mechanism cards.</text>
 <rect x="36" y="110" width="548" height="116" rx="8" fill="#dfecfc"/>
 <text x="54" y="138" dy="0.34em" font-size="20" font-weight="700" text-anchor="start" fill="#2460a7">Task contract</text>
-<text x="54" y="171" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Freeze the reference, inputs, correctness checks and timer.</text>
-<text x="54" y="197" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Declare editable layers, resource limits and search budget.</text>
+<text x="54" y="171" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Inherit champion parent c* across generations B = 6 → 12 → 18.</text>
+<text x="54" y="197" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Declare editable layers, 16B canary guards and L0 → L3 ladder.</text>
 <rect x="616" y="110" width="548" height="116" rx="8" fill="#dfecfc"/>
 <text x="634" y="138" dy="0.34em" font-size="20" font-weight="700" text-anchor="start" fill="#2460a7">Web Studio and CLI</text>
-<text x="634" y="171" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Select a target and assign the planner and coder.</text>
-<text x="634" y="197" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Inspect proposed edits, counter changes and device leases.</text>
+<text x="634" y="171" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Select universal NVIDIA targets (sm_70–sm_120) and model roles.</text>
+<text x="634" y="197" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Inspect closed-loop lineage, diffs, counters and device leases.</text>
 <path d="M162 226V260" fill="none" stroke="#496071" stroke-width="2" marker-end="url(#arrow)"/>
 <path d="M1038 226V260" fill="none" stroke="#496071" stroke-width="2" marker-end="url(#arrow)"/>
 <rect x="36" y="262" width="252" height="116" rx="8" fill="#eff4f6"/>
 <text x="54" y="290" dy="0.34em" font-size="20" font-weight="700" text-anchor="start" fill="#132e40">Planner</text>
-<text x="54" y="323" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Locate the bottleneck.</text>
-<text x="54" y="349" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Predict a counter change.</text>
+<text x="54" y="323" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Query mechanism bank.</text>
+<text x="54" y="349" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Predict timer/counter.</text>
 <rect x="328" y="262" width="252" height="116" rx="8" fill="#eff4f6"/>
 <text x="346" y="290" dy="0.34em" font-size="20" font-weight="700" text-anchor="start" fill="#132e40">Coder</text>
-<text x="346" y="323" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Edit a parent version.</text>
-<text x="346" y="349" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Record the source diff.</text>
+<text x="346" y="323" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Edit champion parent.</text>
+<text x="346" y="349" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Or 0-call 2×2 join.</text>
 <path d="M290 320H325" fill="none" stroke="#496071" stroke-width="2" marker-end="url(#arrow)"/>
 <rect x="620" y="262" width="252" height="116" rx="8" fill="#eff4f6"/>
 <text x="638" y="290" dy="0.34em" font-size="20" font-weight="700" text-anchor="start" fill="#132e40">Static checks</text>
-<text x="638" y="323" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Enforce file boundaries</text>
-<text x="638" y="349" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">and resource limits.</text>
+<text x="638" y="323" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Freeze timers &amp; files.</text>
+<text x="638" y="349" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Block vendor bypass.</text>
 <path d="M582 320H617" fill="none" stroke="#496071" stroke-width="2" marker-end="url(#arrow)"/>
 <rect x="912" y="262" width="252" height="116" rx="8" fill="#eff4f6"/>
-<text x="930" y="290" dy="0.34em" font-size="20" font-weight="700" text-anchor="start" fill="#132e40">Allocator</text>
-<text x="930" y="323" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Rank valid candidates.</text>
-<text x="930" y="349" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Choose the next test.</text>
+<text x="930" y="290" dy="0.34em" font-size="20" font-weight="700" text-anchor="start" fill="#132e40">Boundary gate</text>
+<text x="930" y="323" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Promote aligned L1→L2.</text>
+<text x="930" y="349" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Distill + / - cards.</text>
 <path d="M874 320H909" fill="none" stroke="#496071" stroke-width="2" marker-end="url(#arrow)"/>
 <path d="M162 412V380" fill="none" stroke="#496071" stroke-width="2" marker-end="url(#arrow)"/>
 <path d="M1038 378V410" fill="none" stroke="#496071" stroke-width="2" marker-end="url(#arrow)"/>
 <rect x="36" y="412" width="1128" height="60" rx="7" fill="#132e40"/>
-<text x="57" y="442" dy="0.34em" font-size="20" font-weight="700" text-anchor="start" fill="#ffffff">Shared experiment history</text>
-<text x="352" y="442" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#ffffff">Parent and patch hashes   ·   Device identity   ·   Counters   ·   Failures   ·   Paired timings</text>
+<text x="57" y="442" dy="0.34em" font-size="20" font-weight="700" text-anchor="start" fill="#ffffff">Mechanism Knowledge Bank (32+ / 38-)</text>
+<text x="478" y="442" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#ffffff">SHA-256 patches   ·   Device leases   ·   Counters   ·   ABBA/BAAB timings</text>
 <path d="M300 472V504" fill="none" stroke="#496071" stroke-width="2" marker-end="url(#arrow)"/>
 <path d="M741 472V504" fill="none" stroke="#496071" stroke-width="2" marker-end="url(#arrow)"/>
 <path d="M1038 472V504" fill="none" stroke="#496071" stroke-width="2" marker-end="url(#arrow)"/>
 <rect x="36" y="506" width="548" height="142" rx="8" fill="#d1eee5"/>
-<text x="54" y="534" dy="0.34em" font-size="19" font-weight="700" text-anchor="start" fill="#007562">Universal NVIDIA GPU target selector &amp; auto-detection</text>
+<text x="54" y="534" dy="0.34em" font-size="19" font-weight="700" text-anchor="start" fill="#007562">Universal NVIDIA GPU target selector &amp; vendor ceilings</text>
 <text x="54" y="568" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">Discover sm_70–sm_120 devices locally or over SSH.</text>
-<text x="54" y="595" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">Share the host with an exclusive lease per timing block.</text>
+<text x="54" y="595" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">Exclusive leases + cuBLAS/cuSPARSE &amp; OpenTuner anchors.</text>
 <text x="54" y="622" dy="0.34em" font-size="16" font-weight="700" text-anchor="start" fill="#007562">V100  /  A100  /  RTX 3090  /  RTX 4090  /  L40S  /  H100  /  B200</text>
 <rect x="616" y="506" width="252" height="142" rx="8" fill="#d1eee5"/>
-<text x="634" y="534" dy="0.34em" font-size="20" font-weight="700" text-anchor="start" fill="#007562">CycleSim</text>
-<text x="634" y="567" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Program and architecture</text>
-<text x="634" y="593" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Fixed SRAM budget</text>
-<text x="634" y="619" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Cycle counts</text>
+<text x="634" y="534" dy="0.34em" font-size="20" font-weight="700" text-anchor="start" fill="#007562">CycleSim (36 runs)</text>
+<text x="634" y="567" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">3 seeds, B = 6 → 12 → 18</text>
+<text x="634" y="593" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">AutoOpt-Evolve: 2.544×</text>
+<text x="634" y="619" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">6 online 2×2 joins</text>
 <rect x="912" y="506" width="252" height="142" rx="8" fill="#d1eee5"/>
-<text x="930" y="534" dy="0.34em" font-size="20" font-weight="700" text-anchor="start" fill="#007562">OpenROAD</text>
-<text x="930" y="567" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Detailed routing</text>
-<text x="930" y="593" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Replay and native worker</text>
-<text x="930" y="619" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Time and geometry</text>
+<text x="930" y="534" dy="0.34em" font-size="20" font-weight="700" text-anchor="start" fill="#007562">OpenROAD (GPU + CPU)</text>
+<text x="930" y="567" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">28 tiles + Native worker</text>
+<text x="930" y="593" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">CUDA packed: 12.69× vs CPU</text>
+<text x="930" y="619" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">100% bit-exact paths</text>
 </svg>

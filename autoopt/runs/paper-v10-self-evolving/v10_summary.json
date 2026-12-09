@@ -1,0 +1,1124 @@
+{
+  "cyclesim": {
+    "workloads": {
+      "gemm_tiled": {
+        "naive_ai": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "B6": {
+            "n": 3,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.3291,
+            "geomean": 1.0995,
+            "values": [
+              1.0,
+              1.0,
+              1.3291
+            ]
+          },
+          "B12": {
+            "n": 3,
+            "median": 1.5058,
+            "min": 1.0,
+            "max": 1.771,
+            "geomean": 1.3867,
+            "values": [
+              1.771,
+              1.0,
+              1.5058
+            ]
+          },
+          "B18": {
+            "n": 3,
+            "median": 1.771,
+            "min": 1.35,
+            "max": 1.7807,
+            "geomean": 1.6207,
+            "values": [
+              1.771,
+              1.35,
+              1.7807
+            ]
+          },
+          "auto_2x2_triggers": 0,
+          "target_l1": 2.0,
+          "slots_to_target": [
+            null,
+            null,
+            null
+          ],
+          "median_slots_to_target": null,
+          "hit_rate": "0/3"
+        },
+        "program_only": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "B6": {
+            "n": 3,
+            "median": 1.3768,
+            "min": 1.3621,
+            "max": 1.5888,
+            "geomean": 1.439,
+            "values": [
+              1.3621,
+              1.3768,
+              1.5888
+            ]
+          },
+          "B12": {
+            "n": 3,
+            "median": 1.5888,
+            "min": 1.3621,
+            "max": 1.7805,
+            "geomean": 1.5677,
+            "values": [
+              1.3621,
+              1.7805,
+              1.5888
+            ]
+          },
+          "B18": {
+            "n": 3,
+            "median": 1.5888,
+            "min": 1.3621,
+            "max": 1.7805,
+            "geomean": 1.5677,
+            "values": [
+              1.3621,
+              1.7805,
+              1.5888
+            ]
+          },
+          "auto_2x2_triggers": 0,
+          "target_l1": 2.0,
+          "slots_to_target": [
+            null,
+            null,
+            null
+          ],
+          "median_slots_to_target": null,
+          "hit_rate": "0/3"
+        },
+        "autoopt_evolve": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "B6": {
+            "n": 3,
+            "median": 1.6307,
+            "min": 1.0087,
+            "max": 1.6307,
+            "geomean": 1.3894,
+            "values": [
+              1.6307,
+              1.0087,
+              1.6307
+            ]
+          },
+          "B12": {
+            "n": 3,
+            "median": 2.1742,
+            "min": 1.6307,
+            "max": 2.3273,
+            "geomean": 2.0207,
+            "values": [
+              1.6307,
+              2.3273,
+              2.1742
+            ]
+          },
+          "B18": {
+            "n": 3,
+            "median": 2.3273,
+            "min": 2.2369,
+            "max": 2.568,
+            "geomean": 2.3734,
+            "values": [
+              2.568,
+              2.3273,
+              2.2369
+            ]
+          },
+          "auto_2x2_triggers": 2,
+          "target_l1": 2.0,
+          "slots_to_target": [
+            null,
+            null,
+            7
+          ],
+          "median_slots_to_target": 7.0,
+          "hit_rate": "1/3"
+        },
+        "autoopt_evolve_kb": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "B6": {
+            "n": 3,
+            "median": 1.6307,
+            "min": 1.6307,
+            "max": 2.4056,
+            "geomean": 1.8563,
+            "values": [
+              1.6307,
+              2.4056,
+              1.6307
+            ]
+          },
+          "B12": {
+            "n": 3,
+            "median": 2.1742,
+            "min": 2.1372,
+            "max": 2.292,
+            "geomean": 2.2002,
+            "values": [
+              2.1742,
+              2.1372,
+              2.292
+            ]
+          },
+          "B18": {
+            "n": 3,
+            "median": 2.2369,
+            "min": 2.1372,
+            "max": 2.292,
+            "geomean": 2.2211,
+            "values": [
+              2.2369,
+              2.1372,
+              2.292
+            ]
+          },
+          "auto_2x2_triggers": 2,
+          "target_l1": 2.0,
+          "slots_to_target": [
+            12,
+            7,
+            9
+          ],
+          "median_slots_to_target": 9.0,
+          "hit_rate": "3/3"
+        }
+      },
+      "layernorm_affine": {
+        "naive_ai": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "B6": {
+            "n": 3,
+            "median": 1.8111,
+            "min": 1.762,
+            "max": 1.8465,
+            "geomean": 1.8062,
+            "values": [
+              1.8465,
+              1.8111,
+              1.762
+            ]
+          },
+          "B12": {
+            "n": 3,
+            "median": 1.8111,
+            "min": 1.762,
+            "max": 1.8465,
+            "geomean": 1.8062,
+            "values": [
+              1.8465,
+              1.8111,
+              1.762
+            ]
+          },
+          "B18": {
+            "n": 3,
+            "median": 1.8465,
+            "min": 1.6354,
+            "max": 2.016,
+            "geomean": 1.8259,
+            "values": [
+              1.8465,
+              1.6354,
+              2.016
+            ]
+          },
+          "auto_2x2_triggers": 0,
+          "target_l1": 2.5,
+          "slots_to_target": [
+            null,
+            null,
+            null
+          ],
+          "median_slots_to_target": null,
+          "hit_rate": "0/3"
+        },
+        "program_only": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "B6": {
+            "n": 3,
+            "median": 1.0664,
+            "min": 1.0663,
+            "max": 1.772,
+            "geomean": 1.2631,
+            "values": [
+              1.772,
+              1.0664,
+              1.0663
+            ]
+          },
+          "B12": {
+            "n": 3,
+            "median": 1.1114,
+            "min": 1.0669,
+            "max": 1.7777,
+            "geomean": 1.2822,
+            "values": [
+              1.7777,
+              1.0669,
+              1.1114
+            ]
+          },
+          "B18": {
+            "n": 3,
+            "median": 1.7777,
+            "min": 1.0669,
+            "max": 2.016,
+            "geomean": 1.5637,
+            "values": [
+              1.7777,
+              1.0669,
+              2.016
+            ]
+          },
+          "auto_2x2_triggers": 0,
+          "target_l1": 2.5,
+          "slots_to_target": [
+            null,
+            null,
+            null
+          ],
+          "median_slots_to_target": null,
+          "hit_rate": "0/3"
+        },
+        "autoopt_evolve": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "B6": {
+            "n": 3,
+            "median": 2.0193,
+            "min": 1.7994,
+            "max": 3.2131,
+            "geomean": 2.2686,
+            "values": [
+              1.7994,
+              3.2131,
+              2.0193
+            ]
+          },
+          "B12": {
+            "n": 3,
+            "median": 3.3811,
+            "min": 2.0193,
+            "max": 3.4206,
+            "geomean": 2.8584,
+            "values": [
+              2.0193,
+              3.4206,
+              3.3811
+            ]
+          },
+          "B18": {
+            "n": 3,
+            "median": 3.3811,
+            "min": 3.2809,
+            "max": 3.4206,
+            "geomean": 3.3603,
+            "values": [
+              3.2809,
+              3.4206,
+              3.3811
+            ]
+          },
+          "auto_2x2_triggers": 3,
+          "target_l1": 2.5,
+          "slots_to_target": [
+            null,
+            null,
+            null
+          ],
+          "median_slots_to_target": null,
+          "hit_rate": "0/3"
+        },
+        "autoopt_evolve_kb": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "B6": {
+            "n": 3,
+            "median": 2.2851,
+            "min": 1.9061,
+            "max": 3.1924,
+            "geomean": 2.4047,
+            "values": [
+              1.9061,
+              3.1924,
+              2.2851
+            ]
+          },
+          "B12": {
+            "n": 3,
+            "median": 2.4477,
+            "min": 1.9458,
+            "max": 3.1924,
+            "geomean": 2.4774,
+            "values": [
+              1.9458,
+              3.1924,
+              2.4477
+            ]
+          },
+          "B18": {
+            "n": 3,
+            "median": 2.6463,
+            "min": 2.4219,
+            "max": 3.1924,
+            "geomean": 2.7351,
+            "values": [
+              2.4219,
+              3.1924,
+              2.6463
+            ]
+          },
+          "auto_2x2_triggers": 3,
+          "target_l1": 2.5,
+          "slots_to_target": [
+            null,
+            null,
+            null
+          ],
+          "median_slots_to_target": null,
+          "hit_rate": "0/3"
+        }
+      },
+      "stencil_conv2d": {
+        "naive_ai": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "B6": {
+            "n": 3,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.1988,
+            "geomean": 1.0623,
+            "values": [
+              1.1988,
+              1.0,
+              1.0
+            ]
+          },
+          "B12": {
+            "n": 3,
+            "median": 1.4064,
+            "min": 1.1988,
+            "max": 1.4783,
+            "geomean": 1.3558,
+            "values": [
+              1.1988,
+              1.4064,
+              1.4783
+            ]
+          },
+          "B18": {
+            "n": 3,
+            "median": 1.474,
+            "min": 1.264,
+            "max": 1.4783,
+            "geomean": 1.4017,
+            "values": [
+              1.264,
+              1.474,
+              1.4783
+            ]
+          },
+          "auto_2x2_triggers": 0,
+          "target_l1": 1.4,
+          "slots_to_target": [
+            null,
+            12,
+            8
+          ],
+          "median_slots_to_target": 10.0,
+          "hit_rate": "2/3"
+        },
+        "program_only": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "B6": {
+            "n": 3,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.4613,
+            "geomean": 1.1348,
+            "values": [
+              1.0,
+              1.0,
+              1.4613
+            ]
+          },
+          "B12": {
+            "n": 3,
+            "median": 1.4234,
+            "min": 1.0,
+            "max": 1.4783,
+            "geomean": 1.2814,
+            "values": [
+              1.4234,
+              1.0,
+              1.4783
+            ]
+          },
+          "B18": {
+            "n": 3,
+            "median": 1.4234,
+            "min": 1.2067,
+            "max": 1.4783,
+            "geomean": 1.3643,
+            "values": [
+              1.4234,
+              1.2067,
+              1.4783
+            ]
+          },
+          "auto_2x2_triggers": 0,
+          "target_l1": 1.4,
+          "slots_to_target": [
+            11,
+            null,
+            4
+          ],
+          "median_slots_to_target": 7.5,
+          "hit_rate": "2/3"
+        },
+        "autoopt_evolve": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "B6": {
+            "n": 3,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.3127,
+            "geomean": 1.0949,
+            "values": [
+              1.3127,
+              1.0,
+              1.0
+            ]
+          },
+          "B12": {
+            "n": 3,
+            "median": 1.3146,
+            "min": 1.3127,
+            "max": 2.097,
+            "geomean": 1.5353,
+            "values": [
+              1.3127,
+              1.3146,
+              2.097
+            ]
+          },
+          "B18": {
+            "n": 3,
+            "median": 2.177,
+            "min": 1.3127,
+            "max": 2.1943,
+            "geomean": 1.8441,
+            "values": [
+              1.3127,
+              2.1943,
+              2.177
+            ]
+          },
+          "auto_2x2_triggers": 1,
+          "target_l1": 1.4,
+          "slots_to_target": [
+            null,
+            13,
+            12
+          ],
+          "median_slots_to_target": 12.5,
+          "hit_rate": "2/3"
+        },
+        "autoopt_evolve_kb": {
+          "seeds": [
+            101,
+            202,
+            303
+          ],
+          "B6": {
+            "n": 3,
+            "median": 1.3146,
+            "min": 1.3146,
+            "max": 1.3146,
+            "geomean": 1.3146,
+            "values": [
+              1.3146,
+              1.3146,
+              1.3146
+            ]
+          },
+          "B12": {
+            "n": 3,
+            "median": 2.097,
+            "min": 1.3146,
+            "max": 2.3122,
+            "geomean": 1.8541,
+            "values": [
+              2.097,
+              1.3146,
+              2.3122
+            ]
+          },
+          "B18": {
+            "n": 3,
+            "median": 2.097,
+            "min": 1.3146,
+            "max": 2.3122,
+            "geomean": 1.8541,
+            "values": [
+              2.097,
+              1.3146,
+              2.3122
+            ]
+          },
+          "auto_2x2_triggers": 0,
+          "target_l1": 1.4,
+          "slots_to_target": [
+            7,
+            null,
+            11
+          ],
+          "median_slots_to_target": 9.0,
+          "hit_rate": "2/3"
+        }
+      }
+    },
+    "geomean_across_workloads": {
+      "naive_ai": {
+        "B6": {
+          "n": 3,
+          "median": 1.3033,
+          "min": 1.2189,
+          "max": 1.328,
+          "geomean": 1.2825,
+          "values": [
+            1.3033,
+            1.2189,
+            1.328
+          ]
+        },
+        "B12": {
+          "n": 3,
+          "median": 1.5768,
+          "min": 1.3657,
+          "max": 1.577,
+          "geomean": 1.5031,
+          "values": [
+            1.5768,
+            1.3657,
+            1.577
+          ]
+        },
+        "B18": {
+          "n": 3,
+          "median": 1.6049,
+          "min": 1.4819,
+          "max": 1.7443,
+          "geomean": 1.6068,
+          "values": [
+            1.6049,
+            1.4819,
+            1.7443
+          ]
+        }
+      },
+      "program_only": {
+        "B6": {
+          "n": 3,
+          "median": 1.3414,
+          "min": 1.1366,
+          "max": 1.3528,
+          "geomean": 1.2729,
+          "values": [
+            1.3414,
+            1.1366,
+            1.3528
+          ]
+        },
+        "B12": {
+          "n": 3,
+          "median": 1.3769,
+          "min": 1.2385,
+          "max": 1.5105,
+          "geomean": 1.3708,
+          "values": [
+            1.5105,
+            1.2385,
+            1.3769
+          ]
+        },
+        "B18": {
+          "n": 3,
+          "median": 1.5105,
+          "min": 1.3185,
+          "max": 1.6792,
+          "geomean": 1.4955,
+          "values": [
+            1.5105,
+            1.3185,
+            1.6792
+          ]
+        }
+      },
+      "autoopt_evolve": {
+        "B6": {
+          "n": 3,
+          "median": 1.4877,
+          "min": 1.4799,
+          "max": 1.5676,
+          "geomean": 1.5112,
+          "values": [
+            1.5676,
+            1.4799,
+            1.4877
+          ]
+        },
+        "B12": {
+          "n": 3,
+          "median": 2.1873,
+          "min": 1.629,
+          "max": 2.4888,
+          "geomean": 2.0698,
+          "values": [
+            1.629,
+            2.1873,
+            2.4888
+          ]
+        },
+        "B18": {
+          "n": 3,
+          "median": 2.544,
+          "min": 2.228,
+          "max": 2.5947,
+          "geomean": 2.45,
+          "values": [
+            2.228,
+            2.5947,
+            2.544
+          ]
+        }
+      },
+      "autoopt_evolve_kb": {
+        "B6": {
+          "n": 3,
+          "median": 1.6983,
+          "min": 1.5987,
+          "max": 2.1613,
+          "geomean": 1.8037,
+          "values": [
+            1.5987,
+            2.1613,
+            1.6983
+          ]
+        },
+        "B12": {
+          "n": 3,
+          "median": 2.0777,
+          "min": 2.0701,
+          "max": 2.3496,
+          "geomean": 2.162,
+          "values": [
+            2.0701,
+            2.0777,
+            2.3496
+          ]
+        },
+        "B18": {
+          "n": 3,
+          "median": 2.248,
+          "min": 2.0777,
+          "max": 2.4115,
+          "geomean": 2.2416,
+          "values": [
+            2.248,
+            2.0777,
+            2.4115
+          ]
+        }
+      }
+    },
+    "online_auto_2x2_triggers_autoopt": 6,
+    "superadditive_auto_2x2": 1,
+    "distilled_cards_autoopt": {
+      "positive": 32,
+      "refuted": 38
+    }
+  },
+  "pa2_gpu": {
+    "by_host": {
+      "rtx3090": {
+        "autoopt_evolve": {
+          "seeds": [
+            101
+          ],
+          "vs_cpu": {
+            "n": 1,
+            "median": 12.685,
+            "min": 12.685,
+            "max": 12.685,
+            "geomean": 12.685,
+            "values": [
+              12.685
+            ]
+          },
+          "vs_serial_gpu": {
+            "n": 1,
+            "median": 2.3614,
+            "min": 2.3614,
+            "max": 2.3614,
+            "geomean": 2.3614,
+            "values": [
+              2.3614
+            ]
+          },
+          "exact_match_all": true,
+          "auto_2x2_triggers": 0,
+          "sealed_specs": [
+            {
+              "mode": "packed",
+              "bundle_chunk": 12,
+              "threads": 256,
+              "shared_compact": false,
+              "heuristic": false,
+              "fast_paths": true,
+              "batch_limit": 64
+            }
+          ]
+        },
+        "kernel_only": {
+          "seeds": [
+            101
+          ],
+          "vs_cpu": {
+            "n": 1,
+            "median": 5.159,
+            "min": 5.159,
+            "max": 5.159,
+            "geomean": 5.159,
+            "values": [
+              5.159
+            ]
+          },
+          "vs_serial_gpu": {
+            "n": 1,
+            "median": 1.4347,
+            "min": 1.4347,
+            "max": 1.4347,
+            "geomean": 1.4347,
+            "values": [
+              1.4347
+            ]
+          },
+          "exact_match_all": true,
+          "auto_2x2_triggers": 0,
+          "sealed_specs": [
+            {
+              "mode": "serial",
+              "bundle_chunk": 1,
+              "threads": 512,
+              "shared_compact": false,
+              "heuristic": false,
+              "fast_paths": true,
+              "batch_limit": 8
+            }
+          ]
+        },
+        "naive_ai": {
+          "seeds": [
+            101
+          ],
+          "vs_cpu": {
+            "n": 1,
+            "median": 5.6499,
+            "min": 5.6499,
+            "max": 5.6499,
+            "geomean": 5.6499,
+            "values": [
+              5.6499
+            ]
+          },
+          "vs_serial_gpu": {
+            "n": 1,
+            "median": 1.6376,
+            "min": 1.6376,
+            "max": 1.6376,
+            "geomean": 1.6376,
+            "values": [
+              1.6376
+            ]
+          },
+          "exact_match_all": true,
+          "auto_2x2_triggers": 0,
+          "sealed_specs": [
+            {
+              "mode": "packed",
+              "bundle_chunk": 4,
+              "threads": 256,
+              "shared_compact": false,
+              "heuristic": false,
+              "fast_paths": true,
+              "batch_limit": 16
+            }
+          ]
+        }
+      }
+    },
+    "session_count": 1
+  },
+  "open_cuda": {
+    "vendors": {
+      "rtx3090": {
+        "tier": "Ampere GDDR6X (sm_86)",
+        "arch": "sm_86",
+        "baselines": {
+          "open_gemm_silu": {
+            "ok": true,
+            "request_ms": 2.093104,
+            "kernel_ms": 1.00864,
+            "h2d_ms": 0.616512,
+            "d2h_ms": 0.454752,
+            "prep_ms": 0.009513,
+            "max_err": 1.5e-06,
+            "tflops": 2.1332,
+            "bw_gbs": 6.014
+          },
+          "open_spmv_csr": {
+            "ok": true,
+            "nnz": 1177733,
+            "request_ms": 0.742268,
+            "kernel_ms": 0.056224,
+            "h2d_ms": 0.626976,
+            "d2h_ms": 0.047072,
+            "prep_ms": 0.010236,
+            "max_err": 1.2e-05,
+            "kernel_bw_gbs": 183.897,
+            "req_bw_gbs": 13.929
+          },
+          "open_sdpa": {
+            "ok": true,
+            "request_ms": 7.041868,
+            "kernel_ms": 6.225312,
+            "h2d_ms": 0.529824,
+            "d2h_ms": 0.259744,
+            "prep_ms": 0.010757,
+            "max_err": 0.0,
+            "tflops": 0.0862,
+            "bw_gbs": 1.191
+          }
+        },
+        "cublas_pageable": {
+          "ok": true,
+          "vendor": "cublas",
+          "pinned": 0,
+          "request_ms": 1.159257,
+          "kernel_ms": 0.129024,
+          "h2d_ms": 0.549344,
+          "d2h_ms": 0.458112,
+          "tflops": 16.6766
+        },
+        "cublas_pinned": {
+          "ok": true,
+          "vendor": "cublas",
+          "pinned": 1,
+          "request_ms": 0.629768,
+          "kernel_ms": 0.136096,
+          "h2d_ms": 0.32608,
+          "d2h_ms": 0.161248,
+          "tflops": 15.81
+        },
+        "cusparse_pageable": {
+          "ok": true,
+          "vendor": "cusparse",
+          "pinned": 0,
+          "nnz": 1177733,
+          "request_ms": 0.726454,
+          "kernel_ms": 0.03296,
+          "h2d_ms": 0.638784,
+          "d2h_ms": 0.046464,
+          "kernel_bw_gbs": 313.696,
+          "req_bw_gbs": 14.233
+        },
+        "cusparse_pinned": {
+          "ok": true,
+          "vendor": "cusparse",
+          "pinned": 1,
+          "nnz": 1177733,
+          "request_ms": 0.452241,
+          "kernel_ms": 0.035616,
+          "h2d_ms": 0.39456,
+          "d2h_ms": 0.01696,
+          "kernel_bw_gbs": 290.302,
+          "req_bw_gbs": 22.863
+        }
+      },
+      "a100": {
+        "tier": "Ampere HBM2 (sm_80)",
+        "arch": "sm_80",
+        "baselines": {
+          "open_gemm_silu": {
+            "ok": true,
+            "request_ms": 2.360489,
+            "kernel_ms": 1.235968,
+            "h2d_ms": 0.621856,
+            "d2h_ms": 0.479872,
+            "prep_ms": 0.019015,
+            "max_err": 1.5e-06,
+            "tflops": 1.7409,
+            "bw_gbs": 5.332
+          },
+          "open_spmv_csr": {
+            "ok": true,
+            "nnz": 1177733,
+            "request_ms": 0.882336,
+            "kernel_ms": 0.099232,
+            "h2d_ms": 0.707968,
+            "d2h_ms": 0.051232,
+            "prep_ms": 0.02002,
+            "max_err": 1.2e-05,
+            "kernel_bw_gbs": 104.194,
+            "req_bw_gbs": 11.718
+          },
+          "open_sdpa": {
+            "ok": true,
+            "request_ms": 11.613749,
+            "kernel_ms": 10.735328,
+            "h2d_ms": 0.533312,
+            "d2h_ms": 0.313664,
+            "prep_ms": 0.021521,
+            "max_err": 0.0,
+            "tflops": 0.05,
+            "bw_gbs": 0.722
+          }
+        },
+        "cublas_pageable": {
+          "ok": true,
+          "vendor": "cublas",
+          "pinned": 0,
+          "request_ms": 1.272255,
+          "kernel_ms": 0.253952,
+          "h2d_ms": 0.521728,
+          "d2h_ms": 0.48512,
+          "tflops": 8.4728
+        },
+        "cublas_pinned": {
+          "ok": true,
+          "vendor": "cublas",
+          "pinned": 1,
+          "request_ms": 0.992505,
+          "kernel_ms": 0.243936,
+          "h2d_ms": 0.43456,
+          "d2h_ms": 0.303264,
+          "tflops": 8.8207
+        },
+        "cusparse_pageable": {
+          "ok": true,
+          "vendor": "cusparse",
+          "pinned": 0,
+          "nnz": 1177733,
+          "request_ms": 0.729636,
+          "kernel_ms": 0.037568,
+          "h2d_ms": 0.635168,
+          "d2h_ms": 0.046912,
+          "kernel_bw_gbs": 275.218,
+          "req_bw_gbs": 14.171
+        },
+        "cusparse_pinned": {
+          "ok": true,
+          "vendor": "cusparse",
+          "pinned": 1,
+          "nnz": 1177733,
+          "request_ms": 0.625897,
+          "kernel_ms": 0.041568,
+          "h2d_ms": 0.555648,
+          "d2h_ms": 0.019328,
+          "kernel_bw_gbs": 248.735,
+          "req_bw_gbs": 16.519
+        }
+      }
+    },
+    "opentuner": {
+      "a100": {
+        "tier": "Ampere HBM2 (sm_80)",
+        "tasks_completed": 4,
+        "summary_geomean_3seed": null
+      },
+      "rtx3090": {
+        "tier": "Ampere GDDR6X (sm_86)",
+        "tasks_completed": 6,
+        "summary_geomean_3seed": {
+          "B6": {
+            "n": 3,
+            "median": 1.5127,
+            "min": 1.4583,
+            "max": 1.6843,
+            "geomean": 1.5488
+          },
+          "B12": {
+            "n": 3,
+            "median": 1.6813,
+            "min": 1.6619,
+            "max": 1.6874,
+            "geomean": 1.6768
+          },
+          "B18": {
+            "n": 3,
+            "median": 1.6917,
+            "min": 1.6678,
+            "max": 1.7485,
+            "geomean": 1.7023
+          }
+        }
+      }
+    },
+    "sessions": {}
+  }
+}

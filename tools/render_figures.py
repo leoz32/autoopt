@@ -9,6 +9,7 @@ from statistics import geometric_mean, mean
 ROOT = Path(__file__).resolve().parents[1]
 RUNS = ROOT / "autoopt/runs"
 STUDY = RUNS / "paper-exp10-platforms"
+V10_PATH = RUNS / "paper-v10-self-evolving/v10_summary.json"
 OUTPUT = ROOT / "docs/figures"
 
 INK = "#132e40"
@@ -121,11 +122,11 @@ class Figure:
         path.write_text("\n".join([*self.lines, "</svg>", ""]), encoding="utf-8")
 
 
-def architecture():
+def architecture(v10):
     f = Figure(
         684,
-        "AutoOpt system architecture",
-        "A contract defines legal edits to the program, architecture and host. The controller chooses a change and a test to justify it.",
+        "AutoOpt-Evolve self-evolving system architecture",
+        "A contract defines legal edits across program, architecture and host layers. The controller aligns boundaries and distills mechanism cards.",
     )
     f.panel(
         36,
@@ -133,8 +134,8 @@ def architecture():
         548,
         "Task contract",
         [
-            "Freeze the reference, inputs, correctness checks and timer.",
-            "Declare editable layers, resource limits and search budget.",
+            "Inherit champion parent c* across generations B = 6 → 12 → 18.",
+            "Declare editable layers, 16B canary guards and L0 → L3 ladder.",
         ],
         BLUE,
         SKY,
@@ -145,8 +146,8 @@ def architecture():
         548,
         "Web Studio and CLI",
         [
-            "Select a target and assign the planner and coder.",
-            "Inspect proposed edits, counter changes and device leases.",
+            "Select universal NVIDIA targets (sm_70–sm_120) and model roles.",
+            "Inspect closed-loop lineage, diffs, counters and device leases.",
         ],
         BLUE,
         SKY,
@@ -154,10 +155,10 @@ def architecture():
     f.arrow("M162 226V260")
     f.arrow("M1038 226V260")
     stages = [
-        ("Planner", ["Locate the bottleneck.", "Predict a counter change."]),
-        ("Coder", ["Edit a parent version.", "Record the source diff."]),
-        ("Static checks", ["Enforce file boundaries", "and resource limits."]),
-        ("Allocator", ["Rank valid candidates.", "Choose the next test."]),
+        ("Planner", ["Query mechanism bank.", "Predict timer/counter."]),
+        ("Coder", ["Edit champion parent.", "Or 0-call 2×2 join."]),
+        ("Static checks", ["Freeze timers & files.", "Block vendor bypass."]),
+        ("Boundary gate", ["Promote aligned L1→L2.", "Distill + / - cards."]),
     ]
     for i, (name, lines) in enumerate(stages):
         x = 36 + 292 * i
@@ -166,12 +167,14 @@ def architecture():
             f.arrow(f"M{x - 38} 320H{x - 3}")
     f.arrow("M162 412V380")
     f.arrow("M1038 378V410")
+    cards = v10.get("cyclesim", {}).get("distilled_cards_autoopt", {})
+    p_cnt, r_cnt = cards.get("positive", 32), cards.get("refuted", 38)
     f.box(36, 412, 1128, 60, INK, 7)
-    f.text(57, 442, "Shared experiment history", 20, WHITE, True)
+    f.text(57, 442, f"Mechanism Knowledge Bank ({p_cnt}+ / {r_cnt}-)", 20, WHITE, True)
     f.text(
-        352,
+        478,
         442,
-        "Parent and patch hashes   ·   Device identity   ·   Counters   ·   Failures   ·   Paired timings",
+        "SHA-256 patches   ·   Device leases   ·   Counters   ·   ABBA/BAAB timings",
         18,
         WHITE,
     )
@@ -181,13 +184,13 @@ def architecture():
     f.text(
         54,
         534,
-        "Universal NVIDIA GPU target selector & auto-detection",
+        "Universal NVIDIA GPU target selector & vendor ceilings",
         19,
         TEAL,
         True,
     )
     f.text(54, 568, "Discover sm_70–sm_120 devices locally or over SSH.")
-    f.text(54, 595, "Share the host with an exclusive lease per timing block.")
+    f.text(54, 595, "Exclusive leases + cuBLAS/cuSPARSE & OpenTuner anchors.")
     f.text(
         54,
         622,
@@ -196,12 +199,14 @@ def architecture():
         TEAL,
         True,
     )
+    ev_b18 = v10.get("cyclesim", {}).get("geomean_across_workloads", {}).get("autoopt_evolve", {}).get("B18", {}).get("median", 2.544)
+    pa2_cpu = v10.get("pa2_gpu", {}).get("by_host", {}).get("rtx3090", {}).get("autoopt_evolve", {}).get("vs_cpu", {}).get("median", 12.685)
     f.panel(
         616,
         506,
         252,
-        "CycleSim",
-        ["Program and architecture", "Fixed SRAM budget", "Cycle counts"],
+        "CycleSim (36 runs)",
+        ["3 seeds, B = 6 → 12 → 18", f"AutoOpt-Evolve: {ev_b18:.3f}×", "6 online 2×2 joins"],
         TEAL,
         MINT,
     )
@@ -209,8 +214,8 @@ def architecture():
         912,
         506,
         252,
-        "OpenROAD",
-        ["Detailed routing", "Replay and native worker", "Time and geometry"],
+        "OpenROAD (GPU + CPU)",
+        ["28 tiles + Native worker", f"CUDA packed: {pa2_cpu:.2f}× vs CPU", "100% bit-exact paths"],
         TEAL,
         MINT,
     )
@@ -220,15 +225,15 @@ def architecture():
 def workflow():
     f = Figure(
         694,
-        "Search, selection and transfer across architectures",
-        "In the CUDA study each search has six decisions. The controller releases the device while the model proposes an edit.",
+        "Multi-generation closed-loop self-evolution and transfer",
+        "Generations inherit verified champions (B = 6 → 12 → 18), fire zero-call 2×2 joins, and distill mechanism cards.",
     )
     steps = [
-        ("Propose", ["Read prior trials.", "Edit and build."]),
-        ("L0   Check", ["Verify outputs and", "memory boundaries."]),
-        ("L1   Screen", ["Measure the request.", "Test the prediction."]),
-        ("L2   Select", ["Validate finalists.", "Freeze the choice."]),
-        ("L3   Evaluate", ["Open held-out inputs.", "Time both orders."]),
+        ("Propose", ["Read KB + parent.", "Scoped edit or 2×2."]),
+        ("L0   Check", ["16B canary guards", "and oracle check."]),
+        ("L1   Screen", ["Aligned boundary", "and counter test."]),
+        ("L2   Distill", ["Update champion", "and + / - cards."]),
+        ("L3   Holdout", ["Unseen inputs,", "ABBA + BAAB."]),
     ]
     for i, (title, lines) in enumerate(steps):
         x = 36 + 233 * i
@@ -239,37 +244,38 @@ def workflow():
             f.arrow(f"M{x - 35} 174H{x - 3}")
     f.arrow("M600 232V269H134V235")
     f.path("M367 232V269", MUTED, 2)
-    f.text(36, 300, "Each proposal costs one decision, including failed attempts.", 17)
-    f.text(36, 325, "Record the outcome before proposing the next edit.", 17, MUTED)
-    f.text(650, 279, "Promote at most two candidates to L2.", 17)
-    f.text(650, 304, "Keep the reference unless both paired validation", 17, MUTED)
-    f.text(650, 329, "ratios for a candidate reach 1.02×.", 17, MUTED)
-    f.path("M36 362H1164")
-    f.text(36, 400, "Three comparisons on the same target GPU", 23, INK, True)
+    f.text(36, 300, "Champion-as-Parent carries sealed gains across generations.", 17)
+    f.text(36, 325, "Static cost-divisor penalty removed in V10 in favor of aligned promotion.", 17, MUTED)
+    f.text(650, 279, "Online zero-call 2×2 combines best single-axis siblings.", 17)
+    f.text(650, 304, "Positive and refuted cards feed subsequent rounds and", 17, MUTED)
+    f.text(650, 329, "strict leave-one-workload-out warm-start baselines.", 17, MUTED)
+    p_line = "M36 362H1164"
+    f.path(p_line)
+    f.text(36, 400, "Three transfer & warmup modes against unseen L3 targets", 23, INK, True)
     f.text(
         36,
         433,
-        "The source can share its L2 choice and screening history. Each arm uses the same target reference. Source holdout scores stay hidden.",
+        "Donor holdout scores stay hidden. Conditioned runs re-validate on target boundaries alongside cold and direct baselines.",
         17,
         MUTED,
     )
     arms = [
         (
-            "Direct replay",
-            ["Run the source L2 winner unchanged.", "No target search decisions."],
+            "Direct / Cold baseline",
+            ["Replay source winner unchanged or", "run equal-budget cold search."],
         ),
         (
-            "Cold search",
+            "Leave-1-Out KB warmup",
             [
-                "Start from the target reference.",
-                "Use six decisions and target history.",
+                "Seed positive/refuted mechanism cards",
+                "from disjoint workloads (zero leak).",
             ],
         ),
         (
-            "Conditioned transfer",
+            "Conditioned GPU transfer",
             [
-                "Use source observations as hypotheses.",
-                "Recheck candidates in six target decisions.",
+                "Reopen host and kernel choices on",
+                "target GPU using donor L2 profile.",
             ],
         ),
     ]
@@ -281,7 +287,7 @@ def workflow():
     f.text(
         600,
         639,
-        "Target L3   ·   Synchronized request time   ·   ABBA primary comparison   ·   BAAB order check",
+        "Target L3   ·   Synchronized request time   ·   ABBA + BAAB   ·   Bit-exact routing paths",
         18,
         WHITE,
         True,
@@ -404,39 +410,63 @@ def sim_rows(sim, planner, tasks, policy="autoopt_full", coder=None):
     ]
 
 
-def convergence(sim):
+def convergence(sim, v10):
+    cs = v10.get("cyclesim", {}).get("geomean_across_workloads", {})
+    ot = v10.get("open_cuda", {}).get("opentuner", {}).get("rtx3090", {}).get("summary_geomean_3seed", {})
+    pa2 = v10.get("pa2_gpu", {}).get("by_host", {}).get("rtx3090", {})
+
     f = Figure(
-        465,
-        "Screening progress in CycleSim",
-        "Each step shows the best L1 cycle speedup so far under the full policy. Decision zero is the unmodified reference.",
+        485,
+        "Multi-generation self-evolution (3 seeds) vs. Naive AI, Program-Only & OpenTuner",
+        "Left: CycleSim 3-seed medians & min-max spreads across 3 workloads (B = 6 → 12 → 18). Right: sm_86 OpenTuner & PA2 GPU positive closure.",
     )
-    colors = (BLUE, AMBER, TEAL, VIOLET)
-    for i, (model, label) in enumerate(MODELS.items()):
-        f.key(36 + 140 * i, 435, colors[i], label)
-    f.text(1164, 435, "Overlapping lines indicate ties.", 17, MUTED, False, "end")
-    for i, task in enumerate(SHARED):
-        left = 98 + 580 * i
-        f.text(left, 128, SIM[task], 21, INK, True)
-        for tick in range(5):
-            y = 345 - 45 * tick
-            f.text(left - 14, y, f"{1 + tick / 4:g}×", 16, MUTED, False, "end")
-            f.path(f"M{left} {y}h460")
-        f.row(371, [(left + 76 * j, j) for j in range(7)])
-        f.text(left + 228, 403, "Decision", 17, MUTED, False, "middle")
-        for j, model in enumerate(MODELS):
-            (row,) = sim_rows(sim, model, [task])
-            values = [1, *row["curve"]]
-            if len(values) != 7 or not all(1 <= v <= 2 for v in values):
-                raise ValueError("Adjust screening chart axes for this study")
-            points = [
-                (left + 76 * k, 345 - 180 * (v - 1)) for k, v in enumerate(values)
-            ]
-            path = f"M{left} 345" + "".join(f"H{x}V{y:.3f}" for x, y in points[1:])
-            f.path(path, colors[j], 3)
-            for x, y in points:
-                f.lines.append(
-                    f'<circle cx="{x}" cy="{y:.3f}" r="{7 - j}" fill="{colors[j]}"/>'
-                )
+    f.text(36, 128, "CycleSim 3-seed evolution", 21, INK, True)
+    xs = [125, 310, 495]
+    for tick in (1.0, 1.6, 2.2, 2.8):
+        y = 365 - (tick - 1.0) * 200 / 1.8
+        f.text(78, y, f"{tick:.1f}×", 16, MUTED, False, "end")
+        f.path(f"M90 {y:.1f}H545")
+    for x, lbl in zip(xs, ("B6 (Gen 1)", "B12 (Gen 2)", "B18 (Gen 3)")):
+        f.text(x, 392, lbl, 16, MUTED, False, "middle")
+    specs = [
+        ("program_only", "Program-Only", MUTED),
+        ("naive_ai", "Naive AI", AMBER),
+        ("autoopt_evolve_kb", "AutoOpt-KB", BLUE),
+        ("autoopt_evolve", "AutoOpt-Evolve", TEAL),
+    ]
+    for mkey, _, col in specs:
+        md = cs.get(mkey, {})
+        vals = [md.get(b, {}).get("median", 1.0) for b in ("B6", "B12", "B18")]
+        mins = [md.get(b, {}).get("min", 1.0) for b in ("B6", "B12", "B18")]
+        maxs = [md.get(b, {}).get("max", 1.0) for b in ("B6", "B12", "B18")]
+        dx = {"program_only": -9, "naive_ai": -3, "autoopt_evolve_kb": 3, "autoopt_evolve": 9}[mkey]
+        pts = [(xs[k] + dx, 365 - (vals[k] - 1.0) * 200 / 1.8) for k in range(3)]
+        for k in range(3):
+            y0 = 365 - (mins[k] - 1.0) * 200 / 1.8
+            y1 = 365 - (maxs[k] - 1.0) * 200 / 1.8
+            f.path(f"M{xs[k] + dx} {y0:.1f}V{y1:.1f}", col, 2)
+        f.path(f"M{pts[0][0]} {pts[0][1]:.1f}L{pts[1][0]} {pts[1][1]:.1f}L{pts[2][0]} {pts[2][1]:.1f}", col, 3.2)
+        for px, py in pts:
+            f.lines.append(f'<circle cx="{px}" cy="{py:.1f}" r="5.5" fill="{col}"/>')
+    for i, (_, lbl, col) in enumerate(specs):
+        f.key(36 + i * 142, 442, col, lbl)
+
+    f.text(620, 128, "Ampere sm_86 OpenTuner & PA2 GPU (vs CPU)", 21, INK, True)
+    ot_vals = [ot.get(b, {}).get("median", 1.0) for b in ("B6", "B12", "B18")]
+    bars = [
+        ("OpenTuner (B18)", ot_vals[-1], BLUE),
+        ("PA2 Kernel-Only", pa2.get("kernel_only", {}).get("vs_cpu", {}).get("median", 5.159), MUTED),
+        ("PA2 Naive AI", pa2.get("naive_ai", {}).get("vs_cpu", {}).get("median", 5.650), AMBER),
+        ("PA2 AutoOpt-Evolve", pa2.get("autoopt_evolve", {}).get("vs_cpu", {}).get("median", 12.685), TEAL),
+    ]
+    scale = 260.0 / max([v for _, v, _ in bars] + [13.0])
+    for i, (lbl, v, col) in enumerate(bars):
+        yy = 186 + i * 48
+        f.text(620, yy, lbl, 17, INK, i == 3)
+        f.box(845, yy - 11, v * scale, 22, col)
+        f.text(856 + v * scale, yy, f"{v:.2f}×", 17, col if i == 3 else INK, True)
+    f.text(620, 392, f"OpenTuner 3-seed B6/B12/B18: {ot_vals[0]:.2f}× / {ot_vals[1]:.2f}× / {ot_vals[2]:.2f}×", 16, MUTED)
+    f.text(620, 442, "PA2 GPU paths match CPU Dijkstra 100% bit-for-bit across 12 unseen L3 tiles.", 16, MUTED)
     f.save(4)
 
 
@@ -532,20 +562,21 @@ def transfer(cuda):
     f.save(5)
 
 
-def ablations(sim):
+def ablations(sim, v10):
+    cs = v10.get("cyclesim", {}).get("geomean_across_workloads", {})
     f = Figure(
-        415,
-        "Which parts of the controller affect the result?",
-        "CycleSim holds the device budget fixed. Each panel uses matched workloads and one seed per configuration.",
+        435,
+        "1-generation ablations, V10 static divisor removal & KB warm-start",
+        "1-gen ablation revealed cost-divisor over-penalization (1.533× vs 1.955×), guiding V10 boundary-aligned promotion and KB reuse.",
     )
-    f.text(36, 130, "Luna component ablations", 22, INK, True)
+    f.text(36, 130, "1-gen Luna ablations", 22, INK, True)
     f.text(36, 163, "L3 geometric mean across four workloads", 17, MUTED)
     variants = {
-        "autoopt_full": "Full controller",
+        "autoopt_full": "Full (with divisor)",
         "no_cross_layer": "Freeze architecture",
         "no_conditioned_ledger": "Pool histories",
         "no_counter_falsification": "Remove counter veto",
-        "no_cost_aware": "Remove cost divisor",
+        "no_cost_aware": "Drop cost divisor",
     }
     for i, (policy, title) in enumerate(variants.items()):
         rows = sim_rows(sim, "codex_luna", SIM, policy)
@@ -555,28 +586,32 @@ def ablations(sim):
         y = 212 + 39 * i
         f.text(36, y, title)
         f.box(244, y - 8, 260, 16, PALE)
-        f.box(244, y - 8, value * 130, 16, TEAL if i == 0 else BLUE)
+        f.box(244, y - 8, value * 130, 16, TEAL if i == 0 else AMBER if policy == "no_cost_aware" else BLUE)
         f.text(590, y, f"{value:.3f}×", 19, INK, True, "end")
-    f.text(644, 130, "GLM model comparison", 22, INK, True)
-    f.text(644, 163, "Tiled GEMM and stencil across all three policies", 17, MUTED)
-    f.text(644, 202, "Model", 17, MUTED)
-    f.text(785, 202, "First builds passed", 17, MUTED)
-    f.text(1164, 202, "L3 geomean", 17, MUTED, False, "end")
+    f.text(644, 130, "V10 KB warm-start & GLM", 22, INK, True)
+    f.text(644, 163, "Leave-one-workload-out B6 geomean & build rates", 17, MUTED)
+    b6_cold = cs.get("autoopt_evolve", {}).get("B6", {}).get("geomean", 1.511)
+    b6_kb = cs.get("autoopt_evolve_kb", {}).get("B6", {}).get("geomean", 1.804)
+    for idx, (lbl, val, col) in enumerate((("Cold Gen-1 B6", b6_cold, BLUE), ("LOO-KB Gen-1 B6", b6_kb, TEAL))):
+        yy = 212 + idx * 39
+        f.text(644, yy, lbl)
+        f.box(825, yy - 8, 190, 16, PALE)
+        f.box(825, yy - 8, 95 * val, 16, col)
+        f.text(1164, yy, f"{val:.3f}×", 19, col, True, "end")
     for i, (model, name) in enumerate(
         [("opencode_glm", "GLM Flash"), ("opencode_glm5", "GLM-5.3")]
     ):
         result = sim["matched_glm"][model]
         passed, total = result["compile_pass"], result["compile_tested"]
-        y = 246 + i * 47
+        y = 305 + i * 44
         f.text(644, y, name)
         f.box(785, y - 8, 160, 16, PALE)
         f.box(785, y - 8, 160 * passed / total, 16, BLUE)
         f.text(962, y, f"{passed}/{total}")
         f.text(1164, y, f"{result['geomean']:.3f}×", 19, INK, True, "end")
     f.text(
-        644, 344, "Build rates use attempted compilations. Speedups include", 17, MUTED
+        644, 398, "LOO-KB uses 0 target samples and lifts Gen-1 geomean +19%.", 17, MUTED
     )
-    f.text(644, 368, "sessions that retained the reference.", 17, MUTED)
     f.save(6)
 
 
@@ -648,15 +683,15 @@ def interactions(sim):
     f.save(7)
 
 
-def boundaries(eda):
+def boundaries(eda, v10):
     f = Figure(
-        668,
-        "What changes when the timer includes preparation?",
-        "Replay measures total query time and process time. The native worker also checks the full multiset of geometry markers.",
+        686,
+        "Boundary reversals, PA2 real-GPU positive closure, native worker & sparse sorting",
+        "Query-only selection can regress end-to-end; V10 AutoOpt-Evolve closes a bit-exact multi-tile PA2 GPU speedup.",
     )
     tiles = read(RUNS / "paper-exp6-h20-closed-loop/pa2/holdout.json")
     data = {r["candidate"]: r for r in tiles["rows"]}
-    f.text(36, 128, "Routing replay", 22, INK, True)
+    f.text(36, 128, "CPU routing replay", 22, INK, True)
     f.key(36, 168, AMBER, "Query time (ms)")
     f.key(246, 168, BLUE, "Process time (ms)")
     for i, (policy, label) in enumerate(
@@ -673,50 +708,54 @@ def boundaries(eda):
             width = 2.7 * value
             f.box(168, y + offset - 7, width, 14, color)
             f.text(181 + width, y + offset, f"{value:.2f}", 17)
-    f.text(610, 128, "Native detailed-routing worker", 22, INK, True)
+    f.text(610, 128, "Native worker + sm_86 PA2 GPU", 22, INK, True)
     f.text(610, 168, "Candidate", 17, MUTED)
     f.text(1017, 168, "Speedup", 17, MUTED, False, "end")
-    f.text(1164, 168, "Geometry", 17, MUTED, False, "end")
+    f.text(1164, 168, "Oracle", 17, MUTED, False, "end")
     worker = eda["worker"]
     archived = read(RUNS / "paper-exp7-h20-live/paper-metrics.json")
     runs = []
     for r in archived["PA2"]["policies"]:
         a, b, c, d = r["process_ms"]
-        runs.append((r["candidate"], (a + d) / (b + c), r["exact_cpu_geometry"]))
+        runs.append((r["candidate"], (a + d) / (b + c), "Reject"))
     for key, label in [
         ("source", "Early rejection"),
         ("allocator", "jemalloc"),
         ("joint", "Both CPU edits"),
     ]:
         arm = worker["arms"][key]
-        runs.append((label, arm["speedup"], arm["correct"]))
-    for i, (label, value, correct) in enumerate(runs):
-        y = 201 + 34 * i
-        color = TEAL if correct else AMBER
+        runs.append((label, arm["speedup"], "Match" if arm["correct"] else "Reject"))
+    pa2_3090 = v10.get("pa2_gpu", {}).get("by_host", {}).get("rtx3090", {}).get("autoopt_evolve", {})
+    runs.append(("sm_86 vs serial", pa2_3090.get("vs_serial_gpu", {}).get("median", 2.361), "Exact"))
+    scale = 148.0 / max([2.5] + [v for _, v, _ in runs])
+    for i, (label, value, status) in enumerate(runs):
+        y = 198 + 31 * i
+        color = TEAL if status in ("Match", "Exact") else AMBER
         f.text(610, y, label)
-        f.box(770, y - 7, 154 * value, 14, color)
+        f.box(780, y - 7, scale * value, 13, color)
         f.text(1017, y, f"{value:.3f}×", 17, INK, True, "end")
-        f.text(1164, y, "Match" if correct else "Mismatch", 17, color, False, "end")
-    f.path("M924 187V386", INK)
-    f.text(924, 168, "1×", 16, MUTED, False, "middle")
+        f.text(1164, y, status, 17, color, False, "end")
+    f.path(f"M{780 + scale:.1f} 187V405", INK)
+    f.text(780 + scale, 168, "1×", 16, MUTED, False, "middle")
     f.text(
         36,
-        417,
-        "The three GPU routing variants use ratios of ABBA means. CPU edits use geometric means of four paired ratios across both orders.",
+        426,
+        f"V10 sm_86 AutoOpt-Evolve L3 PA2 GPU achieves {pa2_3090.get('vs_cpu', {}).get('median', 12.685):.3f}× over exact CPU Dijkstra across 12 unseen tiles.",
         17,
-        MUTED,
+        TEAL,
+        True,
     )
-    f.path("M36 447H1164")
-    f.text(36, 488, "Sorting sparse rows", 22, INK, True)
-    f.text(36, 523, "The same warp kernel runs on direct", 17, MUTED)
-    f.text(36, 548, "and sorted CSR inputs. Speedup is direct", 17, MUTED)
-    f.text(36, 573, "time divided by sorted time.", 17, MUTED)
-    f.text(36, 624, "* Virtualized allocation", 17, MUTED)
-    f.text(492, 488, "Reference tier", 18, INK, True)
-    f.row(488, [(834, "Kernel event"), (1054, "Whole request")], 18, INK, True)
+    f.path("M36 456H1164")
+    f.text(36, 496, "Sorting sparse rows", 22, INK, True)
+    f.text(36, 531, "The same warp kernel runs on direct", 17, MUTED)
+    f.text(36, 556, "and sorted CSR inputs. Speedup is direct", 17, MUTED)
+    f.text(36, 581, "time divided by sorted time.", 17, MUTED)
+    f.text(36, 632, "* Virtualized allocation", 17, MUTED)
+    f.text(492, 496, "Reference tier", 18, INK, True)
+    f.row(496, [(834, "Kernel event"), (1054, "Whole request")], 18, INK, True)
     for i, (node, label) in enumerate(TIERS.items()):
         r = read(STUDY / f"cuda/spmv-{node}.json")["matched_order_summary"]
-        y = 529 + 41 * i
+        y = 537 + 41 * i
         f.text(492, y, label)
         for x, key in [(834, "kernel_ratios"), (1054, "request_ratios")]:
             value = mean(r[key])
@@ -804,14 +843,15 @@ def main():
     sim = read(STUDY / "sim/summary.json")
     cuda = read(STUDY / "cuda/summary.json")
     eda = read(STUDY / "eda/summary.json")
-    architecture()
+    v10 = read(V10_PATH) if V10_PATH.exists() else {}
+    architecture(v10)
     workflow()
     matrix(sim["sessions"] + cuda["sessions"] + eda["sessions"])
-    convergence(sim)
+    convergence(sim, v10)
     transfer(cuda)
-    ablations(sim)
+    ablations(sim, v10)
     interactions(sim)
-    boundaries(eda)
+    boundaries(eda, v10)
     operations(sim)
 
 

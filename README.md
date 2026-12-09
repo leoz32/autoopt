@@ -182,11 +182,25 @@ On four matched CycleSim workloads, Luna Full achieved 1.533×. Pooling history 
 
 ![CycleSim component ablations and matched model controls](docs/figures/f6.svg)
 
+### Multi-generation self-evolution & external anchors
+
+Across 36 three-seed CycleSim evolution trajectories (`B = 6 → 12 → 18`) removing the negative-evidence static cost divisor in favor of boundary-aligned promotion, `AutoOpt-Evolve` triggers 6 zero-LLM-call online `2×2` cross-layer joins (including a `+453`-cycle super-additive LayerNorm join) and distills 32 positive and 38 refuted mechanism cards:
+
+| Method | Environment | B6 | B12 | B18 (range) | Online `2×2` |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `Program-Only` (single-layer) | CycleSim (3×3 seeds) | 1.341× | 1.377× | 1.511× (`1.319..1.679`) | 0 |
+| `Naive AI Coding` | CycleSim (3×3 seeds) | 1.303× | 1.577× | 1.605× (`1.482..1.744`) | 0 |
+| **`AutoOpt-Evolve` (cold)** | CycleSim (3×3 seeds) | 1.488× | **2.187×** | **2.544×** (`2.228..2.595`) | **6** |
+| **`AutoOpt-KB` (leave-1-out)** | CycleSim (3×3 seeds) | **1.698×** | 2.078× | 2.248× (`2.078..2.412`) | 5 |
+| `OpenTuner` (AUC-Bandit) | Ampere `sm_86` (6 CUDA, 3 seeds) | 1.513× | 1.681× | 1.692× (`1.668..1.748`) | 0 |
+
+On real OpenROAD detailed-routing snapshots (`12` unseen `L3` tiles, 100% bit-exact path/cost/status equivalence with CPU Dijkstra) on Ampere `sm_86`, `AutoOpt-Evolve` seals packed multi-tile execution reaching **`12.685×` over CPU (`2.361×` over serial GPU)** vs. `5.159×` (`Kernel-Only`) and `5.650×` (`Naive AI`). Vendor ceilings further confirm why host-layer optimization matters: synchronized pageable requests spend **`75%–95%`** of wall time outside the kernel in `cuBLAS` (`0.129 ms` kernel vs. `1.159 ms` pageable / `0.630 ms` pinned on `sm_86`) and `cuSPARSE` (`0.033 ms` kernel vs. `0.726 ms` pageable / `0.452 ms` pinned on `sm_86`; `0.254 ms` / `1.272 ms` for `cuBLAS` and `0.038 ms` / `0.730 ms` for `cuSPARSE` on `sm_80`).
+
 ### Does a local gain survive integration?
 
 On held-out routing snapshots the query-only choice spent 0.71 ms searching and 116.64 ms in the process. The cost-aware choice finished in 66.33 ms. A separate native worker experiment combined early rejection with jemalloc and achieved 1.033× with all 107 geometry markers matching. This result covers one restored worker. [Native evidence](autoopt/v2/EDA_CPU.md) · [Admission and throughput](docs/figures/f9.svg)
 
-![Routing selection, native worker checks and sparse row sorting by reference tier](docs/figures/f8.svg)
+![Routing selection, PA2 GPU closure, native worker checks and sparse row sorting by reference tier](docs/figures/f8.svg)
 
 ## Offline verification
 

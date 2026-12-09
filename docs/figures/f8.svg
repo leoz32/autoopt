@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="668" viewBox="0 0 1200 668" role="img" aria-labelledby="title description">
-<title id="title">What changes when the timer includes preparation?</title>
-<desc id="description">Replay measures total query time and process time. The native worker also checks the full multiset of geometry markers.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="686" viewBox="0 0 1200 686" role="img" aria-labelledby="title description">
+<title id="title">Boundary reversals, PA2 real-GPU positive closure, native worker &amp; sparse sorting</title>
+<desc id="description">Query-only selection can regress end-to-end; V10 AutoOpt-Evolve closes a bit-exact multi-tile PA2 GPU speedup.</desc>
 <style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}</style>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#496071"/></marker></defs>
-<rect x="0" y="0" width="1200" height="668" rx="0" fill="#ffffff"/>
-<text x="36" y="43" dy="0.34em" font-size="29" font-weight="700" text-anchor="start" fill="#132e40">What changes when the timer includes preparation?</text>
-<text x="36" y="78" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#496071">Replay measures total query time and process time. The native worker also checks the full multiset of geometry markers.</text>
-<text x="36" y="128" dy="0.34em" font-size="22" font-weight="700" text-anchor="start" fill="#132e40">Routing replay</text>
+<rect x="0" y="0" width="1200" height="686" rx="0" fill="#ffffff"/>
+<text x="36" y="43" dy="0.34em" font-size="29" font-weight="700" text-anchor="start" fill="#132e40">Boundary reversals, PA2 real-GPU positive closure, native worker &amp; sparse sorting</text>
+<text x="36" y="78" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#496071">Query-only selection can regress end-to-end; V10 AutoOpt-Evolve closes a bit-exact multi-tile PA2 GPU speedup.</text>
+<text x="36" y="128" dy="0.34em" font-size="22" font-weight="700" text-anchor="start" fill="#132e40">CPU routing replay</text>
 <rect x="36" y="161" width="14" height="14" rx="2" fill="#ab4b0b"/>
 <text x="59" y="168" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Query time (ms)</text>
 <rect x="246" y="161" width="14" height="14" rx="2" fill="#2460a7"/>
@@ -26,59 +26,63 @@
 <text x="324.357" y="345" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">53.10</text>
 <rect x="168" y="360" width="179.087" height="14" rx="0" fill="#2460a7"/>
 <text x="360.087" y="367" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">66.33</text>
-<text x="610" y="128" dy="0.34em" font-size="22" font-weight="700" text-anchor="start" fill="#132e40">Native detailed-routing worker</text>
+<text x="610" y="128" dy="0.34em" font-size="22" font-weight="700" text-anchor="start" fill="#132e40">Native worker + sm_86 PA2 GPU</text>
 <text x="610" y="168" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">Candidate</text>
 <text x="1017" y="168" dy="0.34em" font-size="17" font-weight="400" text-anchor="end" fill="#496071">Speedup</text>
-<text x="1164" y="168" dy="0.34em" font-size="17" font-weight="400" text-anchor="end" fill="#496071">Geometry</text>
-<text x="610" y="201" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">admit-16</text>
-<rect x="770" y="194" width="104.935" height="14" rx="0" fill="#ab4b0b"/>
-<text x="1017" y="201" dy="0.34em" font-size="17" font-weight="700" text-anchor="end" fill="#132e40">0.681×</text>
-<text x="1164" y="201" dy="0.34em" font-size="17" font-weight="400" text-anchor="end" fill="#ab4b0b">Mismatch</text>
-<text x="610" y="235" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">admit-8</text>
-<rect x="770" y="228" width="106.599" height="14" rx="0" fill="#ab4b0b"/>
-<text x="1017" y="235" dy="0.34em" font-size="17" font-weight="700" text-anchor="end" fill="#132e40">0.692×</text>
-<text x="1164" y="235" dy="0.34em" font-size="17" font-weight="400" text-anchor="end" fill="#ab4b0b">Mismatch</text>
-<text x="610" y="269" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">admit-wave</text>
-<rect x="770" y="262" width="105.461" height="14" rx="0" fill="#ab4b0b"/>
-<text x="1017" y="269" dy="0.34em" font-size="17" font-weight="700" text-anchor="end" fill="#132e40">0.685×</text>
-<text x="1164" y="269" dy="0.34em" font-size="17" font-weight="400" text-anchor="end" fill="#ab4b0b">Mismatch</text>
-<text x="610" y="303" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">Early rejection</text>
-<rect x="770" y="296" width="156.056" height="14" rx="0" fill="#007562"/>
-<text x="1017" y="303" dy="0.34em" font-size="17" font-weight="700" text-anchor="end" fill="#132e40">1.013×</text>
-<text x="1164" y="303" dy="0.34em" font-size="17" font-weight="400" text-anchor="end" fill="#007562">Match</text>
-<text x="610" y="337" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">jemalloc</text>
-<rect x="770" y="330" width="157.196" height="14" rx="0" fill="#007562"/>
-<text x="1017" y="337" dy="0.34em" font-size="17" font-weight="700" text-anchor="end" fill="#132e40">1.021×</text>
-<text x="1164" y="337" dy="0.34em" font-size="17" font-weight="400" text-anchor="end" fill="#007562">Match</text>
-<text x="610" y="371" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">Both CPU edits</text>
-<rect x="770" y="364" width="159.013" height="14" rx="0" fill="#007562"/>
-<text x="1017" y="371" dy="0.34em" font-size="17" font-weight="700" text-anchor="end" fill="#132e40">1.033×</text>
-<text x="1164" y="371" dy="0.34em" font-size="17" font-weight="400" text-anchor="end" fill="#007562">Match</text>
-<path d="M924 187V386" fill="none" stroke="#132e40" stroke-width="1.5"/>
-<text x="924" y="168" dy="0.34em" font-size="16" font-weight="400" text-anchor="middle" fill="#496071">1×</text>
-<text x="36" y="417" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">The three GPU routing variants use ratios of ABBA means. CPU edits use geometric means of four paired ratios across both orders.</text>
-<path d="M36 447H1164" fill="none" stroke="#d3dfe5" stroke-width="1.5"/>
-<text x="36" y="488" dy="0.34em" font-size="22" font-weight="700" text-anchor="start" fill="#132e40">Sorting sparse rows</text>
-<text x="36" y="523" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">The same warp kernel runs on direct</text>
-<text x="36" y="548" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">and sorted CSR inputs. Speedup is direct</text>
-<text x="36" y="573" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">time divided by sorted time.</text>
-<text x="36" y="624" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">* Virtualized allocation</text>
-<text x="492" y="488" dy="0.34em" font-size="18" font-weight="700" text-anchor="start" fill="#132e40">Reference tier</text>
-<text x="834" y="488" dy="0.34em" font-size="18" font-weight="700" text-anchor="middle" fill="#132e40">Kernel event</text>
-<text x="1054" y="488" dy="0.34em" font-size="18" font-weight="700" text-anchor="middle" fill="#132e40">Whole request</text>
-<text x="492" y="529" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">sm_86 GDDR6X</text>
-<rect x="732" y="511" width="204" height="36" rx="0" fill="#dfecfc"/>
-<text x="834" y="529" dy="0.34em" font-size="18" font-weight="700" text-anchor="middle" fill="#132e40">1.167×</text>
-<rect x="952" y="511" width="204" height="36" rx="0" fill="#ffe7d4"/>
-<text x="1054" y="529" dy="0.34em" font-size="18" font-weight="700" text-anchor="middle" fill="#132e40">0.302×</text>
-<text x="492" y="570" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">sm_80 HBM2</text>
-<rect x="732" y="552" width="204" height="36" rx="0" fill="#dfecfc"/>
-<text x="834" y="570" dy="0.34em" font-size="18" font-weight="700" text-anchor="middle" fill="#132e40">1.077×</text>
-<rect x="952" y="552" width="204" height="36" rx="0" fill="#ffe7d4"/>
-<text x="1054" y="570" dy="0.34em" font-size="18" font-weight="700" text-anchor="middle" fill="#132e40">0.513×</text>
-<text x="492" y="611" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">sm_90 Hopper*</text>
-<rect x="732" y="593" width="204" height="36" rx="0" fill="#ffe7d4"/>
-<text x="834" y="611" dy="0.34em" font-size="18" font-weight="700" text-anchor="middle" fill="#132e40">0.007×</text>
-<rect x="952" y="593" width="204" height="36" rx="0" fill="#ffe7d4"/>
-<text x="1054" y="611" dy="0.34em" font-size="18" font-weight="700" text-anchor="middle" fill="#132e40">0.091×</text>
+<text x="1164" y="168" dy="0.34em" font-size="17" font-weight="400" text-anchor="end" fill="#496071">Oracle</text>
+<text x="610" y="198" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">admit-16</text>
+<rect x="780" y="191" width="40.3386" height="13" rx="0" fill="#ab4b0b"/>
+<text x="1017" y="198" dy="0.34em" font-size="17" font-weight="700" text-anchor="end" fill="#132e40">0.681×</text>
+<text x="1164" y="198" dy="0.34em" font-size="17" font-weight="400" text-anchor="end" fill="#ab4b0b">Reject</text>
+<text x="610" y="229" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">admit-8</text>
+<rect x="780" y="222" width="40.9784" height="13" rx="0" fill="#ab4b0b"/>
+<text x="1017" y="229" dy="0.34em" font-size="17" font-weight="700" text-anchor="end" fill="#132e40">0.692×</text>
+<text x="1164" y="229" dy="0.34em" font-size="17" font-weight="400" text-anchor="end" fill="#ab4b0b">Reject</text>
+<text x="610" y="260" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">admit-wave</text>
+<rect x="780" y="253" width="40.5407" height="13" rx="0" fill="#ab4b0b"/>
+<text x="1017" y="260" dy="0.34em" font-size="17" font-weight="700" text-anchor="end" fill="#132e40">0.685×</text>
+<text x="1164" y="260" dy="0.34em" font-size="17" font-weight="400" text-anchor="end" fill="#ab4b0b">Reject</text>
+<text x="610" y="291" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">Early rejection</text>
+<rect x="780" y="284" width="59.9904" height="13" rx="0" fill="#007562"/>
+<text x="1017" y="291" dy="0.34em" font-size="17" font-weight="700" text-anchor="end" fill="#132e40">1.013×</text>
+<text x="1164" y="291" dy="0.34em" font-size="17" font-weight="400" text-anchor="end" fill="#007562">Match</text>
+<text x="610" y="322" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">jemalloc</text>
+<rect x="780" y="315" width="60.4286" height="13" rx="0" fill="#007562"/>
+<text x="1017" y="322" dy="0.34em" font-size="17" font-weight="700" text-anchor="end" fill="#132e40">1.021×</text>
+<text x="1164" y="322" dy="0.34em" font-size="17" font-weight="400" text-anchor="end" fill="#007562">Match</text>
+<text x="610" y="353" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">Both CPU edits</text>
+<rect x="780" y="346" width="61.1272" height="13" rx="0" fill="#007562"/>
+<text x="1017" y="353" dy="0.34em" font-size="17" font-weight="700" text-anchor="end" fill="#132e40">1.033×</text>
+<text x="1164" y="353" dy="0.34em" font-size="17" font-weight="400" text-anchor="end" fill="#007562">Match</text>
+<text x="610" y="384" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">sm_86 vs serial</text>
+<rect x="780" y="377" width="139.795" height="13" rx="0" fill="#007562"/>
+<text x="1017" y="384" dy="0.34em" font-size="17" font-weight="700" text-anchor="end" fill="#132e40">2.361×</text>
+<text x="1164" y="384" dy="0.34em" font-size="17" font-weight="400" text-anchor="end" fill="#007562">Exact</text>
+<path d="M839.2 187V405" fill="none" stroke="#132e40" stroke-width="1.5"/>
+<text x="839.2" y="168" dy="0.34em" font-size="16" font-weight="400" text-anchor="middle" fill="#496071">1×</text>
+<text x="36" y="426" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">V10 sm_86 AutoOpt-Evolve L3 PA2 GPU achieves 12.685× over exact CPU Dijkstra across 12 unseen tiles.</text>
+<path d="M36 456H1164" fill="none" stroke="#d3dfe5" stroke-width="1.5"/>
+<text x="36" y="496" dy="0.34em" font-size="22" font-weight="700" text-anchor="start" fill="#132e40">Sorting sparse rows</text>
+<text x="36" y="531" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">The same warp kernel runs on direct</text>
+<text x="36" y="556" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">and sorted CSR inputs. Speedup is direct</text>
+<text x="36" y="581" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">time divided by sorted time.</text>
+<text x="36" y="632" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">* Virtualized allocation</text>
+<text x="492" y="496" dy="0.34em" font-size="18" font-weight="700" text-anchor="start" fill="#132e40">Reference tier</text>
+<text x="834" y="496" dy="0.34em" font-size="18" font-weight="700" text-anchor="middle" fill="#132e40">Kernel event</text>
+<text x="1054" y="496" dy="0.34em" font-size="18" font-weight="700" text-anchor="middle" fill="#132e40">Whole request</text>
+<text x="492" y="537" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">sm_86 GDDR6X</text>
+<rect x="732" y="519" width="204" height="36" rx="0" fill="#dfecfc"/>
+<text x="834" y="537" dy="0.34em" font-size="18" font-weight="700" text-anchor="middle" fill="#132e40">1.167×</text>
+<rect x="952" y="519" width="204" height="36" rx="0" fill="#ffe7d4"/>
+<text x="1054" y="537" dy="0.34em" font-size="18" font-weight="700" text-anchor="middle" fill="#132e40">0.302×</text>
+<text x="492" y="578" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">sm_80 HBM2</text>
+<rect x="732" y="560" width="204" height="36" rx="0" fill="#dfecfc"/>
+<text x="834" y="578" dy="0.34em" font-size="18" font-weight="700" text-anchor="middle" fill="#132e40">1.077×</text>
+<rect x="952" y="560" width="204" height="36" rx="0" fill="#ffe7d4"/>
+<text x="1054" y="578" dy="0.34em" font-size="18" font-weight="700" text-anchor="middle" fill="#132e40">0.513×</text>
+<text x="492" y="619" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">sm_90 Hopper*</text>
+<rect x="732" y="601" width="204" height="36" rx="0" fill="#ffe7d4"/>
+<text x="834" y="619" dy="0.34em" font-size="18" font-weight="700" text-anchor="middle" fill="#132e40">0.007×</text>
+<rect x="952" y="601" width="204" height="36" rx="0" fill="#ffe7d4"/>
+<text x="1054" y="619" dy="0.34em" font-size="18" font-weight="700" text-anchor="middle" fill="#132e40">0.091×</text>
 </svg>

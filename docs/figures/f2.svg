@@ -1,60 +1,60 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="694" viewBox="0 0 1200 694" role="img" aria-labelledby="title description">
-<title id="title">Search, selection and transfer across architectures</title>
-<desc id="description">In the CUDA study each search has six decisions. The controller releases the device while the model proposes an edit.</desc>
+<title id="title">Multi-generation closed-loop self-evolution and transfer</title>
+<desc id="description">Generations inherit verified champions (B = 6 → 12 → 18), fire zero-call 2×2 joins, and distill mechanism cards.</desc>
 <style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}</style>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#496071"/></marker></defs>
 <rect x="0" y="0" width="1200" height="694" rx="0" fill="#ffffff"/>
-<text x="36" y="43" dy="0.34em" font-size="29" font-weight="700" text-anchor="start" fill="#132e40">Search, selection and transfer across architectures</text>
-<text x="36" y="78" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#496071">In the CUDA study each search has six decisions. The controller releases the device while the model proposes an edit.</text>
+<text x="36" y="43" dy="0.34em" font-size="29" font-weight="700" text-anchor="start" fill="#132e40">Multi-generation closed-loop self-evolution and transfer</text>
+<text x="36" y="78" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#496071">Generations inherit verified champions (B = 6 → 12 → 18), fire zero-call 2×2 joins, and distill mechanism cards.</text>
 <rect x="36" y="116" width="196" height="116" rx="8" fill="#dfecfc"/>
 <text x="54" y="144" dy="0.34em" font-size="20" font-weight="700" text-anchor="start" fill="#2460a7">Propose</text>
-<text x="54" y="177" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Read prior trials.</text>
-<text x="54" y="203" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Edit and build.</text>
+<text x="54" y="177" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Read KB + parent.</text>
+<text x="54" y="203" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Scoped edit or 2×2.</text>
 <rect x="269" y="116" width="196" height="116" rx="8" fill="#dfecfc"/>
 <text x="287" y="144" dy="0.34em" font-size="20" font-weight="700" text-anchor="start" fill="#2460a7">L0   Check</text>
-<text x="287" y="177" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Verify outputs and</text>
-<text x="287" y="203" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">memory boundaries.</text>
+<text x="287" y="177" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">16B canary guards</text>
+<text x="287" y="203" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">and oracle check.</text>
 <path d="M234 174H266" fill="none" stroke="#496071" stroke-width="2" marker-end="url(#arrow)"/>
 <rect x="502" y="116" width="196" height="116" rx="8" fill="#dfecfc"/>
 <text x="520" y="144" dy="0.34em" font-size="20" font-weight="700" text-anchor="start" fill="#2460a7">L1   Screen</text>
-<text x="520" y="177" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Measure the request.</text>
-<text x="520" y="203" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Test the prediction.</text>
+<text x="520" y="177" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Aligned boundary</text>
+<text x="520" y="203" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">and counter test.</text>
 <path d="M467 174H499" fill="none" stroke="#496071" stroke-width="2" marker-end="url(#arrow)"/>
 <rect x="735" y="116" width="196" height="116" rx="8" fill="#d1eee5"/>
-<text x="753" y="144" dy="0.34em" font-size="20" font-weight="700" text-anchor="start" fill="#007562">L2   Select</text>
-<text x="753" y="177" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Validate finalists.</text>
-<text x="753" y="203" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Freeze the choice.</text>
+<text x="753" y="144" dy="0.34em" font-size="20" font-weight="700" text-anchor="start" fill="#007562">L2   Distill</text>
+<text x="753" y="177" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Update champion</text>
+<text x="753" y="203" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">and + / - cards.</text>
 <path d="M700 174H732" fill="none" stroke="#496071" stroke-width="2" marker-end="url(#arrow)"/>
 <rect x="968" y="116" width="196" height="116" rx="8" fill="#d1eee5"/>
-<text x="986" y="144" dy="0.34em" font-size="20" font-weight="700" text-anchor="start" fill="#007562">L3   Evaluate</text>
-<text x="986" y="177" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Open held-out inputs.</text>
-<text x="986" y="203" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Time both orders.</text>
+<text x="986" y="144" dy="0.34em" font-size="20" font-weight="700" text-anchor="start" fill="#007562">L3   Holdout</text>
+<text x="986" y="177" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Unseen inputs,</text>
+<text x="986" y="203" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">ABBA + BAAB.</text>
 <path d="M933 174H965" fill="none" stroke="#496071" stroke-width="2" marker-end="url(#arrow)"/>
 <path d="M600 232V269H134V235" fill="none" stroke="#496071" stroke-width="2" marker-end="url(#arrow)"/>
 <path d="M367 232V269" fill="none" stroke="#496071" stroke-width="2"/>
-<text x="36" y="300" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Each proposal costs one decision, including failed attempts.</text>
-<text x="36" y="325" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">Record the outcome before proposing the next edit.</text>
-<text x="650" y="279" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Promote at most two candidates to L2.</text>
-<text x="650" y="304" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">Keep the reference unless both paired validation</text>
-<text x="650" y="329" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">ratios for a candidate reach 1.02×.</text>
+<text x="36" y="300" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Champion-as-Parent carries sealed gains across generations.</text>
+<text x="36" y="325" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">Static cost-divisor penalty removed in V10 in favor of aligned promotion.</text>
+<text x="650" y="279" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Online zero-call 2×2 combines best single-axis siblings.</text>
+<text x="650" y="304" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">Positive and refuted cards feed subsequent rounds and</text>
+<text x="650" y="329" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">strict leave-one-workload-out warm-start baselines.</text>
 <path d="M36 362H1164" fill="none" stroke="#d3dfe5" stroke-width="1.5"/>
-<text x="36" y="400" dy="0.34em" font-size="23" font-weight="700" text-anchor="start" fill="#132e40">Three comparisons on the same target GPU</text>
-<text x="36" y="433" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">The source can share its L2 choice and screening history. Each arm uses the same target reference. Source holdout scores stay hidden.</text>
+<text x="36" y="400" dy="0.34em" font-size="23" font-weight="700" text-anchor="start" fill="#132e40">Three transfer &amp; warmup modes against unseen L3 targets</text>
+<text x="36" y="433" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">Donor holdout scores stay hidden. Conditioned runs re-validate on target boundaries alongside cold and direct baselines.</text>
 <rect x="36" y="466" width="356" height="116" rx="8" fill="#eff4f6"/>
-<text x="54" y="494" dy="0.34em" font-size="20" font-weight="700" text-anchor="start" fill="#132e40">Direct replay</text>
-<text x="54" y="527" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Run the source L2 winner unchanged.</text>
-<text x="54" y="553" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">No target search decisions.</text>
+<text x="54" y="494" dy="0.34em" font-size="20" font-weight="700" text-anchor="start" fill="#132e40">Direct / Cold baseline</text>
+<text x="54" y="527" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Replay source winner unchanged or</text>
+<text x="54" y="553" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">run equal-budget cold search.</text>
 <path d="M214 582V613" fill="none" stroke="#496071" stroke-width="2" marker-end="url(#arrow)"/>
 <rect x="422" y="466" width="356" height="116" rx="8" fill="#eff4f6"/>
-<text x="440" y="494" dy="0.34em" font-size="20" font-weight="700" text-anchor="start" fill="#132e40">Cold search</text>
-<text x="440" y="527" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Start from the target reference.</text>
-<text x="440" y="553" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Use six decisions and target history.</text>
+<text x="440" y="494" dy="0.34em" font-size="20" font-weight="700" text-anchor="start" fill="#132e40">Leave-1-Out KB warmup</text>
+<text x="440" y="527" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Seed positive/refuted mechanism cards</text>
+<text x="440" y="553" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">from disjoint workloads (zero leak).</text>
 <path d="M600 582V613" fill="none" stroke="#496071" stroke-width="2" marker-end="url(#arrow)"/>
 <rect x="808" y="466" width="356" height="116" rx="8" fill="#eff4f6"/>
-<text x="826" y="494" dy="0.34em" font-size="20" font-weight="700" text-anchor="start" fill="#132e40">Conditioned transfer</text>
-<text x="826" y="527" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Use source observations as hypotheses.</text>
-<text x="826" y="553" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Recheck candidates in six target decisions.</text>
+<text x="826" y="494" dy="0.34em" font-size="20" font-weight="700" text-anchor="start" fill="#132e40">Conditioned GPU transfer</text>
+<text x="826" y="527" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Reopen host and kernel choices on</text>
+<text x="826" y="553" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">target GPU using donor L2 profile.</text>
 <path d="M986 582V613" fill="none" stroke="#496071" stroke-width="2" marker-end="url(#arrow)"/>
 <rect x="36" y="615" width="1128" height="49" rx="6" fill="#132e40"/>
-<text x="600" y="639" dy="0.34em" font-size="18" font-weight="700" text-anchor="middle" fill="#ffffff">Target L3   ·   Synchronized request time   ·   ABBA primary comparison   ·   BAAB order check</text>
+<text x="600" y="639" dy="0.34em" font-size="18" font-weight="700" text-anchor="middle" fill="#ffffff">Target L3   ·   Synchronized request time   ·   ABBA + BAAB   ·   Bit-exact routing paths</text>
 </svg>
