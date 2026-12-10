@@ -8,8 +8,8 @@ const v7Names={
  opencode_glm5:'GLM 5.3',opencode_qwen_max:'Qwen4 Max',portability:'Cross-architecture builds',v6_archive:'Earlier study',
  v7_live:'Measured simulation',v7_live_typed_cpu:'CPU routing'
 };
-const v7Color={cold:'#927233',conditioned:'#197561',autoopt_full:'#197561',vanilla_reactive:'#927233',single_layer:'#445db3',no_cross_layer:'#ad4651',
- no_conditioned_ledger:'#83499a',no_counter_falsification:'#427f9d',no_cost_aware:'#775546'};
+const v7Color={cold:'#c26a19',conditioned:'#1d4ed8',autoopt_full:'#1d4ed8',vanilla_reactive:'#c26a19',single_layer:'#64748b',no_cross_layer:'#be123c',
+ no_conditioned_ledger:'#7c3aed',no_counter_falsification:'#0369a1',no_cost_aware:'#0f766e'};
 function v7Name(v){return tierInfo[v]?.[0]||v7Names[v]||v||'Unlabeled'}
 function taskLabel(key){return (S.platformData.tasks[key]||key).replace(/^\d+ · /,'')}
 function v7Ratio(v){return Number.isFinite(v)?pretty(v)+'×':'—'}
@@ -190,7 +190,7 @@ function v7Chart(rows,caption=true){
   svgLine(0,4,18,4,'stroke="'+(v7Color[r.policy]||'#555')+'" stroke-width="3"')+'</svg>'+esc(v7Name(r.policy))+'</span>').join('');
  const x=i=>46+i*54,y=v=>134-(v-lo)/(hi-lo)*113;
  let svg='<svg viewBox="0 0 398 163" role="img" aria-label="Best per decision, by policy L1 speedup, starting at parity">'+
-  svgLine(46,y(1),370,y(1),'stroke="#809789" stroke-dasharray="4 3"')+
+  svgLine(46,y(1),370,y(1),'stroke="#cbd3df" stroke-dasharray="3 3"')+
   svgText(40,y(1)+4,'1×','text-anchor="end"')+svgText(40,22,v7Ratio(hi),'text-anchor="end"');
  for(let i=0;i<=6;i++)svg+=svgText(x(i),153,i||'Start','text-anchor="middle"');
  for(const r of rows){
@@ -215,9 +215,9 @@ function v7PolicyRows(rows){
   const retained=r.retained&&val!=null?'Reference retained'+(r.eligible?'':', no eligible model edit')+' · ':'';
   const counts=r.measured_candidates!=null?'Screened '+pretty(r.measured_candidates)+' / '+pretty(r.slots)+' · BAAB '+v7Ratio(r.baab_speedup):
    'Compile '+pretty(r.compile_pass)+' / '+pretty(r.compile_tested);
-  const bar='<svg viewBox="0 0 180 14" aria-hidden="true"><rect x="0" width="180" height="14" fill="#edf1ed"/>'+
+  const bar='<svg viewBox="0 0 180 14" aria-hidden="true"><rect x="0" width="180" height="14" fill="#edf0f5"/>'+
    (val!=null?'<rect x="0" width="'+(180*val/max)+'" height="14" fill="'+color+'"/>':'')+
-   svgLine(180/max,0,180/max,14,'stroke="#243931"')+'</svg>';
+   svgLine(180/max,0,180/max,14,'stroke="#11151c"')+'</svg>';
   return '<button class="v7-item" data-evidence="'+esc(r.id)+'"><span>'+esc(v7Name(r.policy))+'</span>'+
    (r.policy==='compile_only'?'<span></span>':bar)+'<b>'+score+'</b><small>'+retained+counts+
    (r.devices?.change?' · Resumed on matching hardware':'')+
@@ -353,8 +353,8 @@ function v7Ablation(groups){
  return block('Paired ablations · L3 speedup of Full over each control','<p class="meta">Matched on platform, workload, both model roles, provenance and seed. Both sessions require L3 scores. A retained baseline scores 1×. Bars show geometric means and the line marks parity. </p>'+
   '<div class="tblbox"><table><thead><tr><th>Platform and model</th><th>Control</th><th>Pairs</th><th>Full / Control</th></tr></thead><tbody>'+
   rows.map(({alt,n,mean})=>'<tr><td>'+esc(v7Name(tierOf(alt)))+' · '+esc(v7Name(alt.planner))+(alt.planner===alt.coder?'':' → '+esc(v7Name(alt.coder)))+
-   '</td><td>'+esc(v7Name(alt.policy))+'</td><td>'+n+'</td><td><svg width="150" height="12" aria-hidden="true"><rect width="'+(148*mean/scale)+'" height="12" fill="'+(mean>=1?'#197561':'#ad6936')+'"/>'+
-   svgLine(148/scale,0,148/scale,12,'stroke="#20362c"')+'</svg> '+v7Ratio(mean)+'</td></tr>').join('')+'</tbody></table></div>');
+   '</td><td>'+esc(v7Name(alt.policy))+'</td><td>'+n+'</td><td><svg width="150" height="12" aria-hidden="true"><rect width="'+(148*mean/scale)+'" height="12" fill="'+(mean>=1?'#1d4ed8':'#c26a19')+'"/>'+
+   svgLine(148/scale,0,148/scale,12,'stroke="#11151c"')+'</svg> '+v7Ratio(mean)+'</td></tr>').join('')+'</tbody></table></div>');
 }
 function v7Controls(data,filters,recovered){
  if(filters.platform&&filters.platform!=='cyclesim-16nsm')return '';

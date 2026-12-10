@@ -55,7 +55,7 @@ function slope(rank){
  const y=n=>34+(n-1)*20,end=y(a.length)+14;
  let graph=svgText(185,15,'Query rank','text-anchor="end"')+svgText(359,15,'Inclusive rank');
  for(const r of a){
-  const p=r.pure_search_ms_rank,t=r.with_prep_ms_rank,c=r.heavy_preparation?'#b56b3d':'#548a78',rec=candidateRow(r.candidate);
+  const p=r.pure_search_ms_rank,t=r.with_prep_ms_rank,c=r.heavy_preparation?'#c26a19':'#1d4ed8',rec=candidateRow(r.candidate);
   graph+='<g'+(rec?rowAttr(rowIndex(rec))+' tabindex="0" role="button"':'')+'><title>'+esc(r.candidate)+' · '+pretty(r.pure_search_ms)+' → '+pretty(r.with_prep_ms)+' ms</title>'+svgLine(194,y(p)-3,349,y(t)-3,'stroke="'+c+'" stroke-width="2" opacity=".78"')+'<circle cx="194" cy="'+(y(p)-3)+'" r="3.4" fill="'+c+'"/><circle cx="349" cy="'+(y(t)-3)+'" r="3.4" fill="'+c+'"/>'+svgText(184,y(p),r.candidate+' '+p,'class="rtext" text-anchor="end"')+svgText(359,y(t),t+' '+r.candidate,'class="rtext"')+'</g>';
  }
  return '<div class="legend"><span>Queue or reference</span>'+(a.some(r=>r.heavy_preparation)?'<span class="heavy">Heavy preprocessing</span>':'')+'</div><svg class="chart" viewBox="0 0 540 '+end+'" role="img" aria-label="Query and inclusive rankings">'+graph+'</svg><figcaption>L1 rankings before and after charging preparation. Select a candidate to inspect its measurements.</figcaption>';
@@ -63,7 +63,7 @@ function slope(rank){
 function funnel(rows){
  const groups=['L0','L1','L2','L3'],ns=groups.map(g=>new Set(rows.filter(r=>r.fidelity===g).map(r=>r.candidate_id)).size);
  const max=Math.max(...ns,1);let svg='';
- groups.forEach((g,i)=>{const y=8+i*40;svg+=svgText(0,y+14,g,'class="rtext"')+'<rect x="26" y="'+y+'" width="145" height="19" rx="4" fill="#eff3ed"/><rect x="26" y="'+y+'" width="'+145*ns[i]/max+'" height="19" rx="4" fill="'+['#438572','#438572','#286b55','#175944'][i]+'"/>'+svgText(180,y+14,ns[i],'class="rtext"');});
+ groups.forEach((g,i)=>{const y=8+i*40;svg+=svgText(0,y+14,g,'class="rtext"')+'<rect x="26" y="'+y+'" width="145" height="19" rx="3" fill="#edf0f5"/><rect x="26" y="'+y+'" width="'+145*ns[i]/max+'" height="19" rx="3" fill="'+['#94a3b8','#64748b','#3b82f6','#1d4ed8'][i]+'"/>'+svgText(180,y+14,ns[i],'class="rtext"');});
  return '<svg class="chart" viewBox="0 0 216 162" role="img" aria-label="Unique candidates by fidelity">'+svg+'</svg><figcaption>Distinct recorded candidates at each fidelity.</figcaption>';
 }
 function matrix(obj){
@@ -76,7 +76,7 @@ function lineage(rows){
  // A source parent's fingerprint is distinct from a paired timing reference key.
  let y=28,parts='';for(const [sha,byPatch] of bins){const arr=[...byPatch.values()],y0=y+((arr.length-1)*22)/2;
   parts+=svgText(4,y0,'Source '+sha.slice(0,10),'class="rtext"');
-  for(const r of arr){parts+='<path d="M 115 '+(y0-4)+' C 180 '+(y0-4)+' 175 '+(y-4)+' 231 '+(y-4)+'" fill="none" stroke="#99b7aa"/><g'+rowAttr(rowIndex(r))+' role="button" tabindex="0"><circle cx="235" cy="'+(y-4)+'" r="3.5" fill="#39816b"/>'+svgText(246,y,r.candidate_id+' · '+r.patch_sha.slice(0,8),'class="rtext"')+'</g>';y+=22;}y+=12;
+  for(const r of arr){parts+='<path d="M 115 '+(y0-4)+' C 180 '+(y0-4)+' 175 '+(y-4)+' 231 '+(y-4)+'" fill="none" stroke="#cbd3df"/><g'+rowAttr(rowIndex(r))+' role="button" tabindex="0"><circle cx="235" cy="'+(y-4)+'" r="3.5" fill="#1d4ed8"/>'+svgText(246,y,r.candidate_id+' · '+r.patch_sha.slice(0,8),'class="rtext"')+'</g>';y+=22;}y+=12;
  }
  return '<svg class="chart" viewBox="0 0 540 '+y+'" role="img" aria-label="Parent fingerprint and patch">'+parts+'</svg><figcaption>Each branch links one parent to the edits evaluated from it.</figcaption>';
 }
@@ -307,7 +307,7 @@ function auditHtml(rows){return rows.length?rows.slice(-12).reverse().map(r=>'<d
 
 const evoStudyLabels={'paper-exp8-multimodel-interleaved':'Interleaved model comparison','paper-exp5-live-open-evolution':'Primary','paper-exp5-transport-v1':'Transport sensitivity','paper-exp5-open':'Pilot','paper-exp5-codex-policy-controls':'Equal-budget controls (later window)'};
 const evoPolicy={vanilla_reactive:'Reactive',single_layer:'Single-layer search',autoopt_full:'Cross-layer search'};
-const evoColor={vanilla_reactive:'#4882a5',single_layer:'#b26942',autoopt_full:'#38775d'};
+const evoColor={vanilla_reactive:'#c26a19',single_layer:'#64748b',autoopt_full:'#1d4ed8'};
 const evoProvider={opencode_glm:'OpenCode Go · GLM',opencode_deepseek:'OpenCode Go · DeepSeek',codex_cli:'Codex CLI',codex_pair:'Codex CLI',deepseek_pair:'DeepSeek Reasoner / Chat'};
 async function evolutionView(){
  const requested=S.eStudy;const d=await api(requested?jp('/api/evolution',{study:requested}):'/api/evolution');if(S.view!=='evolution'||requested!==S.eStudy)return;S.evolution=d;
