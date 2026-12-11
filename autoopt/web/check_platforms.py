@@ -465,7 +465,7 @@ def check(browser=False, live=False):
                 if x["diff"]:
                     diffs.add(x["task"])
             assert set(data["tasks"]) <= diffs, "missing a published task diff"
-            assert data["figures"] == list(range(1, 10))
+            assert data["figures"] == list(range(1, 11))
             assert data["worker"]["arms"]["joint"]["correct"]
             assert data["positive_control"]["levels"]["L3"]["correct"]
             assert data["glm_recovery_calls"] or data["glm_recovery"]

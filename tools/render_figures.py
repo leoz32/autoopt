@@ -1,4 +1,4 @@
-"""Render the nine Studio figures from the public evidence using Python alone."""
+"""Render the Studio figures from the public evidence using Python alone."""
 
 import json
 from html import escape
@@ -167,8 +167,8 @@ def architecture(v10):
             f.arrow(f"M{x - 38} 320H{x - 3}")
     f.arrow("M162 412V380")
     f.arrow("M1038 378V410")
-    cards = v10.get("cyclesim", {}).get("distilled_cards_autoopt", {})
-    p_cnt, r_cnt = cards.get("positive", 32), cards.get("refuted", 38)
+    cards = v10["cyclesim"]["distilled_cards_autoopt"]
+    p_cnt, r_cnt = cards["positive"], cards["refuted"]
     f.box(36, 412, 1128, 60, INK, 7)
     f.text(57, 442, f"Mechanism Knowledge Bank ({p_cnt}+ / {r_cnt}-)", 20, WHITE, True)
     f.text(
@@ -199,8 +199,8 @@ def architecture(v10):
         TEAL,
         True,
     )
-    ev_b18 = v10.get("cyclesim", {}).get("geomean_across_workloads", {}).get("autoopt_evolve", {}).get("B18", {}).get("median", 2.544)
-    pa2_cpu = v10.get("pa2_gpu", {}).get("by_host", {}).get("rtx3090", {}).get("autoopt_evolve", {}).get("vs_cpu", {}).get("median", 12.685)
+    ev_b18 = v10["cyclesim"]["geomean_across_workloads"]["autoopt_evolve"]["B18"]["median"]
+    pa2_cpu = v10["pa2_gpu"]["by_host"]["rtx3090"]["autoopt_evolve"]["vs_cpu"]["median"]
     f.panel(
         616,
         506,
@@ -411,14 +411,14 @@ def sim_rows(sim, planner, tasks, policy="autoopt_full", coder=None):
 
 
 def convergence(sim, v10):
-    cs = v10.get("cyclesim", {}).get("geomean_across_workloads", {})
-    ot = v10.get("open_cuda", {}).get("opentuner", {}).get("rtx3090", {}).get("summary_geomean_3seed", {})
-    pa2 = v10.get("pa2_gpu", {}).get("by_host", {}).get("rtx3090", {})
+    cs = v10["cyclesim"]["geomean_across_workloads"]
+    ot = v10["open_cuda"]["opentuner"]["rtx3090"]["summary_geomean_3seed"]
+    pa2 = v10["pa2_gpu"]["by_host"]["rtx3090"]
 
     f = Figure(
         485,
-        "Multi-generation self-evolution (3 seeds) vs. Naive AI, Program-Only & OpenTuner",
-        "Left: CycleSim 3-seed medians & min-max spreads across 3 workloads (B = 6 → 12 → 18). Right: sm_86 OpenTuner & PA2 GPU positive closure.",
+        "CycleSim search trajectories and Ampere references",
+        "CycleSim shows medians and ranges across three seeds. The Ampere panel shows typed CUDA tuning and held-out routing.",
     )
     f.text(36, 128, "CycleSim 3-seed evolution", 21, INK, True)
     xs = [125, 310, 495]
@@ -435,10 +435,10 @@ def convergence(sim, v10):
         ("autoopt_evolve", "AutoOpt-Evolve", TEAL),
     ]
     for mkey, _, col in specs:
-        md = cs.get(mkey, {})
-        vals = [md.get(b, {}).get("median", 1.0) for b in ("B6", "B12", "B18")]
-        mins = [md.get(b, {}).get("min", 1.0) for b in ("B6", "B12", "B18")]
-        maxs = [md.get(b, {}).get("max", 1.0) for b in ("B6", "B12", "B18")]
+        md = cs[mkey]
+        vals = [md[b]["median"] for b in ("B6", "B12", "B18")]
+        mins = [md[b]["min"] for b in ("B6", "B12", "B18")]
+        maxs = [md[b]["max"] for b in ("B6", "B12", "B18")]
         dx = {"program_only": -9, "naive_ai": -3, "autoopt_evolve_kb": 3, "autoopt_evolve": 9}[mkey]
         pts = [(xs[k] + dx, 365 - (vals[k] - 1.0) * 200 / 1.8) for k in range(3)]
         for k in range(3):
@@ -451,16 +451,16 @@ def convergence(sim, v10):
     for i, (_, lbl, col) in enumerate(specs):
         f.key(36 + i * 142, 442, col, lbl)
 
-    f.text(620, 128, "Ampere sm_86 / sm_80 OpenTuner & PA2 GPU (vs CPU)", 20, INK, True)
-    ota = v10.get("open_cuda", {}).get("opentuner", {}).get("a100", {}).get("summary_geomean_3seed", {})
-    ot_vals = [ot.get(b, {}).get("median", 1.0) for b in ("B6", "B12", "B18")]
-    ota_vals = [ota.get(b, {}).get("median", 1.0) for b in ("B6", "B12", "B18")]
+    f.text(620, 128, "Typed CUDA tuning and routing on Ampere", 20, INK, True)
+    ota = v10["open_cuda"]["opentuner"]["a100"]["summary_geomean_3seed"]
+    ot_vals = [ot[b]["median"] for b in ("B6", "B12", "B18")]
+    ota_vals = [ota[b]["median"] for b in ("B6", "B12", "B18")]
     bars = [
-        ("OpenTuner (sm_86, B18)", ot_vals[-1], BLUE),
-        ("OpenTuner (sm_80, B18)", ota_vals[-1], BLUE),
-        ("PA2 Kernel-Only (sm_86)", pa2.get("kernel_only", {}).get("vs_cpu", {}).get("median", 5.159), MUTED),
-        ("PA2 Naive AI (sm_86)", pa2.get("naive_ai", {}).get("vs_cpu", {}).get("median", 5.650), AMBER),
-        ("PA2 AutoOpt (sm_86)", pa2.get("autoopt_evolve", {}).get("vs_cpu", {}).get("median", 12.685), TEAL),
+        ("Typed tuner (sm_86, B18)", ot_vals[-1], BLUE),
+        ("Typed tuner (sm_80, B18)", ota_vals[-1], BLUE),
+        ("PA2 Kernel-Only (sm_86)", pa2["kernel_only"]["vs_cpu"]["median"], MUTED),
+        ("PA2 Naive AI (sm_86)", pa2["naive_ai"]["vs_cpu"]["median"], AMBER),
+        ("PA2 AutoOpt (sm_86)", pa2["autoopt_evolve"]["vs_cpu"]["median"], TEAL),
     ]
     scale = 260.0 / max([v for _, v, _ in bars] + [13.0])
     for i, (lbl, v, col) in enumerate(bars):
@@ -468,7 +468,7 @@ def convergence(sim, v10):
         f.text(620, yy, lbl, 16, INK, i == 4)
         f.box(845, yy - 10, v * scale, 20, col)
         f.text(856 + v * scale, yy, f"{v:.2f}×", 16, col if i == 4 else INK, True)
-    f.text(620, 392, f"OpenTuner B18 (3s): {ot_vals[2]:.2f}× (sm_86) / {ota_vals[2]:.2f}× (sm_80)", 16, MUTED)
+    f.text(620, 392, f"Typed tuner B18 (3 seeds) {ot_vals[2]:.2f}× (sm_86) / {ota_vals[2]:.2f}× (sm_80)", 16, MUTED)
     f.text(620, 442, "PA2 GPU paths match CPU Dijkstra 100% bit-for-bit across 12 unseen L3 tiles.", 16, MUTED)
     f.save(4)
 
@@ -566,7 +566,7 @@ def transfer(cuda):
 
 
 def ablations(sim, v10):
-    cs = v10.get("cyclesim", {}).get("geomean_across_workloads", {})
+    cs = v10["cyclesim"]["geomean_across_workloads"]
     f = Figure(
         435,
         "1-generation ablations, V10 static divisor removal & KB warm-start",
@@ -593,8 +593,8 @@ def ablations(sim, v10):
         f.text(590, y, f"{value:.3f}×", 19, INK, True, "end")
     f.text(644, 130, "V10 KB warm-start & GLM", 22, INK, True)
     f.text(644, 163, "Leave-one-workload-out B6 geomean & build rates", 17, MUTED)
-    b6_cold = cs.get("autoopt_evolve", {}).get("B6", {}).get("geomean", 1.511)
-    b6_kb = cs.get("autoopt_evolve_kb", {}).get("B6", {}).get("geomean", 1.804)
+    b6_cold = cs["autoopt_evolve"]["B6"]["geomean"]
+    b6_kb = cs["autoopt_evolve_kb"]["B6"]["geomean"]
     for idx, (lbl, val, col) in enumerate((("Cold Gen-1 B6", b6_cold, BLUE), ("LOO-KB Gen-1 B6", b6_kb, TEAL))):
         yy = 212 + idx * 39
         f.text(644, yy, lbl)
@@ -613,7 +613,7 @@ def ablations(sim, v10):
         f.text(962, y, f"{passed}/{total}")
         f.text(1164, y, f"{result['geomean']:.3f}×", 19, INK, True, "end")
     f.text(
-        644, 398, "LOO-KB uses 0 target samples and lifts Gen-1 geomean +19%.", 17, MUTED
+        644, 398, f"LOO-KB uses 0 target samples. Gen-1 geomean changes by {b6_kb / b6_cold - 1:+.0%}.", 17, MUTED
     )
     f.save(6)
 
@@ -728,8 +728,8 @@ def boundaries(eda, v10):
     ]:
         arm = worker["arms"][key]
         runs.append((label, arm["speedup"], "Match" if arm["correct"] else "Reject"))
-    pa2_3090 = v10.get("pa2_gpu", {}).get("by_host", {}).get("rtx3090", {}).get("autoopt_evolve", {})
-    runs.append(("sm_86 vs serial", pa2_3090.get("vs_serial_gpu", {}).get("median", 2.361), "Exact"))
+    pa2_3090 = v10["pa2_gpu"]["by_host"]["rtx3090"]["autoopt_evolve"]
+    runs.append(("sm_86 vs serial", pa2_3090["vs_serial_gpu"]["median"], "Exact"))
     scale = 148.0 / max([2.5] + [v for _, v, _ in runs])
     for i, (label, value, status) in enumerate(runs):
         y = 198 + 31 * i
@@ -743,7 +743,7 @@ def boundaries(eda, v10):
     f.text(
         36,
         426,
-        f"V10 sm_86 AutoOpt-Evolve L3 PA2 GPU achieves {pa2_3090.get('vs_cpu', {}).get('median', 12.685):.3f}× over exact CPU Dijkstra across 12 unseen tiles.",
+        f"V10 sm_86 AutoOpt-Evolve L3 PA2 GPU achieves {pa2_3090['vs_cpu']['median']:.3f}× over exact CPU Dijkstra across 12 unseen tiles.",
         17,
         TEAL,
         True,
@@ -841,12 +841,98 @@ def operations(sim):
     f.save(9)
 
 
+def open_cuda_and_routing(v10):
+    methods = {"naive_ai": "Naive AI", "kernel_only": "Kernel-Only", "autoopt_evolve": "AutoOpt-Evolve"}
+    workloads = {"open_gemm_silu": "GEMM + SiLU", "open_spmv_csr": "CSR SpMV", "open_sdpa": "SDPA"}
+    open_cuda = v10["open_cuda"]
+    sessions = open_cuda["sessions"].get("a100", {})
+    rows = []
+    for task, label in workloads.items():
+        for key, method in methods.items():
+            if key in sessions.get(task, {}):
+                rows.append((label, method, sessions[task][key]))
+        tuner = open_cuda.get("matched_opentuner", {}).get("a100", {}).get(task)
+        if tuner:
+            rows.append((label, "OpenTuner", tuner))
+        library = open_cuda.get("matched_vendors", {}).get("a100", {}).get(task)
+        if library:
+            rows.append((label, {"cublas": "cuBLAS", "cusparse": "cuSPARSE", "cuBLAS + softmax": "cuBLAS + softmax"}[library["vendor"]], library))
+    routing = v10["pa2_gpu"]["by_host"]["a100"]
+    seeds = sorted({seed for run in routing.values() for seed in run["seeds"]})
+    vendor_y = 182 + max(1, len(rows)) * 31 + 97
+    routing_y = vendor_y + 198
+    fig = Figure(routing_y + 120 + 44 * len(seeds),
+                 "Open CUDA C++ and detailed routing on Ampere (sm_80)",
+                 "Request and kernel speedups use the open program's own baseline. Values are medians across the listed seeds.")
+    fig.text(36, 123, "Matched L3 timings · speedup over the frozen baseline and measured candidate latency", 21, INK, True)
+    for x, label in ((36, "Workload"), (206, "Method"), (406, "Seeds"), (558, "Req. ABBA"),
+                     (701, "Req. BAAB"), (838, "Kernel ABBA"), (1000, "Req. / kernel (ms)")):
+        fig.text(x, 158, label, 16, MUTED)
+    if not rows:
+        fig.text(36, 190, "No completed Open CUDA C++ sessions in this snapshot.", 18)
+    for index, (workload, method, data) in enumerate(rows):
+        y = 190 + 31 * index
+        fig.text(36, y, workload, 17)
+        retained = any(o.get("retained_baseline") for o in data.get("observations", []))
+        fig.text(206, y, method + (" *" if retained else ""), 17)
+        fig.text(406, y, ", ".join(map(str, data["seeds"])), 16)
+        for x, key in ((558, "req_abba"), (701, "req_baab"), (838, "kern_abba")):
+            value = data[key]["median"]
+            if value is None:
+                fig.text(x, y, "—", 17, MUTED)
+            else:
+                fig.text(x, y, f"{value:.3f}×", 17, TEAL if value >= 1 else AMBER, True)
+        latency = " / ".join(f"{value:.3f}" if value is not None else "—"
+                             for value in (data["request_ms"]["median"], data["kernel_ms"]["median"]))
+        fig.text(1000, y, latency, 17)
+    fig.text(36, vendor_y - 79, "Kernel times use paired CUPTI activity for model edits and CUDA events for controls. Request times exclude profiling.", 16, MUTED)
+    fig.text(36, vendor_y - 53, "* A retained reference has unit request speedup. Its standalone request latency and independently measured kernel time are shown.", 16, MUTED)
+    fig.path(f"M36 {vendor_y - 25}H1164")
+    fig.text(36, vendor_y, "Standalone vendor runs at the open workloads' L3 shapes (ms)", 21, INK, True)
+    fig.text(36, vendor_y + 35, "Library and operation", 16, MUTED)
+    for x, label in ((505, "Pageable request"), (710, "Pageable kernel"),
+                     (900, "Pinned request"), (1060, "Pinned kernel")):
+        fig.text(x, vendor_y + 35, label, 16, MUTED)
+    vendors = open_cuda["vendors"]["a100"]
+    for i, (name, label) in enumerate((("cublas", "cuBLAS GEMM + bias + SiLU"), ("cusparse", "cuSPARSE SpMV"))):
+        y = vendor_y + 69 + 29 * i
+        fig.text(36, y, label)
+        for x, mode, metric in ((505, "pageable", "request_ms"), (710, "pageable", "kernel_ms"),
+                                (900, "pinned", "request_ms"), (1060, "pinned", "kernel_ms")):
+            fig.text(x, y, f"{vendors[f'{name}_{mode}'][metric]:.3f}", 17)
+    fig.text(36, vendor_y + 141, "The standalone driver times pageable and pinned host buffers for GEMM and SpMV.", 17, MUTED)
+    fig.path(f"M36 {routing_y - 25}H1164")
+    fig.text(36, routing_y, "Detailed routing on 12 held-out tiles", 21, INK, True)
+    fig.text(36, routing_y + 34, "Each pair gives speedup over CPU Dijkstra / serial GPU.", 17, MUTED)
+    for x, label in ((36, "Seed / model"), (282, "Packed batch limits"), (562, "Naive AI"), (756, "Kernel-Only"), (969, "AutoOpt-Evolve")):
+        fig.text(x, routing_y + 70, label, 16, MUTED)
+    for i, seed in enumerate(seeds):
+        y = routing_y + 101 + 44 * i
+        run = next(r for r in routing.values() if seed in r["seeds"])
+        observation = next((r for r in run.get("observations", []) if r["seed"] == seed), {})
+        model = observation.get("model", "—")
+        model = {"codex_luna": "Codex Luna", "opencode_glm": "GLM Flash"}.get(model, model)
+        fig.text(36, y, f"{seed} / {model}", 17)
+        limits = observation.get("batch_limits") or {}
+        fig.text(282, y, ", ".join(map(str, limits.get("packed", []))) or "—", 17)
+        for x, method in zip((562, 756, 969), methods):
+            run = routing.get(method, {})
+            if seed not in run.get("seeds", []):
+                fig.text(x, y, "—", 17, MUTED)
+                continue
+            index = run["seeds"].index(seed)
+            cpu = run["vs_cpu"]["values"][index]
+            gpu = run["vs_serial_gpu"]["values"][index]
+            fig.text(x, y, f"{cpu:.3f}× / {gpu:.3f}×", 18, INK, True)
+    fig.save(10)
+
+
 def main():
     OUTPUT.mkdir(parents=True, exist_ok=True)
     sim = read(STUDY / "sim/summary.json")
     cuda = read(STUDY / "cuda/summary.json")
     eda = read(STUDY / "eda/summary.json")
-    v10 = read(V10_PATH) if V10_PATH.exists() else {}
+    v10 = read(V10_PATH)
     architecture(v10)
     workflow()
     matrix(sim["sessions"] + cuda["sessions"] + eda["sessions"])
@@ -856,6 +942,7 @@ def main():
     interactions(sim)
     boundaries(eda, v10)
     operations(sim)
+    open_cuda_and_routing(v10)
 
 
 if __name__ == "__main__":

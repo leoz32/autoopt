@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="485" viewBox="0 0 1200 485" role="img" aria-labelledby="title description">
-<title id="title">Multi-generation self-evolution (3 seeds) vs. Naive AI, Program-Only &amp; OpenTuner</title>
-<desc id="description">Left: CycleSim 3-seed medians &amp; min-max spreads across 3 workloads (B = 6 → 12 → 18). Right: sm_86 OpenTuner &amp; PA2 GPU positive closure.</desc>
+<title id="title">CycleSim search trajectories and Ampere references</title>
+<desc id="description">CycleSim shows medians and ranges across three seeds. The Ampere panel shows typed CUDA tuning and held-out routing.</desc>
 <style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}</style>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#496071"/></marker></defs>
 <rect x="0" y="0" width="1200" height="485" rx="0" fill="#ffffff"/>
-<text x="36" y="43" dy="0.34em" font-size="29" font-weight="700" text-anchor="start" fill="#132e40">Multi-generation self-evolution (3 seeds) vs. Naive AI, Program-Only &amp; OpenTuner</text>
-<text x="36" y="78" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#496071">Left: CycleSim 3-seed medians &amp; min-max spreads across 3 workloads (B = 6 → 12 → 18). Right: sm_86 OpenTuner &amp; PA2 GPU positive closure.</text>
+<text x="36" y="43" dy="0.34em" font-size="29" font-weight="700" text-anchor="start" fill="#132e40">CycleSim search trajectories and Ampere references</text>
+<text x="36" y="78" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#496071">CycleSim shows medians and ranges across three seeds. The Ampere panel shows typed CUDA tuning and held-out routing.</text>
 <text x="36" y="128" dy="0.34em" font-size="21" font-weight="700" text-anchor="start" fill="#132e40">CycleSim 3-seed evolution</text>
 <text x="78" y="365" dy="0.34em" font-size="16" font-weight="400" text-anchor="end" fill="#496071">1.0×</text>
 <path d="M90 365.0H545" fill="none" stroke="#d3dfe5" stroke-width="1.5"/>
@@ -54,11 +54,11 @@
 <text x="343" y="442" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">AutoOpt-KB</text>
 <rect x="462" y="435" width="14" height="14" rx="2" fill="#007562"/>
 <text x="485" y="442" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">AutoOpt-Evolve</text>
-<text x="620" y="128" dy="0.34em" font-size="20" font-weight="700" text-anchor="start" fill="#132e40">Ampere sm_86 / sm_80 OpenTuner &amp; PA2 GPU (vs CPU)</text>
-<text x="620" y="178" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#132e40">OpenTuner (sm_86, B18)</text>
+<text x="620" y="128" dy="0.34em" font-size="20" font-weight="700" text-anchor="start" fill="#132e40">Typed CUDA tuning and routing on Ampere</text>
+<text x="620" y="178" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#132e40">Typed tuner (sm_86, B18)</text>
 <rect x="845" y="168" width="33.834" height="20" rx="0" fill="#2460a7"/>
 <text x="889.834" y="178" dy="0.34em" font-size="16" font-weight="700" text-anchor="start" fill="#132e40">1.69×</text>
-<text x="620" y="218" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#132e40">OpenTuner (sm_80, B18)</text>
+<text x="620" y="218" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#132e40">Typed tuner (sm_80, B18)</text>
 <rect x="845" y="208" width="33.462" height="20" rx="0" fill="#2460a7"/>
 <text x="889.462" y="218" dy="0.34em" font-size="16" font-weight="700" text-anchor="start" fill="#132e40">1.67×</text>
 <text x="620" y="258" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#132e40">PA2 Kernel-Only (sm_86)</text>
@@ -70,6 +70,6 @@
 <text x="620" y="338" dy="0.34em" font-size="16" font-weight="700" text-anchor="start" fill="#132e40">PA2 AutoOpt (sm_86)</text>
 <rect x="845" y="328" width="253.7" height="20" rx="0" fill="#007562"/>
 <text x="1109.7" y="338" dy="0.34em" font-size="16" font-weight="700" text-anchor="start" fill="#007562">12.69×</text>
-<text x="620" y="392" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">OpenTuner B18 (3s): 1.69× (sm_86) / 1.67× (sm_80)</text>
+<text x="620" y="392" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">Typed tuner B18 (3 seeds) 1.69× (sm_86) / 1.67× (sm_80)</text>
 <text x="620" y="442" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">PA2 GPU paths match CPU Dijkstra 100% bit-for-bit across 12 unseen L3 tiles.</text>
 </svg>

@@ -48,5 +48,5 @@
 <rect x="785" y="341" width="160" height="16" rx="0" fill="#2460a7"/>
 <text x="962" y="349" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">5/5</text>
 <text x="1164" y="349" dy="0.34em" font-size="19" font-weight="700" text-anchor="end" fill="#132e40">1.237×</text>
-<text x="644" y="398" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">LOO-KB uses 0 target samples and lifts Gen-1 geomean +19%.</text>
+<text x="644" y="398" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">LOO-KB uses 0 target samples. Gen-1 geomean changes by +19%.</text>
 </svg>

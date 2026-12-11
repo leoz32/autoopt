@@ -199,7 +199,7 @@ def clusters(target=None):
 
 
 def figure(index):
-    if index not in range(1, 10):
+    if index not in range(1, 11):
         raise ValueError("unknown figure")
     return FIGURES / f"f{index}.svg"
 
@@ -449,7 +449,7 @@ def overview(read):
         "simulator": simulator(read),
         "transfers": [item for item, *_ in comparisons(read)],
         "spmv": list(spmv(read)),
-        "figures": [i for i in range(1, 10) if figure(i).is_file()],
+        "figures": [i for i in range(1, 11) if figure(i).is_file()],
         "worker": {
             "markers": worker.get("markers"),
             "arms": arms,

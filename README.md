@@ -195,10 +195,30 @@ Across 36 three-seed CycleSim evolution trajectories (`B = 6 → 12 → 18`) rem
 | `Naive AI` (GLM-4wk incl. `c2_cnn`) | CycleSim (4×3 seeds) | 1.491× | 1.508× | 1.507× (`1.499..1.515`) | 0 |
 | `AutoOpt-KB` (GLM-4wk, un-decayed) | CycleSim (4×3 seeds) | **2.127×** | 2.232× | 2.174× (`1.766..2.421`) | 9 |
 | **`AutoOpt-KBD` (GLM-4wk, Gen-2/3 decay)** | CycleSim (4×3 seeds) | **2.043×** | **2.234×** | **2.407×** (`2.397..2.420`) | **8** |
-| `OpenTuner` (AUC-Bandit) | Ampere `sm_86` (6 CUDA, 3 seeds) | 1.513× | 1.681× | 1.692× (`1.668..1.748`) | 0 |
-| `OpenTuner` (AUC-Bandit) | Ampere `sm_80` (6 CUDA, 3 seeds) | 1.760× | 1.596× | 1.673× (`1.609..1.679`) | 0 |
+| `OpenTuner-style` (AUC-Bandit) | Ampere `sm_86` (6 CUDA, 3 seeds) | 1.513× | 1.681× | 1.692× (`1.668..1.748`) | 0 |
+| `OpenTuner-style` (AUC-Bandit) | Ampere `sm_80` (6 CUDA, 3 seeds) | 1.760× | 1.596× | 1.673× (`1.609..1.679`) | 0 |
 
-On real OpenROAD detailed-routing snapshots (`12` unseen `L3` tiles, 100% bit-exact path/cost/status equivalence with CPU Dijkstra), Ampere `sm_86` `AutoOpt-Evolve` seals packed multi-tile execution reaching **`12.685×` over CPU (`2.361×` over serial GPU)** vs. `5.159×` (`Kernel-Only`) and `5.650×` (`Naive AI`), while on Ampere `sm_80` (seed 101) `Naive AI` reaches `6.566×` over CPU (`2.714×` vs. serial GPU) and `AutoOpt-Evolve`'s L2 confirmation gate rejects an L1 packed candidate after a transient L2 error to retain the bit-exact serial baseline (`2.370×`). Vendor ceilings further confirm why host-layer optimization matters: synchronized pageable requests spend **`75%–95%`** of wall time outside the kernel in `cuBLAS` (`0.129 ms` kernel vs. `1.159 ms` pageable / `0.630 ms` pinned on `sm_86`) and `cuSPARSE` (`0.033 ms` kernel vs. `0.726 ms` pageable / `0.452 ms` pinned on `sm_86`; `0.254 ms` / `1.272 ms` for `cuBLAS` and `0.038 ms` / `0.730 ms` for `cuSPARSE` on `sm_80`).
+On an NVIDIA A100 (Ampere `sm_80`), each model search received 12 decisions over three generations on seed 101. The frozen driver measured synchronized L3 request latency against the original program. A separate paired CUPTI replay measured GPU kernel activity for each sealed model choice. The table reports request speedup in ABBA order. The figure also gives BAAB request speedup, ABBA kernel speedup and absolute latencies.
+
+| L3 workload | Naive AI | Kernel-Only | AutoOpt-Evolve | OpenTuner | Vendor library |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| GEMM + bias + SiLU | 1.000× (baseline) | 1.484× | 1.075× | 1.274× | 1.627× (cuBLAS) |
+| CSR SpMV | 0.993× | 1.001× | 1.000× (baseline) | 1.108× | 0.998× (cuSPARSE) |
+| SDPA | 4.531× | 9.847× | 6.440× | 6.492× | 11.686× (cuBLAS + softmax) |
+
+OpenTuner 0.8.8 searched a finite configuration space on the same workloads with the same 12-decision budget. The vendor controls ran inside the same evaluator. The SDPA control uses two cuBLAS batched GEMMs and a stable softmax. These controls report CUDA event times. A baseline label denotes a sealed reference program after the L2 gate. The six-workload OpenTuner-style series above uses a separate typed evaluator.
+
+![Open CUDA search methods, matched controls, and per-seed routing speedups on Ampere sm_80](docs/figures/f10.svg)
+
+For detailed routing, each method was checked against CPU Dijkstra on all 12 held-out tiles. Each cell gives speedup over CPU / serial GPU. The model and legal packed batch sizes changed after seed 101, so the seeds represent two search conditions.
+
+| Seed | Model | Packed batch sizes | Naive AI | Kernel-Only | AutoOpt-Evolve |
+| ---: | --- | --- | ---: | ---: | ---: |
+| 101 | GLM Flash | 4, 8, 16, 32, 64 | 6.566× / 2.714× | 3.473× / 1.455× | 2.370× / 1.001× |
+| 202 | Codex Luna | 16, 32, 64 | 7.638× / 3.220× | 3.497× / 1.370× | 3.357× / 1.359× |
+| 303 | Codex Luna | 16, 32, 64 | 3.716× / 1.569× | 2.556× / 0.992× | 5.652× / 2.301× |
+
+On seed 101, the L1 log records maze API error `-1` for a packed candidate with capacity four on a five-query tile. The L1 champion reserved eight slots per tile, while the first L2 tile required nine. The L2 gate selected the serial configuration. The packed API returns `-1` when a tile exceeds that capacity, before workspace allocation. Later runs used packed capacities of 16, 32 or 64 for datasets with up to ten queries per tile. On the earlier `sm_86` routing run, AutoOpt-Evolve reached 12.685× over CPU and 2.361× over serial GPU. [Aggregated measurements](autoopt/runs/paper-v10-self-evolving/v10_summary.json) · [Compressed session records](autoopt/runs/paper-v10-self-evolving/v10_sessions.json.xz)
 
 ### Does a local gain survive integration?
 

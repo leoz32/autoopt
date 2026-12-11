@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1194" viewBox="0 0 1200 1194" role="img" aria-labelledby="title description">
+<title id="title">Open CUDA C++ and detailed routing on Ampere (sm_80)</title>
+<desc id="description">Request and kernel speedups use the open program&#x27;s own baseline. Values are medians across the listed seeds.</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#496071"/></marker></defs>
+<rect x="0" y="0" width="1200" height="1194" rx="0" fill="#ffffff"/>
+<text x="36" y="43" dy="0.34em" font-size="29" font-weight="700" text-anchor="start" fill="#132e40">Open CUDA C++ and detailed routing on Ampere (sm_80)</text>
+<text x="36" y="78" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#496071">Request and kernel speedups use the open program&#x27;s own baseline. Values are medians across the listed seeds.</text>
+<text x="36" y="123" dy="0.34em" font-size="21" font-weight="700" text-anchor="start" fill="#132e40">Matched L3 timings · speedup over the frozen baseline and measured candidate latency</text>
+<text x="36" y="158" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">Workload</text>
+<text x="206" y="158" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">Method</text>
+<text x="406" y="158" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">Seeds</text>
+<text x="558" y="158" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">Req. ABBA</text>
+<text x="701" y="158" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">Req. BAAB</text>
+<text x="838" y="158" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">Kernel ABBA</text>
+<text x="1000" y="158" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">Req. / kernel (ms)</text>
+<text x="36" y="190" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">GEMM + SiLU</text>
+<text x="206" y="190" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Naive AI *</text>
+<text x="406" y="190" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#132e40">101</text>
+<text x="558" y="190" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">1.000×</text>
+<text x="701" y="190" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">1.000×</text>
+<text x="838" y="190" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">1.030×</text>
+<text x="1000" y="190" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">2.437 / 1.266</text>
+<text x="36" y="221" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">GEMM + SiLU</text>
+<text x="206" y="221" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Kernel-Only</text>
+<text x="406" y="221" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#132e40">101</text>
+<text x="558" y="221" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">1.484×</text>
+<text x="701" y="221" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">1.493×</text>
+<text x="838" y="221" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">2.723×</text>
+<text x="1000" y="221" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">1.695 / 0.479</text>
+<text x="36" y="252" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">GEMM + SiLU</text>
+<text x="206" y="252" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">AutoOpt-Evolve</text>
+<text x="406" y="252" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#132e40">101</text>
+<text x="558" y="252" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">1.075×</text>
+<text x="701" y="252" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">1.042×</text>
+<text x="838" y="252" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">2.907×</text>
+<text x="1000" y="252" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">2.288 / 0.449</text>
+<text x="36" y="283" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">GEMM + SiLU</text>
+<text x="206" y="283" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">OpenTuner</text>
+<text x="406" y="283" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#132e40">101</text>
+<text x="558" y="283" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">1.274×</text>
+<text x="701" y="283" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">1.301×</text>
+<text x="838" y="283" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">1.481×</text>
+<text x="1000" y="283" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">1.929 / 0.884</text>
+<text x="36" y="314" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">GEMM + SiLU</text>
+<text x="206" y="314" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">cuBLAS</text>
+<text x="406" y="314" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#132e40">101</text>
+<text x="558" y="314" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">1.627×</text>
+<text x="701" y="314" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">1.602×</text>
+<text x="838" y="314" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">4.931×</text>
+<text x="1000" y="314" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">1.529 / 0.266</text>
+<text x="36" y="345" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">CSR SpMV</text>
+<text x="206" y="345" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Naive AI</text>
+<text x="406" y="345" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#132e40">101</text>
+<text x="558" y="345" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#ab4b0b">0.993×</text>
+<text x="701" y="345" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#ab4b0b">0.979×</text>
+<text x="838" y="345" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">1.012×</text>
+<text x="1000" y="345" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">0.946 / 0.088</text>
+<text x="36" y="376" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">CSR SpMV</text>
+<text x="206" y="376" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Kernel-Only</text>
+<text x="406" y="376" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#132e40">101</text>
+<text x="558" y="376" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">1.001×</text>
+<text x="701" y="376" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">1.116×</text>
+<text x="838" y="376" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">2.974×</text>
+<text x="1000" y="376" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">0.935 / 0.030</text>
+<text x="36" y="407" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">CSR SpMV</text>
+<text x="206" y="407" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">AutoOpt-Evolve *</text>
+<text x="406" y="407" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#132e40">101</text>
+<text x="558" y="407" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">1.000×</text>
+<text x="701" y="407" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">1.000×</text>
+<text x="838" y="407" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#ab4b0b">0.967×</text>
+<text x="1000" y="407" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">0.952 / 0.089</text>
+<text x="36" y="438" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">CSR SpMV</text>
+<text x="206" y="438" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">OpenTuner</text>
+<text x="406" y="438" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#132e40">101</text>
+<text x="558" y="438" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">1.108×</text>
+<text x="701" y="438" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">1.230×</text>
+<text x="838" y="438" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">1.922×</text>
+<text x="1000" y="438" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">0.845 / 0.051</text>
+<text x="36" y="469" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">CSR SpMV</text>
+<text x="206" y="469" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">cuSPARSE</text>
+<text x="406" y="469" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#132e40">101</text>
+<text x="558" y="469" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#ab4b0b">0.998×</text>
+<text x="701" y="469" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">1.092×</text>
+<text x="838" y="469" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">2.301×</text>
+<text x="1000" y="469" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">0.948 / 0.043</text>
+<text x="36" y="500" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">SDPA</text>
+<text x="206" y="500" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Naive AI</text>
+<text x="406" y="500" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#132e40">101</text>
+<text x="558" y="500" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">4.531×</text>
+<text x="701" y="500" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">4.914×</text>
+<text x="838" y="500" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">12.193×</text>
+<text x="1000" y="500" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">2.174 / 0.932</text>
+<text x="36" y="531" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">SDPA</text>
+<text x="206" y="531" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Kernel-Only</text>
+<text x="406" y="531" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#132e40">101</text>
+<text x="558" y="531" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">9.847×</text>
+<text x="701" y="531" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">8.440×</text>
+<text x="838" y="531" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">29.776×</text>
+<text x="1000" y="531" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">1.263 / 0.383</text>
+<text x="36" y="562" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">SDPA</text>
+<text x="206" y="562" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">AutoOpt-Evolve</text>
+<text x="406" y="562" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#132e40">101</text>
+<text x="558" y="562" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">6.440×</text>
+<text x="701" y="562" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">5.226×</text>
+<text x="838" y="562" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">11.722×</text>
+<text x="1000" y="562" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">1.935 / 0.983</text>
+<text x="36" y="593" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">SDPA</text>
+<text x="206" y="593" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">OpenTuner</text>
+<text x="406" y="593" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#132e40">101</text>
+<text x="558" y="593" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">6.492×</text>
+<text x="701" y="593" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">6.389×</text>
+<text x="838" y="593" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">9.548×</text>
+<text x="1000" y="593" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">1.892 / 1.185</text>
+<text x="36" y="624" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">SDPA</text>
+<text x="206" y="624" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">cuBLAS + softmax</text>
+<text x="406" y="624" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#132e40">101</text>
+<text x="558" y="624" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">11.686×</text>
+<text x="701" y="624" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">12.152×</text>
+<text x="838" y="624" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">61.011×</text>
+<text x="1000" y="624" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">1.051 / 0.189</text>
+<text x="36" y="665" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">Kernel times use paired CUPTI activity for model edits and CUDA events for controls. Request times exclude profiling.</text>
+<text x="36" y="691" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">* A retained reference has unit request speedup. Its standalone request latency and independently measured kernel time are shown.</text>
+<path d="M36 719H1164" fill="none" stroke="#d3dfe5" stroke-width="1.5"/>
+<text x="36" y="744" dy="0.34em" font-size="21" font-weight="700" text-anchor="start" fill="#132e40">Standalone vendor runs at the open workloads&#x27; L3 shapes (ms)</text>
+<text x="36" y="779" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">Library and operation</text>
+<text x="505" y="779" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">Pageable request</text>
+<text x="710" y="779" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">Pageable kernel</text>
+<text x="900" y="779" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">Pinned request</text>
+<text x="1060" y="779" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">Pinned kernel</text>
+<text x="36" y="813" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">cuBLAS GEMM + bias + SiLU</text>
+<text x="505" y="813" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">1.272</text>
+<text x="710" y="813" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">0.254</text>
+<text x="900" y="813" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">0.993</text>
+<text x="1060" y="813" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">0.244</text>
+<text x="36" y="842" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">cuSPARSE SpMV</text>
+<text x="505" y="842" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">0.730</text>
+<text x="710" y="842" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">0.038</text>
+<text x="900" y="842" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">0.626</text>
+<text x="1060" y="842" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">0.042</text>
+<text x="36" y="885" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">The standalone driver times pageable and pinned host buffers for GEMM and SpMV.</text>
+<path d="M36 917H1164" fill="none" stroke="#d3dfe5" stroke-width="1.5"/>
+<text x="36" y="942" dy="0.34em" font-size="21" font-weight="700" text-anchor="start" fill="#132e40">Detailed routing on 12 held-out tiles</text>
+<text x="36" y="976" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">Each pair gives speedup over CPU Dijkstra / serial GPU.</text>
+<text x="36" y="1012" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">Seed / model</text>
+<text x="282" y="1012" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">Packed batch limits</text>
+<text x="562" y="1012" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">Naive AI</text>
+<text x="756" y="1012" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">Kernel-Only</text>
+<text x="969" y="1012" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">AutoOpt-Evolve</text>
+<text x="36" y="1043" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">101 / GLM Flash</text>
+<text x="282" y="1043" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">4, 8, 16, 32, 64</text>
+<text x="562" y="1043" dy="0.34em" font-size="18" font-weight="700" text-anchor="start" fill="#132e40">6.566× / 2.714×</text>
+<text x="756" y="1043" dy="0.34em" font-size="18" font-weight="700" text-anchor="start" fill="#132e40">3.473× / 1.455×</text>
+<text x="969" y="1043" dy="0.34em" font-size="18" font-weight="700" text-anchor="start" fill="#132e40">2.370× / 1.001×</text>
+<text x="36" y="1087" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">202 / Codex Luna</text>
+<text x="282" y="1087" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">16, 32, 64</text>
+<text x="562" y="1087" dy="0.34em" font-size="18" font-weight="700" text-anchor="start" fill="#132e40">7.638× / 3.220×</text>
+<text x="756" y="1087" dy="0.34em" font-size="18" font-weight="700" text-anchor="start" fill="#132e40">3.497× / 1.370×</text>
+<text x="969" y="1087" dy="0.34em" font-size="18" font-weight="700" text-anchor="start" fill="#132e40">3.357× / 1.359×</text>
+<text x="36" y="1131" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">303 / Codex Luna</text>
+<text x="282" y="1131" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">16, 32, 64</text>
+<text x="562" y="1131" dy="0.34em" font-size="18" font-weight="700" text-anchor="start" fill="#132e40">3.716× / 1.569×</text>
+<text x="756" y="1131" dy="0.34em" font-size="18" font-weight="700" text-anchor="start" fill="#132e40">2.556× / 0.992×</text>
+<text x="969" y="1131" dy="0.34em" font-size="18" font-weight="700" text-anchor="start" fill="#132e40">5.652× / 2.301×</text>
+</svg>

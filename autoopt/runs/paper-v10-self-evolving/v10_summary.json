@@ -3036,30 +3036,200 @@
       "a100": {
         "autoopt_evolve": {
           "seeds": [
-            101
+            101,
+            202,
+            303
+          ],
+          "summary_scope": "descriptive_across_configurations",
+          "by_configuration": [
+            {
+              "model": "opencode_glm",
+              "batch_limits": {
+                "packed": [
+                  4,
+                  8,
+                  16,
+                  32,
+                  64
+                ],
+                "serial": [
+                  4,
+                  8,
+                  16,
+                  32,
+                  64
+                ]
+              },
+              "seeds": [
+                101
+              ],
+              "vs_cpu": {
+                "n": 1,
+                "median": 2.3701,
+                "min": 2.3701,
+                "max": 2.3701,
+                "geomean": 2.3701,
+                "values": [
+                  2.3701
+                ]
+              },
+              "vs_serial_gpu": {
+                "n": 1,
+                "median": 1.0013,
+                "min": 1.0013,
+                "max": 1.0013,
+                "geomean": 1.0013,
+                "values": [
+                  1.0013
+                ]
+              }
+            },
+            {
+              "model": "codex_luna",
+              "batch_limits": {
+                "serial": [
+                  4,
+                  8,
+                  16,
+                  32,
+                  64
+                ],
+                "packed": [
+                  16,
+                  32,
+                  64
+                ]
+              },
+              "seeds": [
+                202,
+                303
+              ],
+              "vs_cpu": {
+                "n": 2,
+                "median": 4.5045,
+                "min": 3.3565,
+                "max": 5.6525,
+                "geomean": 4.3558,
+                "values": [
+                  3.3565,
+                  5.6525
+                ]
+              },
+              "vs_serial_gpu": {
+                "n": 2,
+                "median": 1.8299,
+                "min": 1.3588,
+                "max": 2.301,
+                "geomean": 1.7682,
+                "values": [
+                  1.3588,
+                  2.301
+                ]
+              }
+            }
+          ],
+          "observations": [
+            {
+              "seed": 101,
+              "model": "opencode_glm",
+              "batch_limits": {
+                "packed": [
+                  4,
+                  8,
+                  16,
+                  32,
+                  64
+                ],
+                "serial": [
+                  4,
+                  8,
+                  16,
+                  32,
+                  64
+                ]
+              },
+              "l3_wall_ms": 93.4001,
+              "l3_cpu_ms": 221.3649,
+              "l3_serial_gpu_ms": 93.5253,
+              "l3_speedup_vs_cpu": 2.3701,
+              "l3_speedup_vs_serial_gpu": 1.0013,
+              "exact_match": true
+            },
+            {
+              "seed": 202,
+              "model": "codex_luna",
+              "batch_limits": {
+                "serial": [
+                  4,
+                  8,
+                  16,
+                  32,
+                  64
+                ],
+                "packed": [
+                  16,
+                  32,
+                  64
+                ]
+              },
+              "l3_wall_ms": 68.7711,
+              "l3_cpu_ms": 230.8306,
+              "l3_serial_gpu_ms": 93.4463,
+              "l3_speedup_vs_cpu": 3.3565,
+              "l3_speedup_vs_serial_gpu": 1.3588,
+              "exact_match": true
+            },
+            {
+              "seed": 303,
+              "model": "codex_luna",
+              "batch_limits": {
+                "serial": [
+                  4,
+                  8,
+                  16,
+                  32,
+                  64
+                ],
+                "packed": [
+                  16,
+                  32,
+                  64
+                ]
+              },
+              "l3_wall_ms": 40.7258,
+              "l3_cpu_ms": 230.2036,
+              "l3_serial_gpu_ms": 93.7109,
+              "l3_speedup_vs_cpu": 5.6525,
+              "l3_speedup_vs_serial_gpu": 2.301,
+              "exact_match": true
+            }
           ],
           "vs_cpu": {
-            "n": 1,
-            "median": 2.3701,
+            "n": 3,
+            "median": 3.3565,
             "min": 2.3701,
-            "max": 2.3701,
-            "geomean": 2.3701,
+            "max": 5.6525,
+            "geomean": 3.556,
             "values": [
-              2.3701
+              2.3701,
+              3.3565,
+              5.6525
             ]
           },
           "vs_serial_gpu": {
-            "n": 1,
-            "median": 1.0013,
+            "n": 3,
+            "median": 1.3588,
             "min": 1.0013,
-            "max": 1.0013,
-            "geomean": 1.0013,
+            "max": 2.301,
+            "geomean": 1.4629,
             "values": [
-              1.0013
+              1.0013,
+              1.3588,
+              2.301
             ]
           },
           "exact_match_all": true,
-          "auto_2x2_triggers": 0,
+          "auto_2x2_triggers": 1,
           "sealed_specs": [
             {
               "mode": "serial",
@@ -3069,31 +3239,219 @@
               "heuristic": false,
               "fast_paths": true,
               "batch_limit": 8
+            },
+            {
+              "mode": "serial",
+              "bundle_chunk": 2,
+              "threads": 512,
+              "shared_compact": false,
+              "heuristic": false,
+              "fast_paths": false,
+              "batch_limit": 8
+            },
+            {
+              "mode": "packed",
+              "bundle_chunk": 8,
+              "threads": 512,
+              "shared_compact": false,
+              "heuristic": false,
+              "fast_paths": true,
+              "batch_limit": 64
             }
           ]
         },
         "kernel_only": {
           "seeds": [
-            101
+            101,
+            202,
+            303
+          ],
+          "summary_scope": "descriptive_across_configurations",
+          "by_configuration": [
+            {
+              "model": "opencode_glm",
+              "batch_limits": {
+                "packed": [
+                  4,
+                  8,
+                  16,
+                  32,
+                  64
+                ],
+                "serial": [
+                  4,
+                  8,
+                  16,
+                  32,
+                  64
+                ]
+              },
+              "seeds": [
+                101
+              ],
+              "vs_cpu": {
+                "n": 1,
+                "median": 3.4726,
+                "min": 3.4726,
+                "max": 3.4726,
+                "geomean": 3.4726,
+                "values": [
+                  3.4726
+                ]
+              },
+              "vs_serial_gpu": {
+                "n": 1,
+                "median": 1.4551,
+                "min": 1.4551,
+                "max": 1.4551,
+                "geomean": 1.4551,
+                "values": [
+                  1.4551
+                ]
+              }
+            },
+            {
+              "model": "codex_luna",
+              "batch_limits": {
+                "serial": [
+                  4,
+                  8,
+                  16,
+                  32,
+                  64
+                ],
+                "packed": [
+                  16,
+                  32,
+                  64
+                ]
+              },
+              "seeds": [
+                202,
+                303
+              ],
+              "vs_cpu": {
+                "n": 2,
+                "median": 3.0261,
+                "min": 2.5556,
+                "max": 3.4965,
+                "geomean": 2.9893,
+                "values": [
+                  3.4965,
+                  2.5556
+                ]
+              },
+              "vs_serial_gpu": {
+                "n": 2,
+                "median": 1.1805,
+                "min": 0.9915,
+                "max": 1.3696,
+                "geomean": 1.1653,
+                "values": [
+                  1.3696,
+                  0.9915
+                ]
+              }
+            }
+          ],
+          "observations": [
+            {
+              "seed": 101,
+              "model": "opencode_glm",
+              "batch_limits": {
+                "packed": [
+                  4,
+                  8,
+                  16,
+                  32,
+                  64
+                ],
+                "serial": [
+                  4,
+                  8,
+                  16,
+                  32,
+                  64
+                ]
+              },
+              "l3_wall_ms": 64.2743,
+              "l3_cpu_ms": 223.1979,
+              "l3_serial_gpu_ms": 93.5253,
+              "l3_speedup_vs_cpu": 3.4726,
+              "l3_speedup_vs_serial_gpu": 1.4551,
+              "exact_match": true
+            },
+            {
+              "seed": 202,
+              "model": "codex_luna",
+              "batch_limits": {
+                "serial": [
+                  4,
+                  8,
+                  16,
+                  32,
+                  64
+                ],
+                "packed": [
+                  16,
+                  32,
+                  64
+                ]
+              },
+              "l3_wall_ms": 68.228,
+              "l3_cpu_ms": 238.562,
+              "l3_serial_gpu_ms": 93.4463,
+              "l3_speedup_vs_cpu": 3.4965,
+              "l3_speedup_vs_serial_gpu": 1.3696,
+              "exact_match": true
+            },
+            {
+              "seed": 303,
+              "model": "codex_luna",
+              "batch_limits": {
+                "serial": [
+                  4,
+                  8,
+                  16,
+                  32,
+                  64
+                ],
+                "packed": [
+                  16,
+                  32,
+                  64
+                ]
+              },
+              "l3_wall_ms": 94.5121,
+              "l3_cpu_ms": 241.5322,
+              "l3_serial_gpu_ms": 93.7109,
+              "l3_speedup_vs_cpu": 2.5556,
+              "l3_speedup_vs_serial_gpu": 0.9915,
+              "exact_match": true
+            }
           ],
           "vs_cpu": {
-            "n": 1,
+            "n": 3,
             "median": 3.4726,
-            "min": 3.4726,
-            "max": 3.4726,
-            "geomean": 3.4726,
+            "min": 2.5556,
+            "max": 3.4965,
+            "geomean": 3.1424,
             "values": [
-              3.4726
+              3.4726,
+              3.4965,
+              2.5556
             ]
           },
           "vs_serial_gpu": {
-            "n": 1,
-            "median": 1.4551,
-            "min": 1.4551,
+            "n": 3,
+            "median": 1.3696,
+            "min": 0.9915,
             "max": 1.4551,
-            "geomean": 1.4551,
+            "geomean": 1.2549,
             "values": [
-              1.4551
+              1.4551,
+              1.3696,
+              0.9915
             ]
           },
           "exact_match_all": true,
@@ -3107,31 +3465,219 @@
               "heuristic": false,
               "fast_paths": false,
               "batch_limit": 8
+            },
+            {
+              "mode": "serial",
+              "bundle_chunk": 1,
+              "threads": 512,
+              "shared_compact": true,
+              "heuristic": false,
+              "fast_paths": true,
+              "batch_limit": 8
+            },
+            {
+              "mode": "serial",
+              "bundle_chunk": 1,
+              "threads": 256,
+              "shared_compact": false,
+              "heuristic": false,
+              "fast_paths": true,
+              "batch_limit": 8
             }
           ]
         },
         "naive_ai": {
           "seeds": [
-            101
+            101,
+            202,
+            303
+          ],
+          "summary_scope": "descriptive_across_configurations",
+          "by_configuration": [
+            {
+              "model": "opencode_glm",
+              "batch_limits": {
+                "packed": [
+                  4,
+                  8,
+                  16,
+                  32,
+                  64
+                ],
+                "serial": [
+                  4,
+                  8,
+                  16,
+                  32,
+                  64
+                ]
+              },
+              "seeds": [
+                101
+              ],
+              "vs_cpu": {
+                "n": 1,
+                "median": 6.5663,
+                "min": 6.5663,
+                "max": 6.5663,
+                "geomean": 6.5663,
+                "values": [
+                  6.5663
+                ]
+              },
+              "vs_serial_gpu": {
+                "n": 1,
+                "median": 2.7136,
+                "min": 2.7136,
+                "max": 2.7136,
+                "geomean": 2.7136,
+                "values": [
+                  2.7136
+                ]
+              }
+            },
+            {
+              "model": "codex_luna",
+              "batch_limits": {
+                "serial": [
+                  4,
+                  8,
+                  16,
+                  32,
+                  64
+                ],
+                "packed": [
+                  16,
+                  32,
+                  64
+                ]
+              },
+              "seeds": [
+                202,
+                303
+              ],
+              "vs_cpu": {
+                "n": 2,
+                "median": 5.6775,
+                "min": 3.7165,
+                "max": 7.6385,
+                "geomean": 5.3281,
+                "values": [
+                  7.6385,
+                  3.7165
+                ]
+              },
+              "vs_serial_gpu": {
+                "n": 2,
+                "median": 2.3943,
+                "min": 1.5691,
+                "max": 3.2196,
+                "geomean": 2.2476,
+                "values": [
+                  3.2196,
+                  1.5691
+                ]
+              }
+            }
+          ],
+          "observations": [
+            {
+              "seed": 101,
+              "model": "opencode_glm",
+              "batch_limits": {
+                "packed": [
+                  4,
+                  8,
+                  16,
+                  32,
+                  64
+                ],
+                "serial": [
+                  4,
+                  8,
+                  16,
+                  32,
+                  64
+                ]
+              },
+              "l3_wall_ms": 34.4652,
+              "l3_cpu_ms": 226.3101,
+              "l3_serial_gpu_ms": 93.5253,
+              "l3_speedup_vs_cpu": 6.5663,
+              "l3_speedup_vs_serial_gpu": 2.7136,
+              "exact_match": true
+            },
+            {
+              "seed": 202,
+              "model": "codex_luna",
+              "batch_limits": {
+                "serial": [
+                  4,
+                  8,
+                  16,
+                  32,
+                  64
+                ],
+                "packed": [
+                  16,
+                  32,
+                  64
+                ]
+              },
+              "l3_wall_ms": 29.0246,
+              "l3_cpu_ms": 221.7047,
+              "l3_serial_gpu_ms": 93.4463,
+              "l3_speedup_vs_cpu": 7.6385,
+              "l3_speedup_vs_serial_gpu": 3.2196,
+              "exact_match": true
+            },
+            {
+              "seed": 303,
+              "model": "codex_luna",
+              "batch_limits": {
+                "serial": [
+                  4,
+                  8,
+                  16,
+                  32,
+                  64
+                ],
+                "packed": [
+                  16,
+                  32,
+                  64
+                ]
+              },
+              "l3_wall_ms": 59.7208,
+              "l3_cpu_ms": 221.9498,
+              "l3_serial_gpu_ms": 93.7109,
+              "l3_speedup_vs_cpu": 3.7165,
+              "l3_speedup_vs_serial_gpu": 1.5691,
+              "exact_match": true
+            }
           ],
           "vs_cpu": {
-            "n": 1,
+            "n": 3,
             "median": 6.5663,
-            "min": 6.5663,
-            "max": 6.5663,
-            "geomean": 6.5663,
+            "min": 3.7165,
+            "max": 7.6385,
+            "geomean": 5.7124,
             "values": [
-              6.5663
+              6.5663,
+              7.6385,
+              3.7165
             ]
           },
           "vs_serial_gpu": {
-            "n": 1,
+            "n": 3,
             "median": 2.7136,
-            "min": 2.7136,
-            "max": 2.7136,
-            "geomean": 2.7136,
+            "min": 1.5691,
+            "max": 3.2196,
+            "geomean": 2.3933,
             "values": [
-              2.7136
+              2.7136,
+              3.2196,
+              1.5691
             ]
           },
           "exact_match_all": true,
@@ -3145,6 +3691,24 @@
               "heuristic": false,
               "fast_paths": true,
               "batch_limit": 32
+            },
+            {
+              "mode": "packed",
+              "bundle_chunk": 12,
+              "threads": 512,
+              "shared_compact": true,
+              "heuristic": false,
+              "fast_paths": true,
+              "batch_limit": 16
+            },
+            {
+              "mode": "serial",
+              "bundle_chunk": 1,
+              "threads": 512,
+              "shared_compact": false,
+              "heuristic": false,
+              "fast_paths": true,
+              "batch_limit": 16
             }
           ]
         }
@@ -3153,6 +3717,79 @@
         "autoopt_evolve": {
           "seeds": [
             101
+          ],
+          "summary_scope": "one_configuration",
+          "by_configuration": [
+            {
+              "model": "codex_luna",
+              "batch_limits": {
+                "packed": [
+                  4,
+                  8,
+                  16,
+                  32,
+                  64
+                ],
+                "serial": [
+                  4,
+                  8,
+                  16,
+                  32,
+                  64
+                ]
+              },
+              "seeds": [
+                101
+              ],
+              "vs_cpu": {
+                "n": 1,
+                "median": 12.685,
+                "min": 12.685,
+                "max": 12.685,
+                "geomean": 12.685,
+                "values": [
+                  12.685
+                ]
+              },
+              "vs_serial_gpu": {
+                "n": 1,
+                "median": 2.3614,
+                "min": 2.3614,
+                "max": 2.3614,
+                "geomean": 2.3614,
+                "values": [
+                  2.3614
+                ]
+              }
+            }
+          ],
+          "observations": [
+            {
+              "seed": 101,
+              "model": "codex_luna",
+              "batch_limits": {
+                "packed": [
+                  4,
+                  8,
+                  16,
+                  32,
+                  64
+                ],
+                "serial": [
+                  4,
+                  8,
+                  16,
+                  32,
+                  64
+                ]
+              },
+              "l3_wall_ms": 27.4277,
+              "l3_cpu_ms": 347.9193,
+              "l3_serial_gpu_ms": 64.7688,
+              "l3_speedup_vs_cpu": 12.685,
+              "l3_speedup_vs_serial_gpu": 2.3614,
+              "exact_match": true
+            }
           ],
           "vs_cpu": {
             "n": 1,
@@ -3192,6 +3829,79 @@
           "seeds": [
             101
           ],
+          "summary_scope": "one_configuration",
+          "by_configuration": [
+            {
+              "model": "codex_luna",
+              "batch_limits": {
+                "packed": [
+                  4,
+                  8,
+                  16,
+                  32,
+                  64
+                ],
+                "serial": [
+                  4,
+                  8,
+                  16,
+                  32,
+                  64
+                ]
+              },
+              "seeds": [
+                101
+              ],
+              "vs_cpu": {
+                "n": 1,
+                "median": 5.159,
+                "min": 5.159,
+                "max": 5.159,
+                "geomean": 5.159,
+                "values": [
+                  5.159
+                ]
+              },
+              "vs_serial_gpu": {
+                "n": 1,
+                "median": 1.4347,
+                "min": 1.4347,
+                "max": 1.4347,
+                "geomean": 1.4347,
+                "values": [
+                  1.4347
+                ]
+              }
+            }
+          ],
+          "observations": [
+            {
+              "seed": 101,
+              "model": "codex_luna",
+              "batch_limits": {
+                "packed": [
+                  4,
+                  8,
+                  16,
+                  32,
+                  64
+                ],
+                "serial": [
+                  4,
+                  8,
+                  16,
+                  32,
+                  64
+                ]
+              },
+              "l3_wall_ms": 45.1437,
+              "l3_cpu_ms": 232.8945,
+              "l3_serial_gpu_ms": 64.7688,
+              "l3_speedup_vs_cpu": 5.159,
+              "l3_speedup_vs_serial_gpu": 1.4347,
+              "exact_match": true
+            }
+          ],
           "vs_cpu": {
             "n": 1,
             "median": 5.159,
@@ -3230,6 +3940,79 @@
           "seeds": [
             101
           ],
+          "summary_scope": "one_configuration",
+          "by_configuration": [
+            {
+              "model": "codex_luna",
+              "batch_limits": {
+                "packed": [
+                  4,
+                  8,
+                  16,
+                  32,
+                  64
+                ],
+                "serial": [
+                  4,
+                  8,
+                  16,
+                  32,
+                  64
+                ]
+              },
+              "seeds": [
+                101
+              ],
+              "vs_cpu": {
+                "n": 1,
+                "median": 5.6499,
+                "min": 5.6499,
+                "max": 5.6499,
+                "geomean": 5.6499,
+                "values": [
+                  5.6499
+                ]
+              },
+              "vs_serial_gpu": {
+                "n": 1,
+                "median": 1.6376,
+                "min": 1.6376,
+                "max": 1.6376,
+                "geomean": 1.6376,
+                "values": [
+                  1.6376
+                ]
+              }
+            }
+          ],
+          "observations": [
+            {
+              "seed": 101,
+              "model": "codex_luna",
+              "batch_limits": {
+                "packed": [
+                  4,
+                  8,
+                  16,
+                  32,
+                  64
+                ],
+                "serial": [
+                  4,
+                  8,
+                  16,
+                  32,
+                  64
+                ]
+              },
+              "l3_wall_ms": 39.5502,
+              "l3_cpu_ms": 223.4551,
+              "l3_serial_gpu_ms": 64.7688,
+              "l3_speedup_vs_cpu": 5.6499,
+              "l3_speedup_vs_serial_gpu": 1.6376,
+              "exact_match": true
+            }
+          ],
           "vs_cpu": {
             "n": 1,
             "median": 5.6499,
@@ -3266,7 +4049,7 @@
         }
       }
     },
-    "session_count": 2
+    "session_count": 4
   },
   "open_cuda": {
     "vendors": {
@@ -3441,6 +4224,578 @@
     },
     "opentuner": {
       "a100": {
+        "by_task": {
+          "cuda_flash_attention": {
+            "B6": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "abba": {
+                "n": 3,
+                "median": 1.3728,
+                "min": 1.1308,
+                "max": 1.4062,
+                "geomean": 1.2972,
+                "values": [
+                  1.3728,
+                  1.4062,
+                  1.1308
+                ]
+              },
+              "baab": {
+                "n": 3,
+                "median": 1.2502,
+                "min": 1.1345,
+                "max": 1.3489,
+                "geomean": 1.2414,
+                "values": [
+                  1.3489,
+                  1.2502,
+                  1.1345
+                ]
+              }
+            },
+            "B12": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "abba": {
+                "n": 3,
+                "median": 1.3728,
+                "min": 1.2184,
+                "max": 1.7167,
+                "geomean": 1.4213,
+                "values": [
+                  1.3728,
+                  1.7167,
+                  1.2184
+                ]
+              },
+              "baab": {
+                "n": 3,
+                "median": 1.3489,
+                "min": 1.21,
+                "max": 2.0156,
+                "geomean": 1.4873,
+                "values": [
+                  1.3489,
+                  2.0156,
+                  1.21
+                ]
+              }
+            },
+            "B18": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "abba": {
+                "n": 3,
+                "median": 1.3728,
+                "min": 1.3146,
+                "max": 1.7167,
+                "geomean": 1.4578,
+                "values": [
+                  1.3728,
+                  1.7167,
+                  1.3146
+                ]
+              },
+              "baab": {
+                "n": 3,
+                "median": 1.3776,
+                "min": 1.3489,
+                "max": 2.0156,
+                "geomean": 1.553,
+                "values": [
+                  1.3489,
+                  2.0156,
+                  1.3776
+                ]
+              }
+            }
+          },
+          "cuda_gemm_epilogue": {
+            "B6": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "abba": {
+                "n": 3,
+                "median": 1.5626,
+                "min": 1.5326,
+                "max": 1.5626,
+                "geomean": 1.5525,
+                "values": [
+                  1.5626,
+                  1.5626,
+                  1.5326
+                ]
+              },
+              "baab": {
+                "n": 3,
+                "median": 1.596,
+                "min": 1.596,
+                "max": 1.6078,
+                "geomean": 1.5999,
+                "values": [
+                  1.596,
+                  1.596,
+                  1.6078
+                ]
+              }
+            },
+            "B12": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "abba": {
+                "n": 3,
+                "median": 1.7434,
+                "min": 1.5626,
+                "max": 1.9046,
+                "geomean": 1.7312,
+                "values": [
+                  1.7434,
+                  1.5626,
+                  1.9046
+                ]
+              },
+              "baab": {
+                "n": 3,
+                "median": 1.8316,
+                "min": 1.596,
+                "max": 1.9305,
+                "geomean": 1.7804,
+                "values": [
+                  1.8316,
+                  1.596,
+                  1.9305
+                ]
+              }
+            },
+            "B18": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "abba": {
+                "n": 3,
+                "median": 1.7434,
+                "min": 1.7434,
+                "max": 1.9308,
+                "geomean": 1.8038,
+                "values": [
+                  1.7434,
+                  1.7434,
+                  1.9308
+                ]
+              },
+              "baab": {
+                "n": 3,
+                "median": 1.8316,
+                "min": 1.8316,
+                "max": 1.9004,
+                "geomean": 1.8543,
+                "values": [
+                  1.8316,
+                  1.8316,
+                  1.9004
+                ]
+              }
+            }
+          },
+          "cuda_rmsnorm_residual": {
+            "B6": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "abba": {
+                "n": 3,
+                "median": 1.5192,
+                "min": 1.1645,
+                "max": 2.4596,
+                "geomean": 1.6326,
+                "values": [
+                  2.4596,
+                  1.5192,
+                  1.1645
+                ]
+              },
+              "baab": {
+                "n": 3,
+                "median": 1.531,
+                "min": 1.3157,
+                "max": 1.8446,
+                "geomean": 1.5489,
+                "values": [
+                  1.531,
+                  1.8446,
+                  1.3157
+                ]
+              }
+            },
+            "B12": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "abba": {
+                "n": 3,
+                "median": 1.5374,
+                "min": 1.5192,
+                "max": 1.7732,
+                "geomean": 1.6059,
+                "values": [
+                  1.5374,
+                  1.5192,
+                  1.7732
+                ]
+              },
+              "baab": {
+                "n": 3,
+                "median": 1.8446,
+                "min": 1.8239,
+                "max": 1.9334,
+                "geomean": 1.8667,
+                "values": [
+                  1.9334,
+                  1.8446,
+                  1.8239
+                ]
+              }
+            },
+            "B18": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "abba": {
+                "n": 3,
+                "median": 1.6138,
+                "min": 1.6138,
+                "max": 2.1205,
+                "geomean": 1.7676,
+                "values": [
+                  1.6138,
+                  1.6138,
+                  2.1205
+                ]
+              },
+              "baab": {
+                "n": 3,
+                "median": 2.3545,
+                "min": 1.6536,
+                "max": 2.3545,
+                "geomean": 2.0929,
+                "values": [
+                  2.3545,
+                  2.3545,
+                  1.6536
+                ]
+              }
+            }
+          },
+          "cuda_softmax_xent": {
+            "B6": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "abba": {
+                "n": 3,
+                "median": 2.8706,
+                "min": 2.3857,
+                "max": 3.1454,
+                "geomean": 2.7824,
+                "values": [
+                  2.8706,
+                  3.1454,
+                  2.3857
+                ]
+              },
+              "baab": {
+                "n": 3,
+                "median": 3.0306,
+                "min": 2.4182,
+                "max": 3.1738,
+                "geomean": 2.8545,
+                "values": [
+                  3.1738,
+                  3.0306,
+                  2.4182
+                ]
+              }
+            },
+            "B12": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "abba": {
+                "n": 3,
+                "median": 2.8706,
+                "min": 2.0435,
+                "max": 3.1454,
+                "geomean": 2.6425,
+                "values": [
+                  2.8706,
+                  3.1454,
+                  2.0435
+                ]
+              },
+              "baab": {
+                "n": 3,
+                "median": 3.0306,
+                "min": 1.992,
+                "max": 3.1738,
+                "geomean": 2.6759,
+                "values": [
+                  3.1738,
+                  3.0306,
+                  1.992
+                ]
+              }
+            },
+            "B18": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "abba": {
+                "n": 3,
+                "median": 2.8706,
+                "min": 2.7184,
+                "max": 3.1065,
+                "geomean": 2.8941,
+                "values": [
+                  2.8706,
+                  3.1065,
+                  2.7184
+                ]
+              },
+              "baab": {
+                "n": 3,
+                "median": 3.0641,
+                "min": 2.8538,
+                "max": 3.1738,
+                "geomean": 3.0276,
+                "values": [
+                  3.1738,
+                  2.8538,
+                  3.0641
+                ]
+              }
+            }
+          },
+          "cuda_spmv_csr": {
+            "B6": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "abba": {
+                "n": 3,
+                "median": 1.5131,
+                "min": 1.3229,
+                "max": 1.564,
+                "geomean": 1.4629,
+                "values": [
+                  1.5131,
+                  1.3229,
+                  1.564
+                ]
+              },
+              "baab": {
+                "n": 3,
+                "median": 1.3683,
+                "min": 1.3159,
+                "max": 1.4706,
+                "geomean": 1.3835,
+                "values": [
+                  1.4706,
+                  1.3683,
+                  1.3159
+                ]
+              }
+            },
+            "B12": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "abba": {
+                "n": 3,
+                "median": 1.4509,
+                "min": 1.2094,
+                "max": 1.4835,
+                "geomean": 1.3756,
+                "values": [
+                  1.2094,
+                  1.4509,
+                  1.4835
+                ]
+              },
+              "baab": {
+                "n": 3,
+                "median": 1.3535,
+                "min": 0.8432,
+                "max": 1.371,
+                "geomean": 1.1609,
+                "values": [
+                  1.3535,
+                  1.371,
+                  0.8432
+                ]
+              }
+            },
+            "B18": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "abba": {
+                "n": 3,
+                "median": 1.2094,
+                "min": 1.2094,
+                "max": 1.4509,
+                "geomean": 1.2851,
+                "values": [
+                  1.2094,
+                  1.4509,
+                  1.2094
+                ]
+              },
+              "baab": {
+                "n": 3,
+                "median": 1.3535,
+                "min": 1.3535,
+                "max": 1.371,
+                "geomean": 1.3593,
+                "values": [
+                  1.3535,
+                  1.371,
+                  1.3535
+                ]
+              }
+            }
+          },
+          "cuda_conv2d_halo": {
+            "B6": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "abba": {
+                "n": 3,
+                "median": 1.2952,
+                "min": 1.0134,
+                "max": 2.2057,
+                "geomean": 1.4252,
+                "values": [
+                  1.2952,
+                  2.2057,
+                  1.0134
+                ]
+              },
+              "baab": {
+                "n": 3,
+                "median": 1.2142,
+                "min": 0.8977,
+                "max": 1.2881,
+                "geomean": 1.1198,
+                "values": [
+                  1.2142,
+                  1.2881,
+                  0.8977
+                ]
+              }
+            },
+            "B12": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "abba": {
+                "n": 3,
+                "median": 1.2952,
+                "min": 1.0228,
+                "max": 1.4699,
+                "geomean": 1.2487,
+                "values": [
+                  1.2952,
+                  1.4699,
+                  1.0228
+                ]
+              },
+              "baab": {
+                "n": 3,
+                "median": 1.2142,
+                "min": 1.0754,
+                "max": 1.5042,
+                "geomean": 1.2523,
+                "values": [
+                  1.2142,
+                  1.5042,
+                  1.0754
+                ]
+              }
+            },
+            "B18": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "abba": {
+                "n": 3,
+                "median": 1.2397,
+                "min": 1.0294,
+                "max": 1.2952,
+                "geomean": 1.1823,
+                "values": [
+                  1.2952,
+                  1.0294,
+                  1.2397
+                ]
+              },
+              "baab": {
+                "n": 3,
+                "median": 1.2142,
+                "min": 1.176,
+                "max": 1.2846,
+                "geomean": 1.2241,
+                "values": [
+                  1.2142,
+                  1.176,
+                  1.2846
+                ]
+              }
+            }
+          }
+        },
         "tier": "Ampere HBM2 (sm_80)",
         "tasks_completed": 6,
         "summary_geomean_3seed": {
@@ -3468,6 +4823,578 @@
         }
       },
       "rtx3090": {
+        "by_task": {
+          "cuda_flash_attention": {
+            "B6": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "abba": {
+                "n": 3,
+                "median": 1.2853,
+                "min": 0.9191,
+                "max": 1.3096,
+                "geomean": 1.1566,
+                "values": [
+                  1.2853,
+                  0.9191,
+                  1.3096
+                ]
+              },
+              "baab": {
+                "n": 3,
+                "median": 1.1742,
+                "min": 0.9527,
+                "max": 1.2909,
+                "geomean": 1.1303,
+                "values": [
+                  1.1742,
+                  0.9527,
+                  1.2909
+                ]
+              }
+            },
+            "B12": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "abba": {
+                "n": 3,
+                "median": 1.2853,
+                "min": 1.2117,
+                "max": 1.3096,
+                "geomean": 1.2682,
+                "values": [
+                  1.2853,
+                  1.2117,
+                  1.3096
+                ]
+              },
+              "baab": {
+                "n": 3,
+                "median": 1.1742,
+                "min": 1.1178,
+                "max": 1.2909,
+                "geomean": 1.1922,
+                "values": [
+                  1.1742,
+                  1.1178,
+                  1.2909
+                ]
+              }
+            },
+            "B18": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "abba": {
+                "n": 3,
+                "median": 1.3096,
+                "min": 1.0787,
+                "max": 1.6045,
+                "geomean": 1.3136,
+                "values": [
+                  1.0787,
+                  1.6045,
+                  1.3096
+                ]
+              },
+              "baab": {
+                "n": 3,
+                "median": 1.3651,
+                "min": 1.2909,
+                "max": 1.421,
+                "geomean": 1.3579,
+                "values": [
+                  1.3651,
+                  1.421,
+                  1.2909
+                ]
+              }
+            }
+          },
+          "cuda_gemm_epilogue": {
+            "B6": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "abba": {
+                "n": 3,
+                "median": 1.5718,
+                "min": 1.1849,
+                "max": 1.8275,
+                "geomean": 1.5042,
+                "values": [
+                  1.1849,
+                  1.8275,
+                  1.5718
+                ]
+              },
+              "baab": {
+                "n": 3,
+                "median": 1.6385,
+                "min": 1.6011,
+                "max": 1.8049,
+                "geomean": 1.6792,
+                "values": [
+                  1.6011,
+                  1.6385,
+                  1.8049
+                ]
+              }
+            },
+            "B12": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "abba": {
+                "n": 3,
+                "median": 1.7169,
+                "min": 1.1849,
+                "max": 1.7535,
+                "geomean": 1.528,
+                "values": [
+                  1.1849,
+                  1.7169,
+                  1.7535
+                ]
+              },
+              "baab": {
+                "n": 3,
+                "median": 1.8236,
+                "min": 1.6011,
+                "max": 2.0176,
+                "geomean": 1.806,
+                "values": [
+                  1.6011,
+                  1.8236,
+                  2.0176
+                ]
+              }
+            },
+            "B18": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "abba": {
+                "n": 3,
+                "median": 1.845,
+                "min": 1.1849,
+                "max": 1.951,
+                "geomean": 1.6217,
+                "values": [
+                  1.1849,
+                  1.845,
+                  1.951
+                ]
+              },
+              "baab": {
+                "n": 3,
+                "median": 1.6011,
+                "min": 1.5845,
+                "max": 1.9849,
+                "geomean": 1.714,
+                "values": [
+                  1.6011,
+                  1.9849,
+                  1.5845
+                ]
+              }
+            }
+          },
+          "cuda_rmsnorm_residual": {
+            "B6": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "abba": {
+                "n": 3,
+                "median": 1.5169,
+                "min": 1.371,
+                "max": 2.0596,
+                "geomean": 1.624,
+                "values": [
+                  2.0596,
+                  1.371,
+                  1.5169
+                ]
+              },
+              "baab": {
+                "n": 3,
+                "median": 1.7056,
+                "min": 1.3835,
+                "max": 2.2204,
+                "geomean": 1.7369,
+                "values": [
+                  2.2204,
+                  1.3835,
+                  1.7056
+                ]
+              }
+            },
+            "B12": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "abba": {
+                "n": 3,
+                "median": 1.4275,
+                "min": 1.371,
+                "max": 2.0596,
+                "geomean": 1.5915,
+                "values": [
+                  2.0596,
+                  1.371,
+                  1.4275
+                ]
+              },
+              "baab": {
+                "n": 3,
+                "median": 1.608,
+                "min": 1.3835,
+                "max": 2.2204,
+                "geomean": 1.7031,
+                "values": [
+                  2.2204,
+                  1.3835,
+                  1.608
+                ]
+              }
+            },
+            "B18": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "abba": {
+                "n": 3,
+                "median": 1.4275,
+                "min": 1.371,
+                "max": 2.0596,
+                "geomean": 1.5915,
+                "values": [
+                  2.0596,
+                  1.371,
+                  1.4275
+                ]
+              },
+              "baab": {
+                "n": 3,
+                "median": 1.608,
+                "min": 1.3835,
+                "max": 2.2204,
+                "geomean": 1.7031,
+                "values": [
+                  2.2204,
+                  1.3835,
+                  1.608
+                ]
+              }
+            }
+          },
+          "cuda_softmax_xent": {
+            "B6": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "abba": {
+                "n": 3,
+                "median": 2.4907,
+                "min": 1.6522,
+                "max": 2.9657,
+                "geomean": 2.3023,
+                "values": [
+                  2.4907,
+                  2.9657,
+                  1.6522
+                ]
+              },
+              "baab": {
+                "n": 3,
+                "median": 3.5299,
+                "min": 1.6192,
+                "max": 3.6287,
+                "geomean": 2.7475,
+                "values": [
+                  3.5299,
+                  3.6287,
+                  1.6192
+                ]
+              }
+            },
+            "B12": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "abba": {
+                "n": 3,
+                "median": 2.9657,
+                "min": 2.4907,
+                "max": 3.0187,
+                "geomean": 2.8146,
+                "values": [
+                  2.4907,
+                  2.9657,
+                  3.0187
+                ]
+              },
+              "baab": {
+                "n": 3,
+                "median": 3.5299,
+                "min": 2.3721,
+                "max": 3.6287,
+                "geomean": 3.1204,
+                "values": [
+                  3.5299,
+                  3.6287,
+                  2.3721
+                ]
+              }
+            },
+            "B18": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "abba": {
+                "n": 3,
+                "median": 2.9657,
+                "min": 2.4907,
+                "max": 3.0187,
+                "geomean": 2.8146,
+                "values": [
+                  2.4907,
+                  2.9657,
+                  3.0187
+                ]
+              },
+              "baab": {
+                "n": 3,
+                "median": 3.5299,
+                "min": 2.3721,
+                "max": 3.6287,
+                "geomean": 3.1204,
+                "values": [
+                  3.5299,
+                  3.6287,
+                  2.3721
+                ]
+              }
+            }
+          },
+          "cuda_spmv_csr": {
+            "B6": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "abba": {
+                "n": 3,
+                "median": 1.2642,
+                "min": 1.0727,
+                "max": 1.7538,
+                "geomean": 1.3348,
+                "values": [
+                  1.7538,
+                  1.2642,
+                  1.0727
+                ]
+              },
+              "baab": {
+                "n": 3,
+                "median": 0.9811,
+                "min": 0.9113,
+                "max": 1.681,
+                "geomean": 1.1455,
+                "values": [
+                  1.681,
+                  0.9113,
+                  0.9811
+                ]
+              }
+            },
+            "B12": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "abba": {
+                "n": 3,
+                "median": 1.7732,
+                "min": 1.7732,
+                "max": 1.9237,
+                "geomean": 1.822,
+                "values": [
+                  1.7732,
+                  1.9237,
+                  1.7732
+                ]
+              },
+              "baab": {
+                "n": 3,
+                "median": 1.7314,
+                "min": 1.3114,
+                "max": 1.7314,
+                "geomean": 1.5783,
+                "values": [
+                  1.7314,
+                  1.3114,
+                  1.7314
+                ]
+              }
+            },
+            "B18": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "abba": {
+                "n": 3,
+                "median": 1.7732,
+                "min": 1.7732,
+                "max": 1.8438,
+                "geomean": 1.7964,
+                "values": [
+                  1.7732,
+                  1.8438,
+                  1.7732
+                ]
+              },
+              "baab": {
+                "n": 3,
+                "median": 1.7314,
+                "min": 1.7314,
+                "max": 2.1009,
+                "geomean": 1.8467,
+                "values": [
+                  1.7314,
+                  2.1009,
+                  1.7314
+                ]
+              }
+            }
+          },
+          "cuda_conv2d_halo": {
+            "B6": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "abba": {
+                "n": 3,
+                "median": 1.6662,
+                "min": 1.3879,
+                "max": 1.7381,
+                "geomean": 1.59,
+                "values": [
+                  1.6662,
+                  1.3879,
+                  1.7381
+                ]
+              },
+              "baab": {
+                "n": 3,
+                "median": 1.9279,
+                "min": 1.6335,
+                "max": 2.2344,
+                "geomean": 1.9163,
+                "values": [
+                  1.6335,
+                  2.2344,
+                  1.9279
+                ]
+              }
+            },
+            "B12": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "abba": {
+                "n": 3,
+                "median": 1.3879,
+                "min": 1.2006,
+                "max": 1.6662,
+                "geomean": 1.4055,
+                "values": [
+                  1.6662,
+                  1.3879,
+                  1.2006
+                ]
+              },
+              "baab": {
+                "n": 3,
+                "median": 1.7768,
+                "min": 1.6335,
+                "max": 2.2344,
+                "geomean": 1.8648,
+                "values": [
+                  1.6335,
+                  2.2344,
+                  1.7768
+                ]
+              }
+            },
+            "B18": {
+              "seeds": [
+                101,
+                202,
+                303
+              ],
+              "abba": {
+                "n": 3,
+                "median": 1.2876,
+                "min": 1.2006,
+                "max": 1.8511,
+                "geomean": 1.4197,
+                "values": [
+                  1.8511,
+                  1.2876,
+                  1.2006
+                ]
+              },
+              "baab": {
+                "n": 3,
+                "median": 1.5257,
+                "min": 1.2281,
+                "max": 1.7768,
+                "geomean": 1.4932,
+                "values": [
+                  1.5257,
+                  1.2281,
+                  1.7768
+                ]
+              }
+            }
+          }
+        },
         "tier": "Ampere GDDR6X (sm_86)",
         "tasks_completed": 6,
         "summary_geomean_3seed": {
@@ -3495,6 +5422,1387 @@
         }
       }
     },
-    "sessions": {}
+    "matched_opentuner": {
+      "a100": {
+        "open_gemm_silu": {
+          "seeds": [
+            101
+          ],
+          "observations": [
+            {
+              "seed": 101,
+              "budget": 12,
+              "retained_baseline": false,
+              "req_abba": 1.2737,
+              "kern_abba": 1.4812,
+              "req_baab": 1.3009,
+              "kern_baab": 1.528,
+              "request_ms": 1.9292,
+              "kernel_ms": 0.8842,
+              "auto_2x2_count": 0
+            }
+          ],
+          "req_abba": {
+            "n": 1,
+            "median": 1.2737,
+            "min": 1.2737,
+            "max": 1.2737,
+            "geomean": 1.2737,
+            "values": [
+              1.2737
+            ]
+          },
+          "req_baab": {
+            "n": 1,
+            "median": 1.3009,
+            "min": 1.3009,
+            "max": 1.3009,
+            "geomean": 1.3009,
+            "values": [
+              1.3009
+            ]
+          },
+          "kern_abba": {
+            "n": 1,
+            "median": 1.4812,
+            "min": 1.4812,
+            "max": 1.4812,
+            "geomean": 1.4812,
+            "values": [
+              1.4812
+            ]
+          },
+          "kern_baab": {
+            "n": 1,
+            "median": 1.528,
+            "min": 1.528,
+            "max": 1.528,
+            "geomean": 1.528,
+            "values": [
+              1.528
+            ]
+          },
+          "request_ms": {
+            "n": 1,
+            "median": 1.9292,
+            "min": 1.9292,
+            "max": 1.9292,
+            "geomean": 1.9292,
+            "values": [
+              1.9292
+            ]
+          },
+          "kernel_ms": {
+            "n": 1,
+            "median": 0.8842,
+            "min": 0.8842,
+            "max": 0.8842,
+            "geomean": 0.8842,
+            "values": [
+              0.8842
+            ]
+          },
+          "auto_2x2_triggers": 0
+        },
+        "open_sdpa": {
+          "seeds": [
+            101
+          ],
+          "observations": [
+            {
+              "seed": 101,
+              "budget": 12,
+              "retained_baseline": false,
+              "req_abba": 6.4921,
+              "kern_abba": 9.5479,
+              "req_baab": 6.3891,
+              "kern_baab": 9.7859,
+              "request_ms": 1.8923,
+              "kernel_ms": 1.1852,
+              "auto_2x2_count": 0
+            }
+          ],
+          "req_abba": {
+            "n": 1,
+            "median": 6.4921,
+            "min": 6.4921,
+            "max": 6.4921,
+            "geomean": 6.4921,
+            "values": [
+              6.4921
+            ]
+          },
+          "req_baab": {
+            "n": 1,
+            "median": 6.3891,
+            "min": 6.3891,
+            "max": 6.3891,
+            "geomean": 6.3891,
+            "values": [
+              6.3891
+            ]
+          },
+          "kern_abba": {
+            "n": 1,
+            "median": 9.5479,
+            "min": 9.5479,
+            "max": 9.5479,
+            "geomean": 9.5479,
+            "values": [
+              9.5479
+            ]
+          },
+          "kern_baab": {
+            "n": 1,
+            "median": 9.7859,
+            "min": 9.7859,
+            "max": 9.7859,
+            "geomean": 9.7859,
+            "values": [
+              9.7859
+            ]
+          },
+          "request_ms": {
+            "n": 1,
+            "median": 1.8923,
+            "min": 1.8923,
+            "max": 1.8923,
+            "geomean": 1.8923,
+            "values": [
+              1.8923
+            ]
+          },
+          "kernel_ms": {
+            "n": 1,
+            "median": 1.1852,
+            "min": 1.1852,
+            "max": 1.1852,
+            "geomean": 1.1852,
+            "values": [
+              1.1852
+            ]
+          },
+          "auto_2x2_triggers": 0
+        },
+        "open_spmv_csr": {
+          "seeds": [
+            101
+          ],
+          "observations": [
+            {
+              "seed": 101,
+              "budget": 12,
+              "retained_baseline": false,
+              "req_abba": 1.1076,
+              "kern_abba": 1.9218,
+              "req_baab": 1.2296,
+              "kern_baab": 1.9547,
+              "request_ms": 0.8446,
+              "kernel_ms": 0.0511,
+              "auto_2x2_count": 0
+            }
+          ],
+          "req_abba": {
+            "n": 1,
+            "median": 1.1076,
+            "min": 1.1076,
+            "max": 1.1076,
+            "geomean": 1.1076,
+            "values": [
+              1.1076
+            ]
+          },
+          "req_baab": {
+            "n": 1,
+            "median": 1.2296,
+            "min": 1.2296,
+            "max": 1.2296,
+            "geomean": 1.2296,
+            "values": [
+              1.2296
+            ]
+          },
+          "kern_abba": {
+            "n": 1,
+            "median": 1.9218,
+            "min": 1.9218,
+            "max": 1.9218,
+            "geomean": 1.9218,
+            "values": [
+              1.9218
+            ]
+          },
+          "kern_baab": {
+            "n": 1,
+            "median": 1.9547,
+            "min": 1.9547,
+            "max": 1.9547,
+            "geomean": 1.9547,
+            "values": [
+              1.9547
+            ]
+          },
+          "request_ms": {
+            "n": 1,
+            "median": 0.8446,
+            "min": 0.8446,
+            "max": 0.8446,
+            "geomean": 0.8446,
+            "values": [
+              0.8446
+            ]
+          },
+          "kernel_ms": {
+            "n": 1,
+            "median": 0.0511,
+            "min": 0.0511,
+            "max": 0.0511,
+            "geomean": 0.0511,
+            "values": [
+              0.0511
+            ]
+          },
+          "auto_2x2_triggers": 0
+        }
+      }
+    },
+    "matched_vendors": {
+      "a100": {
+        "open_gemm_silu": {
+          "vendor": "cublas",
+          "observations": [
+            {
+              "seed": 101,
+              "shape": [
+                1024,
+                1024,
+                1024
+              ],
+              "req_abba": 1.6267,
+              "kern_abba": 4.9307,
+              "req_baab": 1.602,
+              "kern_baab": 4.6172,
+              "request_ms": 1.5287,
+              "kernel_ms": 0.2657
+            }
+          ],
+          "seeds": [
+            101
+          ],
+          "req_abba": {
+            "n": 1,
+            "median": 1.6267,
+            "min": 1.6267,
+            "max": 1.6267,
+            "geomean": 1.6267,
+            "values": [
+              1.6267
+            ]
+          },
+          "req_baab": {
+            "n": 1,
+            "median": 1.602,
+            "min": 1.602,
+            "max": 1.602,
+            "geomean": 1.602,
+            "values": [
+              1.602
+            ]
+          },
+          "kern_abba": {
+            "n": 1,
+            "median": 4.9307,
+            "min": 4.9307,
+            "max": 4.9307,
+            "geomean": 4.9307,
+            "values": [
+              4.9307
+            ]
+          },
+          "kern_baab": {
+            "n": 1,
+            "median": 4.6172,
+            "min": 4.6172,
+            "max": 4.6172,
+            "geomean": 4.6172,
+            "values": [
+              4.6172
+            ]
+          },
+          "request_ms": {
+            "n": 1,
+            "median": 1.5287,
+            "min": 1.5287,
+            "max": 1.5287,
+            "geomean": 1.5287,
+            "values": [
+              1.5287
+            ]
+          },
+          "kernel_ms": {
+            "n": 1,
+            "median": 0.2657,
+            "min": 0.2657,
+            "max": 0.2657,
+            "geomean": 0.2657,
+            "values": [
+              0.2657
+            ]
+          }
+        },
+        "open_sdpa": {
+          "vendor": "cuBLAS + softmax",
+          "observations": [
+            {
+              "seed": 101,
+              "shape": [
+                32,
+                256,
+                64
+              ],
+              "req_abba": 11.6856,
+              "kern_abba": 61.0107,
+              "req_baab": 12.1519,
+              "kern_baab": 61.7508,
+              "request_ms": 1.0509,
+              "kernel_ms": 0.1887
+            }
+          ],
+          "seeds": [
+            101
+          ],
+          "req_abba": {
+            "n": 1,
+            "median": 11.6856,
+            "min": 11.6856,
+            "max": 11.6856,
+            "geomean": 11.6856,
+            "values": [
+              11.6856
+            ]
+          },
+          "req_baab": {
+            "n": 1,
+            "median": 12.1519,
+            "min": 12.1519,
+            "max": 12.1519,
+            "geomean": 12.1519,
+            "values": [
+              12.1519
+            ]
+          },
+          "kern_abba": {
+            "n": 1,
+            "median": 61.0107,
+            "min": 61.0107,
+            "max": 61.0107,
+            "geomean": 61.0107,
+            "values": [
+              61.0107
+            ]
+          },
+          "kern_baab": {
+            "n": 1,
+            "median": 61.7508,
+            "min": 61.7508,
+            "max": 61.7508,
+            "geomean": 61.7508,
+            "values": [
+              61.7508
+            ]
+          },
+          "request_ms": {
+            "n": 1,
+            "median": 1.0509,
+            "min": 1.0509,
+            "max": 1.0509,
+            "geomean": 1.0509,
+            "values": [
+              1.0509
+            ]
+          },
+          "kernel_ms": {
+            "n": 1,
+            "median": 0.1887,
+            "min": 0.1887,
+            "max": 0.1887,
+            "geomean": 0.1887,
+            "values": [
+              0.1887
+            ]
+          }
+        },
+        "open_spmv_csr": {
+          "vendor": "cusparse",
+          "observations": [
+            {
+              "seed": 101,
+              "shape": [
+                49157,
+                131071,
+                24
+              ],
+              "req_abba": 0.9983,
+              "kern_abba": 2.3015,
+              "req_baab": 1.0922,
+              "kern_baab": 2.4579,
+              "request_ms": 0.9477,
+              "kernel_ms": 0.0429
+            }
+          ],
+          "seeds": [
+            101
+          ],
+          "req_abba": {
+            "n": 1,
+            "median": 0.9983,
+            "min": 0.9983,
+            "max": 0.9983,
+            "geomean": 0.9983,
+            "values": [
+              0.9983
+            ]
+          },
+          "req_baab": {
+            "n": 1,
+            "median": 1.0922,
+            "min": 1.0922,
+            "max": 1.0922,
+            "geomean": 1.0922,
+            "values": [
+              1.0922
+            ]
+          },
+          "kern_abba": {
+            "n": 1,
+            "median": 2.3015,
+            "min": 2.3015,
+            "max": 2.3015,
+            "geomean": 2.3015,
+            "values": [
+              2.3015
+            ]
+          },
+          "kern_baab": {
+            "n": 1,
+            "median": 2.4579,
+            "min": 2.4579,
+            "max": 2.4579,
+            "geomean": 2.4579,
+            "values": [
+              2.4579
+            ]
+          },
+          "request_ms": {
+            "n": 1,
+            "median": 0.9477,
+            "min": 0.9477,
+            "max": 0.9477,
+            "geomean": 0.9477,
+            "values": [
+              0.9477
+            ]
+          },
+          "kernel_ms": {
+            "n": 1,
+            "median": 0.0429,
+            "min": 0.0429,
+            "max": 0.0429,
+            "geomean": 0.0429,
+            "values": [
+              0.0429
+            ]
+          }
+        }
+      }
+    },
+    "sessions": {
+      "a100": {
+        "open_gemm_silu": {
+          "autoopt_evolve": {
+            "seeds": [
+              101
+            ],
+            "observations": [
+              {
+                "seed": 101,
+                "budget": 12,
+                "retained_baseline": false,
+                "model": "opencode_glm",
+                "generations": 3,
+                "req_abba": 1.0749,
+                "kern_abba": 2.9069008832470855,
+                "req_baab": 1.0417,
+                "kern_baab": 2.7417815508858756,
+                "request_ms": 2.288,
+                "kernel_ms": 0.448975,
+                "fresh_inputs_ok": true,
+                "timing_flags": [],
+                "audit_flags_by_stage": {
+                  "slot1/L1/06eb256d3e81eff4": [
+                    "event_timer_differs_from_kernel_activity"
+                  ],
+                  "slot10/L1/a5508837a41ae3b4": [
+                    "event_timer_differs_from_kernel_activity"
+                  ],
+                  "B12/L2/a5508837a41ae3b4": [
+                    "event_timer_differs_from_kernel_activity"
+                  ]
+                },
+                "paired_kernel_status": "ok",
+                "event_kern_abba": 3.7289,
+                "event_kern_baab": 3.5192,
+                "event_kernel_ms": 0.3415,
+                "kernel_status": "paired_activity",
+                "auto_2x2_count": 2
+              }
+            ],
+            "req_abba": {
+              "n": 1,
+              "median": 1.0749,
+              "min": 1.0749,
+              "max": 1.0749,
+              "geomean": 1.0749,
+              "values": [
+                1.0749
+              ]
+            },
+            "req_baab": {
+              "n": 1,
+              "median": 1.0417,
+              "min": 1.0417,
+              "max": 1.0417,
+              "geomean": 1.0417,
+              "values": [
+                1.0417
+              ]
+            },
+            "kern_abba": {
+              "n": 1,
+              "median": 2.9069,
+              "min": 2.9069,
+              "max": 2.9069,
+              "geomean": 2.9069,
+              "values": [
+                2.9069
+              ]
+            },
+            "kern_baab": {
+              "n": 1,
+              "median": 2.7418,
+              "min": 2.7418,
+              "max": 2.7418,
+              "geomean": 2.7418,
+              "values": [
+                2.7418
+              ]
+            },
+            "request_ms": {
+              "n": 1,
+              "median": 2.288,
+              "min": 2.288,
+              "max": 2.288,
+              "geomean": 2.288,
+              "values": [
+                2.288
+              ]
+            },
+            "kernel_ms": {
+              "n": 1,
+              "median": 0.449,
+              "min": 0.449,
+              "max": 0.449,
+              "geomean": 0.449,
+              "values": [
+                0.449
+              ]
+            },
+            "auto_2x2_triggers": 2
+          },
+          "kernel_only": {
+            "seeds": [
+              101
+            ],
+            "observations": [
+              {
+                "seed": 101,
+                "budget": 12,
+                "retained_baseline": false,
+                "model": "opencode_glm",
+                "generations": 3,
+                "req_abba": 1.4845,
+                "kern_abba": 2.723435247878624,
+                "req_baab": 1.4932,
+                "kern_baab": 2.8001184255178124,
+                "request_ms": 1.6946,
+                "kernel_ms": 0.478897,
+                "fresh_inputs_ok": true,
+                "timing_flags": [],
+                "audit_flags_by_stage": {
+                  "slot2/L1/5e85135f4a899117": [
+                    "event_timer_differs_from_kernel_activity"
+                  ],
+                  "slot4/L1/58d8ae7682bedadf": [
+                    "event_timer_differs_from_kernel_activity"
+                  ]
+                },
+                "paired_kernel_status": "ok",
+                "event_kern_abba": 2.8602,
+                "event_kern_baab": 2.6992,
+                "event_kernel_ms": 0.4577,
+                "kernel_status": "paired_activity",
+                "auto_2x2_count": 0
+              }
+            ],
+            "req_abba": {
+              "n": 1,
+              "median": 1.4845,
+              "min": 1.4845,
+              "max": 1.4845,
+              "geomean": 1.4845,
+              "values": [
+                1.4845
+              ]
+            },
+            "req_baab": {
+              "n": 1,
+              "median": 1.4932,
+              "min": 1.4932,
+              "max": 1.4932,
+              "geomean": 1.4932,
+              "values": [
+                1.4932
+              ]
+            },
+            "kern_abba": {
+              "n": 1,
+              "median": 2.7234,
+              "min": 2.7234,
+              "max": 2.7234,
+              "geomean": 2.7234,
+              "values": [
+                2.7234
+              ]
+            },
+            "kern_baab": {
+              "n": 1,
+              "median": 2.8001,
+              "min": 2.8001,
+              "max": 2.8001,
+              "geomean": 2.8001,
+              "values": [
+                2.8001
+              ]
+            },
+            "request_ms": {
+              "n": 1,
+              "median": 1.6946,
+              "min": 1.6946,
+              "max": 1.6946,
+              "geomean": 1.6946,
+              "values": [
+                1.6946
+              ]
+            },
+            "kernel_ms": {
+              "n": 1,
+              "median": 0.4789,
+              "min": 0.4789,
+              "max": 0.4789,
+              "geomean": 0.4789,
+              "values": [
+                0.4789
+              ]
+            },
+            "auto_2x2_triggers": 0
+          },
+          "naive_ai": {
+            "seeds": [
+              101
+            ],
+            "observations": [
+              {
+                "seed": 101,
+                "budget": 12,
+                "retained_baseline": true,
+                "model": "opencode_glm",
+                "generations": 3,
+                "req_abba": 1.0,
+                "kern_abba": 1.0304132473626315,
+                "req_baab": 1.0,
+                "kern_baab": 0.9710116929544552,
+                "request_ms": 2.436573,
+                "kernel_ms": 1.2661915000000001,
+                "fresh_inputs_ok": true,
+                "timing_flags": [],
+                "audit_flags_by_stage": {},
+                "paired_kernel_status": "ok",
+                "event_kern_abba": 1.0,
+                "event_kern_baab": 1.0,
+                "event_kernel_ms": 1.31072,
+                "kernel_status": "paired_activity",
+                "auto_2x2_count": 0
+              }
+            ],
+            "req_abba": {
+              "n": 1,
+              "median": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "geomean": 1.0,
+              "values": [
+                1.0
+              ]
+            },
+            "req_baab": {
+              "n": 1,
+              "median": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "geomean": 1.0,
+              "values": [
+                1.0
+              ]
+            },
+            "kern_abba": {
+              "n": 1,
+              "median": 1.0304,
+              "min": 1.0304,
+              "max": 1.0304,
+              "geomean": 1.0304,
+              "values": [
+                1.0304
+              ]
+            },
+            "kern_baab": {
+              "n": 1,
+              "median": 0.971,
+              "min": 0.971,
+              "max": 0.971,
+              "geomean": 0.971,
+              "values": [
+                0.971
+              ]
+            },
+            "request_ms": {
+              "n": 1,
+              "median": 2.4366,
+              "min": 2.4366,
+              "max": 2.4366,
+              "geomean": 2.4366,
+              "values": [
+                2.4366
+              ]
+            },
+            "kernel_ms": {
+              "n": 1,
+              "median": 1.2662,
+              "min": 1.2662,
+              "max": 1.2662,
+              "geomean": 1.2662,
+              "values": [
+                1.2662
+              ]
+            },
+            "auto_2x2_triggers": 0
+          }
+        },
+        "open_sdpa": {
+          "autoopt_evolve": {
+            "seeds": [
+              101
+            ],
+            "observations": [
+              {
+                "seed": 101,
+                "budget": 12,
+                "retained_baseline": false,
+                "model": "opencode_glm",
+                "generations": 3,
+                "req_abba": 6.4402,
+                "kern_abba": 11.722219916289834,
+                "req_baab": 5.2256,
+                "kern_baab": 10.877663694549875,
+                "request_ms": 1.9354,
+                "kernel_ms": 0.983365,
+                "fresh_inputs_ok": true,
+                "timing_flags": [],
+                "audit_flags_by_stage": {},
+                "paired_kernel_status": "ok",
+                "event_kern_abba": 12.0536,
+                "event_kern_baab": 10.7002,
+                "event_kernel_ms": 0.9537,
+                "kernel_status": "paired_activity",
+                "auto_2x2_count": 1
+              }
+            ],
+            "req_abba": {
+              "n": 1,
+              "median": 6.4402,
+              "min": 6.4402,
+              "max": 6.4402,
+              "geomean": 6.4402,
+              "values": [
+                6.4402
+              ]
+            },
+            "req_baab": {
+              "n": 1,
+              "median": 5.2256,
+              "min": 5.2256,
+              "max": 5.2256,
+              "geomean": 5.2256,
+              "values": [
+                5.2256
+              ]
+            },
+            "kern_abba": {
+              "n": 1,
+              "median": 11.7222,
+              "min": 11.7222,
+              "max": 11.7222,
+              "geomean": 11.7222,
+              "values": [
+                11.7222
+              ]
+            },
+            "kern_baab": {
+              "n": 1,
+              "median": 10.8777,
+              "min": 10.8777,
+              "max": 10.8777,
+              "geomean": 10.8777,
+              "values": [
+                10.8777
+              ]
+            },
+            "request_ms": {
+              "n": 1,
+              "median": 1.9354,
+              "min": 1.9354,
+              "max": 1.9354,
+              "geomean": 1.9354,
+              "values": [
+                1.9354
+              ]
+            },
+            "kernel_ms": {
+              "n": 1,
+              "median": 0.9834,
+              "min": 0.9834,
+              "max": 0.9834,
+              "geomean": 0.9834,
+              "values": [
+                0.9834
+              ]
+            },
+            "auto_2x2_triggers": 1
+          },
+          "kernel_only": {
+            "seeds": [
+              101
+            ],
+            "observations": [
+              {
+                "seed": 101,
+                "budget": 12,
+                "retained_baseline": false,
+                "model": "opencode_glm",
+                "generations": 3,
+                "req_abba": 9.8467,
+                "kern_abba": 29.776183094384344,
+                "req_baab": 8.4397,
+                "kern_baab": 34.119682650548086,
+                "request_ms": 1.2633,
+                "kernel_ms": 0.3827705,
+                "fresh_inputs_ok": true,
+                "timing_flags": [],
+                "audit_flags_by_stage": {},
+                "paired_kernel_status": "ok",
+                "event_kern_abba": 28.6402,
+                "event_kern_baab": 25.1722,
+                "event_kernel_ms": 0.397,
+                "kernel_status": "paired_activity",
+                "auto_2x2_count": 0
+              }
+            ],
+            "req_abba": {
+              "n": 1,
+              "median": 9.8467,
+              "min": 9.8467,
+              "max": 9.8467,
+              "geomean": 9.8467,
+              "values": [
+                9.8467
+              ]
+            },
+            "req_baab": {
+              "n": 1,
+              "median": 8.4397,
+              "min": 8.4397,
+              "max": 8.4397,
+              "geomean": 8.4397,
+              "values": [
+                8.4397
+              ]
+            },
+            "kern_abba": {
+              "n": 1,
+              "median": 29.7762,
+              "min": 29.7762,
+              "max": 29.7762,
+              "geomean": 29.7762,
+              "values": [
+                29.7762
+              ]
+            },
+            "kern_baab": {
+              "n": 1,
+              "median": 34.1197,
+              "min": 34.1197,
+              "max": 34.1197,
+              "geomean": 34.1197,
+              "values": [
+                34.1197
+              ]
+            },
+            "request_ms": {
+              "n": 1,
+              "median": 1.2633,
+              "min": 1.2633,
+              "max": 1.2633,
+              "geomean": 1.2633,
+              "values": [
+                1.2633
+              ]
+            },
+            "kernel_ms": {
+              "n": 1,
+              "median": 0.3828,
+              "min": 0.3828,
+              "max": 0.3828,
+              "geomean": 0.3828,
+              "values": [
+                0.3828
+              ]
+            },
+            "auto_2x2_triggers": 0
+          },
+          "naive_ai": {
+            "seeds": [
+              101
+            ],
+            "observations": [
+              {
+                "seed": 101,
+                "budget": 12,
+                "retained_baseline": false,
+                "model": "opencode_glm",
+                "generations": 3,
+                "req_abba": 4.5306,
+                "kern_abba": 12.193000592907559,
+                "req_baab": 4.9136,
+                "kern_baab": 12.926839262797273,
+                "request_ms": 2.1736,
+                "kernel_ms": 0.9323954999999999,
+                "fresh_inputs_ok": true,
+                "timing_flags": [],
+                "audit_flags_by_stage": {},
+                "paired_kernel_status": "ok",
+                "event_kern_abba": 9.2496,
+                "event_kern_baab": 9.4923,
+                "event_kernel_ms": 0.9418,
+                "kernel_status": "paired_activity",
+                "auto_2x2_count": 0
+              }
+            ],
+            "req_abba": {
+              "n": 1,
+              "median": 4.5306,
+              "min": 4.5306,
+              "max": 4.5306,
+              "geomean": 4.5306,
+              "values": [
+                4.5306
+              ]
+            },
+            "req_baab": {
+              "n": 1,
+              "median": 4.9136,
+              "min": 4.9136,
+              "max": 4.9136,
+              "geomean": 4.9136,
+              "values": [
+                4.9136
+              ]
+            },
+            "kern_abba": {
+              "n": 1,
+              "median": 12.193,
+              "min": 12.193,
+              "max": 12.193,
+              "geomean": 12.193,
+              "values": [
+                12.193
+              ]
+            },
+            "kern_baab": {
+              "n": 1,
+              "median": 12.9268,
+              "min": 12.9268,
+              "max": 12.9268,
+              "geomean": 12.9268,
+              "values": [
+                12.9268
+              ]
+            },
+            "request_ms": {
+              "n": 1,
+              "median": 2.1736,
+              "min": 2.1736,
+              "max": 2.1736,
+              "geomean": 2.1736,
+              "values": [
+                2.1736
+              ]
+            },
+            "kernel_ms": {
+              "n": 1,
+              "median": 0.9324,
+              "min": 0.9324,
+              "max": 0.9324,
+              "geomean": 0.9324,
+              "values": [
+                0.9324
+              ]
+            },
+            "auto_2x2_triggers": 0
+          }
+        },
+        "open_spmv_csr": {
+          "autoopt_evolve": {
+            "seeds": [
+              101
+            ],
+            "observations": [
+              {
+                "seed": 101,
+                "budget": 12,
+                "retained_baseline": true,
+                "model": "opencode_glm",
+                "generations": 3,
+                "req_abba": 1.0,
+                "kern_abba": 0.9671348044173065,
+                "req_baab": 1.0,
+                "kern_baab": 0.9383477255926729,
+                "request_ms": 0.952113,
+                "kernel_ms": 0.089425,
+                "fresh_inputs_ok": true,
+                "timing_flags": [],
+                "audit_flags_by_stage": {},
+                "paired_kernel_status": "ok",
+                "event_kern_abba": 1.0,
+                "event_kern_baab": 1.0,
+                "event_kernel_ms": 0.098208,
+                "kernel_status": "paired_activity",
+                "auto_2x2_count": 0
+              }
+            ],
+            "req_abba": {
+              "n": 1,
+              "median": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "geomean": 1.0,
+              "values": [
+                1.0
+              ]
+            },
+            "req_baab": {
+              "n": 1,
+              "median": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "geomean": 1.0,
+              "values": [
+                1.0
+              ]
+            },
+            "kern_abba": {
+              "n": 1,
+              "median": 0.9671,
+              "min": 0.9671,
+              "max": 0.9671,
+              "geomean": 0.9671,
+              "values": [
+                0.9671
+              ]
+            },
+            "kern_baab": {
+              "n": 1,
+              "median": 0.9383,
+              "min": 0.9383,
+              "max": 0.9383,
+              "geomean": 0.9383,
+              "values": [
+                0.9383
+              ]
+            },
+            "request_ms": {
+              "n": 1,
+              "median": 0.9521,
+              "min": 0.9521,
+              "max": 0.9521,
+              "geomean": 0.9521,
+              "values": [
+                0.9521
+              ]
+            },
+            "kernel_ms": {
+              "n": 1,
+              "median": 0.0894,
+              "min": 0.0894,
+              "max": 0.0894,
+              "geomean": 0.0894,
+              "values": [
+                0.0894
+              ]
+            },
+            "auto_2x2_triggers": 0
+          },
+          "kernel_only": {
+            "seeds": [
+              101
+            ],
+            "observations": [
+              {
+                "seed": 101,
+                "budget": 12,
+                "retained_baseline": false,
+                "model": "opencode_glm",
+                "generations": 3,
+                "req_abba": 1.0012,
+                "kern_abba": 2.974365416539115,
+                "req_baab": 1.1157,
+                "kern_baab": 2.6261895139459837,
+                "request_ms": 0.9346,
+                "kernel_ms": 0.0300005,
+                "fresh_inputs_ok": true,
+                "timing_flags": [
+                  "event_timer_differs_from_kernel_activity"
+                ],
+                "audit_flags_by_stage": {
+                  "slot3/L1/a49034a8a4424e9f": [
+                    "event_timer_differs_from_kernel_activity"
+                  ],
+                  "slot6/L1/54a6e85512360d93": [
+                    "event_timer_differs_from_kernel_activity"
+                  ],
+                  "B4/L2/a49034a8a4424e9f": [
+                    "event_timer_differs_from_kernel_activity"
+                  ],
+                  "B4/L3/a49034a8a4424e9f": [
+                    "event_timer_differs_from_kernel_activity"
+                  ],
+                  "B8/L2/54a6e85512360d93": [
+                    "event_timer_differs_from_kernel_activity"
+                  ],
+                  "B12/L2/54a6e85512360d93": [
+                    "event_timer_differs_from_kernel_activity"
+                  ],
+                  "B8/L3/54a6e85512360d93": [
+                    "event_timer_differs_from_kernel_activity"
+                  ],
+                  "B12/L3/54a6e85512360d93": [
+                    "event_timer_differs_from_kernel_activity"
+                  ]
+                },
+                "paired_kernel_status": "ok",
+                "event_kern_abba": 2.5806,
+                "event_kern_baab": 2.5489,
+                "event_kernel_ms": 0.0381,
+                "kernel_status": "paired_activity",
+                "auto_2x2_count": 0
+              }
+            ],
+            "req_abba": {
+              "n": 1,
+              "median": 1.0012,
+              "min": 1.0012,
+              "max": 1.0012,
+              "geomean": 1.0012,
+              "values": [
+                1.0012
+              ]
+            },
+            "req_baab": {
+              "n": 1,
+              "median": 1.1157,
+              "min": 1.1157,
+              "max": 1.1157,
+              "geomean": 1.1157,
+              "values": [
+                1.1157
+              ]
+            },
+            "kern_abba": {
+              "n": 1,
+              "median": 2.9744,
+              "min": 2.9744,
+              "max": 2.9744,
+              "geomean": 2.9744,
+              "values": [
+                2.9744
+              ]
+            },
+            "kern_baab": {
+              "n": 1,
+              "median": 2.6262,
+              "min": 2.6262,
+              "max": 2.6262,
+              "geomean": 2.6262,
+              "values": [
+                2.6262
+              ]
+            },
+            "request_ms": {
+              "n": 1,
+              "median": 0.9346,
+              "min": 0.9346,
+              "max": 0.9346,
+              "geomean": 0.9346,
+              "values": [
+                0.9346
+              ]
+            },
+            "kernel_ms": {
+              "n": 1,
+              "median": 0.03,
+              "min": 0.03,
+              "max": 0.03,
+              "geomean": 0.03,
+              "values": [
+                0.03
+              ]
+            },
+            "auto_2x2_triggers": 0
+          },
+          "naive_ai": {
+            "seeds": [
+              101
+            ],
+            "observations": [
+              {
+                "seed": 101,
+                "budget": 12,
+                "retained_baseline": false,
+                "model": "opencode_glm",
+                "generations": 3,
+                "req_abba": 0.9928,
+                "kern_abba": 1.011569472912269,
+                "req_baab": 0.9792,
+                "kern_baab": 1.0336695749536764,
+                "request_ms": 0.9462,
+                "kernel_ms": 0.088545,
+                "fresh_inputs_ok": true,
+                "timing_flags": [],
+                "audit_flags_by_stage": {},
+                "paired_kernel_status": "ok",
+                "event_kern_abba": 1.0358,
+                "event_kern_baab": 1.0021,
+                "event_kernel_ms": 0.0953,
+                "kernel_status": "paired_activity",
+                "auto_2x2_count": 0
+              }
+            ],
+            "req_abba": {
+              "n": 1,
+              "median": 0.9928,
+              "min": 0.9928,
+              "max": 0.9928,
+              "geomean": 0.9928,
+              "values": [
+                0.9928
+              ]
+            },
+            "req_baab": {
+              "n": 1,
+              "median": 0.9792,
+              "min": 0.9792,
+              "max": 0.9792,
+              "geomean": 0.9792,
+              "values": [
+                0.9792
+              ]
+            },
+            "kern_abba": {
+              "n": 1,
+              "median": 1.0116,
+              "min": 1.0116,
+              "max": 1.0116,
+              "geomean": 1.0116,
+              "values": [
+                1.0116
+              ]
+            },
+            "kern_baab": {
+              "n": 1,
+              "median": 1.0337,
+              "min": 1.0337,
+              "max": 1.0337,
+              "geomean": 1.0337,
+              "values": [
+                1.0337
+              ]
+            },
+            "request_ms": {
+              "n": 1,
+              "median": 0.9462,
+              "min": 0.9462,
+              "max": 0.9462,
+              "geomean": 0.9462,
+              "values": [
+                0.9462
+              ]
+            },
+            "kernel_ms": {
+              "n": 1,
+              "median": 0.0885,
+              "min": 0.0885,
+              "max": 0.0885,
+              "geomean": 0.0885,
+              "values": [
+                0.0885
+              ]
+            },
+            "auto_2x2_triggers": 0
+          }
+        }
+      }
+    },
+    "excluded_attempts": [
+      {
+        "host": "a100",
+        "workload": "open_gemm_silu",
+        "method": "naive_ai",
+        "seed": 101,
+        "exclusion": "provider timeout consumed an unmeasured proposal slot; pre-fix run"
+      }
+    ],
+    "audit": {
+      "accepted": [
+        "a100-open_gemm_silu-autoopt_evolve-opencode_glm-s101",
+        "a100-open_gemm_silu-kernel_only-opencode_glm-s101",
+        "a100-open_gemm_silu-naive_ai-opencode_glm-s101",
+        "a100-open_sdpa-autoopt_evolve-opencode_glm-s101",
+        "a100-open_sdpa-kernel_only-opencode_glm-s101",
+        "a100-open_sdpa-naive_ai-opencode_glm-s101",
+        "a100-open_spmv_csr-autoopt_evolve-opencode_glm-s101",
+        "a100-open_spmv_csr-kernel_only-opencode_glm-s101",
+        "a100-open_spmv_csr-naive_ai-opencode_glm-s101"
+      ],
+      "pending": {},
+      "failed": {}
+    }
   }
 }

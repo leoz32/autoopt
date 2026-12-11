@@ -197,6 +197,97 @@ def scan_tree(data, oid_bytes):
         offset = end + 1 + oid_bytes
 
 
+def verify_v10():
+    directory = ROOT / "autoopt/runs/paper-v10-self-evolving"
+    summary = json.loads((directory / "v10_summary.json").read_bytes())
+    with lzma.open(directory / "v10_sessions.json.xz", "rt", encoding="utf-8") as stream:
+        raw = json.load(stream)
+    if any("counters" in t for s in raw["cyclesim_sessions"] for t in s["trials"]):
+        raise ValueError("Unexpected raw CycleSim counters")
+    if summary["pa2_gpu"]["session_count"] != len(raw["pa2_gpu_sessions"]):
+        raise ValueError("Routing session count differs between archive and summary")
+    routing = {}
+    for session in raw["pa2_gpu_sessions"]:
+        for method, result in session["methods"].items():
+            key = (session["host"], method, session["model"], session["seed"])
+            if key in routing or result["exact_match"] is not True:
+                raise ValueError("Duplicate or incorrect held-out routing measurement")
+            routing[key] = (result["l3_speedup_vs_cpu"], result["l3_speedup_vs_serial_gpu"])
+    for host, methods in summary["pa2_gpu"]["by_host"].items():
+        for method, group in methods.items():
+            if "observations" in group:
+                for row in group["observations"]:
+                    key = (host, method, row["model"], row["seed"])
+                    measured = (row["l3_speedup_vs_cpu"], row["l3_speedup_vs_serial_gpu"])
+                    if measured != routing[key] or not row["exact_match"]:
+                        raise ValueError("Held-out routing speedup differs from the archived session")
+
+    groups = summary["open_cuda"]
+    sessions = raw.get("open_cuda_sessions", [])
+    expected = sorted((host, task, method, seed) for host, tasks in groups["sessions"].items()
+                      for task, methods in tasks.items() for method, group in methods.items()
+                      for seed in group["seeds"])
+    if expected != sorted((s["host"], s["workload"], s["method"], s["seed"]) for s in sessions):
+        raise ValueError("Open CUDA session coverage differs between archive and summary")
+    audit = groups.get("audit", {})
+    if raw.get("open_cuda_audit", {}) != audit:
+        raise ValueError("Open CUDA audit decisions differ between archive and summary")
+    accepted = set(audit.get("accepted", []))
+    if accepted != {s["tag"] for s in sessions if s["host"] == "a100"} or (
+        accepted & (set(audit.get("failed", {})) | set(audit.get("pending", {})))
+    ):
+        raise ValueError("Open CUDA archive includes unverified A100 results")
+    verified = {
+        (session, role, r["workload"], r["seed"], r["cid"], r["level"])
+        for doc in raw.get("open_cuda_audits", {}).values() for r in doc["rows"]
+        if r.get("fresh_inputs_ok") is True for session, role in r["roles"]
+    }
+    pairs = {
+        (tag, pair["workload"], pair["seed"], pair["checkpoint"], pair["candidate_cid"]): pair
+        for doc in raw.get("open_cuda_audits", {}).values() for pair in doc.get("paired_kernel", [])
+        for tag in pair["sessions"] if pair["status"] == "ok" and pair["level"] == "L3"
+    }
+    paired_count = 0
+    for s in sessions:
+        if s["tag"] not in accepted:
+            continue
+        stages = [(name, cp["cid"], level) for name, cp in s["checkpoints"].items() for level in ("L2", "L3")]
+        stages.extend((f"slot{t['slot']}", t["cid"], "L1") for t in s["trials"] if t.get("promoted_champion"))
+        for role, cid, level in stages:
+            if (s["tag"], role, s["workload"], s["seed"], cid, level) not in verified:
+                raise ValueError(f"Missing independent replay of {s['tag']}/{role}/{level}")
+        final = f"B{s['total_slots']}"
+        pair = pairs[s["tag"], s["workload"], s["seed"], final, s["checkpoints"][final]["cid"]]
+        baseline = (s["tag"], "baseline", s["workload"], s["seed"], pair["baseline_cid"], "L3")
+        if baseline not in verified:
+            raise ValueError("Kernel comparison uses an unverified baseline")
+        group = groups["sessions"][s["host"]][s["workload"]][s["method"]]
+        observation, = [o for o in group["observations"] if (o["seed"], o["model"]) == (s["seed"], s["model"])]
+        if (observation["kernel_status"] != "paired_activity" or
+            observation["kernel_ms"] != pair["ABBA"]["cand_kern_ms"]):
+            raise ValueError("Kernel latency differs from the independent activity measurement")
+        for order in ("ABBA", "BAAB"):
+            block = pair[order]
+            if (observation["kern_" + order.lower()] != block["kern_speedup"] or
+                [r["role"] for r in block["records"]] != list(order)):
+                raise ValueError("Kernel speedup or arm order differs from the independent measurement")
+            for arm in block["records"]:
+                if len(arm["samples"]) != pair["reps_per_arm"] or any(
+                    not r["fresh_inputs_ok"] or r["kernel_count"] < 1 or not r["activity_ms"] > 0
+                    for r in arm["samples"]
+                ):
+                    raise ValueError("Incomplete kernel activity samples")
+        paired_count += 1
+    for key in ("matched_opentuner", "matched_vendors"):
+        controls = sorted((host, task, seed) for host, tasks in groups.get(key, {}).items()
+                          for task, group in tasks.items() for seed in group["seeds"])
+        actual = raw.get("open_cuda_" + key, [])
+        if controls != sorted((s["host"], s["workload"], s["seed"]) for s in actual):
+            raise ValueError(f"Missing {key} records")
+    return {"open_cuda_sessions": len(sessions), "a100_audited": len(accepted), "paired_kernel": paired_count,
+            "pa2_gpu_sessions": len(raw["pa2_gpu_sessions"])}
+
+
 def verify_current_records():
     from pack_studies_v6 import verify
 
@@ -371,8 +462,8 @@ def inspect():
         ):
             raise ValueError("Missing Studio capture")
     figures = ROOT / "docs/figures"
-    if {p.name for p in figures.glob("*.svg")} != {f"f{i}.svg" for i in range(1, 10)}:
-        raise ValueError("Expected nine generated SVG figures")
+    if {p.name for p in figures.glob("*.svg")} != {f"f{i}.svg" for i in range(1, 11)}:
+        raise ValueError("Expected ten generated SVG figures")
     if total >= 30_000_000:
         raise ValueError(f"Release payload is {total:,} bytes (limit 30 MB)")
     return dict(
@@ -381,6 +472,7 @@ def inspect():
         largest_file_bytes=largest,
         expanded_records_checked=expanded,
         verified_study_manifests=verify_current_records(),
+        verified_v10_records=verify_v10(),
         verified_platform_records=verify_platforms(),
         credential_matches=0,
         cjk_matches=0,

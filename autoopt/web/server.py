@@ -339,7 +339,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.json(200,{"csrf":self.server.token,"tasks":TASKS,"task_aliases":DISPLAY_NAMES,"policies":POLICIES,"task_inputs":{t:availability(t) for t in TASKS}})
             if url.path.startswith("/api/"):
                 return self.json(200,endpoints(method,url.path,parse_qs(url.query),data))
-            match=re.fullmatch(r"/figures/f([1-9])\.svg",url.path)
+            match=re.fullmatch(r"/figures/f([1-9]|10)\.svg",url.path)
             if method=="GET" and match:
                 file=platforms.figure(int(match[1]))
                 if not file.is_file() or file.is_symlink():return self.json(404,{"error":"figure unavailable"})

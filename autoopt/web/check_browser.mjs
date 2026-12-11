@@ -115,7 +115,7 @@ async function checkPlatforms(){
   await click('#v7-reset');
   await click('.v7-paper summary');
   await wait("Array.from(document.querySelectorAll('.v7-paper img')).every(img=>img.complete&&img.naturalWidth>0)");
-  assert.equal(await evaluate("document.querySelectorAll('.v7-paper img').length"),9);
+  assert.equal(await evaluate("document.querySelectorAll('.v7-paper img').length"),10);
   await click('.v7-paper summary');
   await set('#v7-platform','ampere-rtx3090');await set('#v7-task','cuda_flash_attention');
   await set('#v7-policy','compile_only');await wait(find('.v7-item'));
