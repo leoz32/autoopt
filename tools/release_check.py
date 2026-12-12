@@ -284,7 +284,9 @@ def verify_v10():
         actual = raw.get("open_cuda_" + key, [])
         if controls != sorted((s["host"], s["workload"], s["seed"]) for s in actual):
             raise ValueError(f"Missing {key} records")
-    return {"open_cuda_sessions": len(sessions), "a100_audited": len(accepted), "paired_kernel": paired_count,
+    from verify_matched import verify_matched
+    matched = verify_matched(summary, raw)
+    return {"matched_a100": matched, "open_cuda_sessions": len(sessions), "a100_audited": len(accepted), "paired_kernel": paired_count,
             "pa2_gpu_sessions": len(raw["pa2_gpu_sessions"])}
 
 

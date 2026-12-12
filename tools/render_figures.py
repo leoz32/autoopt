@@ -927,6 +927,171 @@ def open_cuda_and_routing(v10):
     fig.save(10)
 
 
+def matched_a100(v10):
+    study = v10["matched_a100"]
+    workloads = {
+        "open_gemm_silu": "GEMM + SiLU",
+        "open_spmv_csr": "CSR SpMV",
+        "open_sdpa": "SDPA",
+    }
+    selections = {
+        "naive_ai": "Naive AI",
+        "kernel_only": "Kernel-Only",
+        "fixed": "Fixed axes",
+        "gated": "Prior gated",
+        "opentuner": "OpenTuner",
+        "vendor": "Library",
+        "transfer_evolve": "V11 controller",
+        "cooperative_evolve": "V12 cooperative",
+    }
+    routers = {
+        "naive_ai": "Naive AI",
+        "kernel_only": "Kernel-Only",
+        "autoopt_evolve_fixed": "Fixed axes",
+        "autoopt_evolve": "Prior gated",
+        "transfer_evolve": "V11 controller",
+        "serial_gpu": "Serial GPU",
+    }
+    seeds = ("101", "202", "303")
+    orders = ("ABBA", "BAAB")
+    fig = Figure(
+        1192,
+        "CUDA requests and routing on NVIDIA A100",
+        "Warm, synchronized requests use fixed buffers. Separate correctness checks change the input values.",
+    )
+
+    def band(y, title, subtitle):
+        fig.path(f"M36 {y - 23}H1164")
+        fig.text(36, y + 4, title, 23, INK, True)
+        fig.text(36, y + 35, subtitle, 16, MUTED)
+
+    def group(x, y, width, title, fill, color):
+        fig.box(x, y - 16, width, 32, fill, 5)
+        fig.text(x + width / 2, y, title, 17, color, True, "middle")
+
+    def background(y, row):
+        if row % 2 == 0:
+            fig.box(36, y - 15, 1128, 30, PALE, 2)
+
+    band(
+        122,
+        "CUDA request speedup",
+        "Each cell gives ABBA / BAAB. GM is the geometric mean over the three workloads.",
+    )
+    # Four equal-width metric columns per shape set. Headers and values share centers.
+    centers = (268, 383, 498, 613, 762, 877, 992, 1107)
+    group(212, 195, 458, "Published shapes  ·  primary ABBA", SKY, BLUE)
+    group(705, 195, 459, "New shapes and input seed  ·  descriptive", MINT, TEAL)
+    fig.text(44, 235, "Frozen selection", 16, MUTED, True)
+    fig.row(
+        235,
+        zip(centers, (*workloads.values(), "GM", *workloads.values(), "GM")),
+        15,
+        MUTED,
+        True,
+    )
+    for i, (method, label) in enumerate(selections.items()):
+        y = 269 + 33 * i
+        background(y, i)
+        fig.text(44, y, label, 17, INK, True)
+        for k, split in enumerate(("replay", "transfer")):
+            run = study["cuda"][split][method]
+            pairs = [
+                [run["tasks"][wl][order]["req_speedup"] for order in orders]
+                for wl in workloads
+            ]
+            pairs.append([run["gm"][order] for order in orders])
+            for j, (forward, reverse) in enumerate(pairs):
+                color = (BLUE if split == "replay" else TEAL) if j == 3 else INK
+                fig.text(
+                    centers[4 * k + j],
+                    y,
+                    f"{forward:.2f} / {reverse:.2f}",
+                    15,
+                    color,
+                    j == 3,
+                    "middle",
+                )
+    fig.text(
+        36,
+        540,
+        "Ratios are reference / candidate. All inputs and outputs are copied on each request; first-time registration is outside the warm clock.",
+        15,
+        MUTED,
+    )
+    fig.text(
+        36,
+        567,
+        "V11 and V12 are separate searches. V12 uses cooperative templates and model edits. Timing differences between identical sources are noise.",
+        15,
+        MUTED,
+    )
+
+    band(
+        616,
+        "Routing  ·  speedup over CPU Dijkstra",
+        "Both orders use the same routing files. Each pair gives canonical / permuted order; the three seeds index searches.",
+    )
+    route_x = (350, 580, 810, 1040)
+    fig.text(44, 695, "Frozen selection", 16, MUTED, True)
+    fig.row(
+        695,
+        zip(route_x, ("Seed 101", "Seed 202", "Seed 303", "Three-seed GM")),
+        16,
+        MUTED,
+        True,
+    )
+    for i, (method, label) in enumerate(routers.items()):
+        y = 729 + 31 * i
+        background(y, i)
+        fig.text(44, y, label, 17, INK, True)
+        runs = [study["routing"][order][method] for order in ("canonical", "permuted")]
+        for j, seed in enumerate(seeds):
+            measured = [run["seeds"][seed] for run in runs]
+            if not all(row["exact_match"] is True for row in measured):
+                raise ValueError("Routing path verification failed")
+            values = " / ".join(f"{row['speedup_vs_cpu']:.2f}" for row in measured)
+            fig.text(route_x[j], y, values, 16, INK, False, "middle")
+        values = " / ".join(f"{run['gm']:.2f}" for run in runs)
+        fig.text(route_x[3], y, values, 16, TEAL, True, "middle")
+    fig.text(
+        36,
+        923,
+        "All 59 queries in 12 files matched CPU status, length and ordered arc IDs. V12 reuses the V11 routing observations.",
+        15,
+        MUTED,
+    )
+
+    band(
+        975,
+        "Common host registration  ·  new-shape request latency (ms)",
+        "Each cell gives V11 / V12 runs. V12 is a post hoc diagnostic. All kernels use the same transfer policy within a run.",
+    )
+    host_x = (370, 590, 810, 1040)
+    fig.text(44, 1052, "Workload", 16, MUTED, True)
+    fig.row(
+        1052,
+        zip(host_x, ("Baseline", "V11 / V12 kernel", "OpenTuner", "Library")),
+        16,
+        MUTED,
+        True,
+    )
+    for i, (workload, label) in enumerate(workloads.items()):
+        y = 1086 + i * 32
+        background(y, i)
+        fig.text(44, y, label, 17, INK, True)
+        pairs = []
+        for role in ("baseline", "transfer_evolve", "opentuner", "vendor"):
+            v11 = study["common_registration"][workload]["means"][role]["request_ms"]
+            new_role = "cooperative_evolve" if role == "transfer_evolve" else role
+            v12 = study["cooperative_diagnostic"]["common_registration"][workload][
+                "means"
+            ][new_role]["request_ms"]
+            pairs.append(f"{v11:.3f} / {v12:.3f}")
+        fig.row(y, zip(host_x, pairs), 16, INK)
+    fig.save(10)
+
+
 def main():
     OUTPUT.mkdir(parents=True, exist_ok=True)
     sim = read(STUDY / "sim/summary.json")
@@ -942,7 +1107,7 @@ def main():
     interactions(sim)
     boundaries(eda, v10)
     operations(sim)
-    open_cuda_and_routing(v10)
+    matched_a100(v10)
 
 
 if __name__ == "__main__":

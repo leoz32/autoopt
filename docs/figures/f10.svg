@@ -1,165 +1,170 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1194" viewBox="0 0 1200 1194" role="img" aria-labelledby="title description">
-<title id="title">Open CUDA C++ and detailed routing on Ampere (sm_80)</title>
-<desc id="description">Request and kernel speedups use the open program&#x27;s own baseline. Values are medians across the listed seeds.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1192" viewBox="0 0 1200 1192" role="img" aria-labelledby="title description">
+<title id="title">CUDA requests and routing on NVIDIA A100</title>
+<desc id="description">Warm, synchronized requests use fixed buffers. Separate correctness checks change the input values.</desc>
 <style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}</style>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#496071"/></marker></defs>
-<rect x="0" y="0" width="1200" height="1194" rx="0" fill="#ffffff"/>
-<text x="36" y="43" dy="0.34em" font-size="29" font-weight="700" text-anchor="start" fill="#132e40">Open CUDA C++ and detailed routing on Ampere (sm_80)</text>
-<text x="36" y="78" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#496071">Request and kernel speedups use the open program&#x27;s own baseline. Values are medians across the listed seeds.</text>
-<text x="36" y="123" dy="0.34em" font-size="21" font-weight="700" text-anchor="start" fill="#132e40">Matched L3 timings · speedup over the frozen baseline and measured candidate latency</text>
-<text x="36" y="158" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">Workload</text>
-<text x="206" y="158" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">Method</text>
-<text x="406" y="158" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">Seeds</text>
-<text x="558" y="158" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">Req. ABBA</text>
-<text x="701" y="158" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">Req. BAAB</text>
-<text x="838" y="158" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">Kernel ABBA</text>
-<text x="1000" y="158" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">Req. / kernel (ms)</text>
-<text x="36" y="190" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">GEMM + SiLU</text>
-<text x="206" y="190" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Naive AI *</text>
-<text x="406" y="190" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#132e40">101</text>
-<text x="558" y="190" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">1.000×</text>
-<text x="701" y="190" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">1.000×</text>
-<text x="838" y="190" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">1.030×</text>
-<text x="1000" y="190" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">2.437 / 1.266</text>
-<text x="36" y="221" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">GEMM + SiLU</text>
-<text x="206" y="221" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Kernel-Only</text>
-<text x="406" y="221" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#132e40">101</text>
-<text x="558" y="221" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">1.484×</text>
-<text x="701" y="221" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">1.493×</text>
-<text x="838" y="221" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">2.723×</text>
-<text x="1000" y="221" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">1.695 / 0.479</text>
-<text x="36" y="252" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">GEMM + SiLU</text>
-<text x="206" y="252" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">AutoOpt-Evolve</text>
-<text x="406" y="252" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#132e40">101</text>
-<text x="558" y="252" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">1.075×</text>
-<text x="701" y="252" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">1.042×</text>
-<text x="838" y="252" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">2.907×</text>
-<text x="1000" y="252" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">2.288 / 0.449</text>
-<text x="36" y="283" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">GEMM + SiLU</text>
-<text x="206" y="283" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">OpenTuner</text>
-<text x="406" y="283" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#132e40">101</text>
-<text x="558" y="283" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">1.274×</text>
-<text x="701" y="283" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">1.301×</text>
-<text x="838" y="283" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">1.481×</text>
-<text x="1000" y="283" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">1.929 / 0.884</text>
-<text x="36" y="314" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">GEMM + SiLU</text>
-<text x="206" y="314" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">cuBLAS</text>
-<text x="406" y="314" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#132e40">101</text>
-<text x="558" y="314" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">1.627×</text>
-<text x="701" y="314" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">1.602×</text>
-<text x="838" y="314" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">4.931×</text>
-<text x="1000" y="314" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">1.529 / 0.266</text>
-<text x="36" y="345" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">CSR SpMV</text>
-<text x="206" y="345" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Naive AI</text>
-<text x="406" y="345" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#132e40">101</text>
-<text x="558" y="345" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#ab4b0b">0.993×</text>
-<text x="701" y="345" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#ab4b0b">0.979×</text>
-<text x="838" y="345" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">1.012×</text>
-<text x="1000" y="345" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">0.946 / 0.088</text>
-<text x="36" y="376" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">CSR SpMV</text>
-<text x="206" y="376" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Kernel-Only</text>
-<text x="406" y="376" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#132e40">101</text>
-<text x="558" y="376" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">1.001×</text>
-<text x="701" y="376" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">1.116×</text>
-<text x="838" y="376" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">2.974×</text>
-<text x="1000" y="376" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">0.935 / 0.030</text>
-<text x="36" y="407" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">CSR SpMV</text>
-<text x="206" y="407" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">AutoOpt-Evolve *</text>
-<text x="406" y="407" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#132e40">101</text>
-<text x="558" y="407" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">1.000×</text>
-<text x="701" y="407" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">1.000×</text>
-<text x="838" y="407" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#ab4b0b">0.967×</text>
-<text x="1000" y="407" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">0.952 / 0.089</text>
-<text x="36" y="438" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">CSR SpMV</text>
-<text x="206" y="438" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">OpenTuner</text>
-<text x="406" y="438" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#132e40">101</text>
-<text x="558" y="438" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">1.108×</text>
-<text x="701" y="438" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">1.230×</text>
-<text x="838" y="438" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">1.922×</text>
-<text x="1000" y="438" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">0.845 / 0.051</text>
-<text x="36" y="469" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">CSR SpMV</text>
-<text x="206" y="469" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">cuSPARSE</text>
-<text x="406" y="469" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#132e40">101</text>
-<text x="558" y="469" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#ab4b0b">0.998×</text>
-<text x="701" y="469" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">1.092×</text>
-<text x="838" y="469" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">2.301×</text>
-<text x="1000" y="469" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">0.948 / 0.043</text>
-<text x="36" y="500" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">SDPA</text>
-<text x="206" y="500" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Naive AI</text>
-<text x="406" y="500" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#132e40">101</text>
-<text x="558" y="500" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">4.531×</text>
-<text x="701" y="500" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">4.914×</text>
-<text x="838" y="500" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">12.193×</text>
-<text x="1000" y="500" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">2.174 / 0.932</text>
-<text x="36" y="531" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">SDPA</text>
-<text x="206" y="531" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">Kernel-Only</text>
-<text x="406" y="531" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#132e40">101</text>
-<text x="558" y="531" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">9.847×</text>
-<text x="701" y="531" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">8.440×</text>
-<text x="838" y="531" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">29.776×</text>
-<text x="1000" y="531" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">1.263 / 0.383</text>
-<text x="36" y="562" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">SDPA</text>
-<text x="206" y="562" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">AutoOpt-Evolve</text>
-<text x="406" y="562" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#132e40">101</text>
-<text x="558" y="562" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">6.440×</text>
-<text x="701" y="562" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">5.226×</text>
-<text x="838" y="562" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">11.722×</text>
-<text x="1000" y="562" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">1.935 / 0.983</text>
-<text x="36" y="593" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">SDPA</text>
-<text x="206" y="593" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">OpenTuner</text>
-<text x="406" y="593" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#132e40">101</text>
-<text x="558" y="593" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">6.492×</text>
-<text x="701" y="593" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">6.389×</text>
-<text x="838" y="593" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">9.548×</text>
-<text x="1000" y="593" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">1.892 / 1.185</text>
-<text x="36" y="624" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">SDPA</text>
-<text x="206" y="624" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">cuBLAS + softmax</text>
-<text x="406" y="624" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#132e40">101</text>
-<text x="558" y="624" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">11.686×</text>
-<text x="701" y="624" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">12.152×</text>
-<text x="838" y="624" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#007562">61.011×</text>
-<text x="1000" y="624" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">1.051 / 0.189</text>
-<text x="36" y="665" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">Kernel times use paired CUPTI activity for model edits and CUDA events for controls. Request times exclude profiling.</text>
-<text x="36" y="691" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">* A retained reference has unit request speedup. Its standalone request latency and independently measured kernel time are shown.</text>
-<path d="M36 719H1164" fill="none" stroke="#d3dfe5" stroke-width="1.5"/>
-<text x="36" y="744" dy="0.34em" font-size="21" font-weight="700" text-anchor="start" fill="#132e40">Standalone vendor runs at the open workloads&#x27; L3 shapes (ms)</text>
-<text x="36" y="779" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">Library and operation</text>
-<text x="505" y="779" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">Pageable request</text>
-<text x="710" y="779" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">Pageable kernel</text>
-<text x="900" y="779" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">Pinned request</text>
-<text x="1060" y="779" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">Pinned kernel</text>
-<text x="36" y="813" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">cuBLAS GEMM + bias + SiLU</text>
-<text x="505" y="813" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">1.272</text>
-<text x="710" y="813" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">0.254</text>
-<text x="900" y="813" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">0.993</text>
-<text x="1060" y="813" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">0.244</text>
-<text x="36" y="842" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">cuSPARSE SpMV</text>
-<text x="505" y="842" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">0.730</text>
-<text x="710" y="842" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">0.038</text>
-<text x="900" y="842" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">0.626</text>
-<text x="1060" y="842" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">0.042</text>
-<text x="36" y="885" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">The standalone driver times pageable and pinned host buffers for GEMM and SpMV.</text>
-<path d="M36 917H1164" fill="none" stroke="#d3dfe5" stroke-width="1.5"/>
-<text x="36" y="942" dy="0.34em" font-size="21" font-weight="700" text-anchor="start" fill="#132e40">Detailed routing on 12 held-out tiles</text>
-<text x="36" y="976" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">Each pair gives speedup over CPU Dijkstra / serial GPU.</text>
-<text x="36" y="1012" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">Seed / model</text>
-<text x="282" y="1012" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">Packed batch limits</text>
-<text x="562" y="1012" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">Naive AI</text>
-<text x="756" y="1012" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">Kernel-Only</text>
-<text x="969" y="1012" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">AutoOpt-Evolve</text>
-<text x="36" y="1043" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">101 / GLM Flash</text>
-<text x="282" y="1043" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">4, 8, 16, 32, 64</text>
-<text x="562" y="1043" dy="0.34em" font-size="18" font-weight="700" text-anchor="start" fill="#132e40">6.566× / 2.714×</text>
-<text x="756" y="1043" dy="0.34em" font-size="18" font-weight="700" text-anchor="start" fill="#132e40">3.473× / 1.455×</text>
-<text x="969" y="1043" dy="0.34em" font-size="18" font-weight="700" text-anchor="start" fill="#132e40">2.370× / 1.001×</text>
-<text x="36" y="1087" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">202 / Codex Luna</text>
-<text x="282" y="1087" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">16, 32, 64</text>
-<text x="562" y="1087" dy="0.34em" font-size="18" font-weight="700" text-anchor="start" fill="#132e40">7.638× / 3.220×</text>
-<text x="756" y="1087" dy="0.34em" font-size="18" font-weight="700" text-anchor="start" fill="#132e40">3.497× / 1.370×</text>
-<text x="969" y="1087" dy="0.34em" font-size="18" font-weight="700" text-anchor="start" fill="#132e40">3.357× / 1.359×</text>
-<text x="36" y="1131" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">303 / Codex Luna</text>
-<text x="282" y="1131" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">16, 32, 64</text>
-<text x="562" y="1131" dy="0.34em" font-size="18" font-weight="700" text-anchor="start" fill="#132e40">3.716× / 1.569×</text>
-<text x="756" y="1131" dy="0.34em" font-size="18" font-weight="700" text-anchor="start" fill="#132e40">2.556× / 0.992×</text>
-<text x="969" y="1131" dy="0.34em" font-size="18" font-weight="700" text-anchor="start" fill="#132e40">5.652× / 2.301×</text>
+<rect x="0" y="0" width="1200" height="1192" rx="0" fill="#ffffff"/>
+<text x="36" y="43" dy="0.34em" font-size="29" font-weight="700" text-anchor="start" fill="#132e40">CUDA requests and routing on NVIDIA A100</text>
+<text x="36" y="78" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#496071">Warm, synchronized requests use fixed buffers. Separate correctness checks change the input values.</text>
+<path d="M36 99H1164" fill="none" stroke="#d3dfe5" stroke-width="1.5"/>
+<text x="36" y="126" dy="0.34em" font-size="23" font-weight="700" text-anchor="start" fill="#132e40">CUDA request speedup</text>
+<text x="36" y="157" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">Each cell gives ABBA / BAAB. GM is the geometric mean over the three workloads.</text>
+<rect x="212" y="179" width="458" height="32" rx="5" fill="#dfecfc"/>
+<text x="441" y="195" dy="0.34em" font-size="17" font-weight="700" text-anchor="middle" fill="#2460a7">Published shapes  ·  primary ABBA</text>
+<rect x="705" y="179" width="459" height="32" rx="5" fill="#d1eee5"/>
+<text x="934.5" y="195" dy="0.34em" font-size="17" font-weight="700" text-anchor="middle" fill="#007562">New shapes and input seed  ·  descriptive</text>
+<text x="44" y="235" dy="0.34em" font-size="16" font-weight="700" text-anchor="start" fill="#496071">Frozen selection</text>
+<text x="268" y="235" dy="0.34em" font-size="15" font-weight="700" text-anchor="middle" fill="#496071">GEMM + SiLU</text>
+<text x="383" y="235" dy="0.34em" font-size="15" font-weight="700" text-anchor="middle" fill="#496071">CSR SpMV</text>
+<text x="498" y="235" dy="0.34em" font-size="15" font-weight="700" text-anchor="middle" fill="#496071">SDPA</text>
+<text x="613" y="235" dy="0.34em" font-size="15" font-weight="700" text-anchor="middle" fill="#496071">GM</text>
+<text x="762" y="235" dy="0.34em" font-size="15" font-weight="700" text-anchor="middle" fill="#496071">GEMM + SiLU</text>
+<text x="877" y="235" dy="0.34em" font-size="15" font-weight="700" text-anchor="middle" fill="#496071">CSR SpMV</text>
+<text x="992" y="235" dy="0.34em" font-size="15" font-weight="700" text-anchor="middle" fill="#496071">SDPA</text>
+<text x="1107" y="235" dy="0.34em" font-size="15" font-weight="700" text-anchor="middle" fill="#496071">GM</text>
+<rect x="36" y="254" width="1128" height="30" rx="2" fill="#eff4f6"/>
+<text x="44" y="269" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#132e40">Naive AI</text>
+<text x="268" y="269" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">1.20 / 1.20</text>
+<text x="383" y="269" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">1.05 / 1.02</text>
+<text x="498" y="269" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">1.14 / 0.97</text>
+<text x="613" y="269" dy="0.34em" font-size="15" font-weight="700" text-anchor="middle" fill="#2460a7">1.13 / 1.06</text>
+<text x="762" y="269" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">1.17 / 1.12</text>
+<text x="877" y="269" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">0.91 / 1.04</text>
+<text x="992" y="269" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">1.21 / 0.89</text>
+<text x="1107" y="269" dy="0.34em" font-size="15" font-weight="700" text-anchor="middle" fill="#007562">1.09 / 1.01</text>
+<text x="44" y="302" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#132e40">Kernel-Only</text>
+<text x="268" y="302" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">0.99 / 1.00</text>
+<text x="383" y="302" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">1.16 / 1.21</text>
+<text x="498" y="302" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">1.35 / 0.93</text>
+<text x="613" y="302" dy="0.34em" font-size="15" font-weight="700" text-anchor="middle" fill="#2460a7">1.16 / 1.04</text>
+<text x="762" y="302" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">1.01 / 1.01</text>
+<text x="877" y="302" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">1.10 / 1.06</text>
+<text x="992" y="302" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">1.71 / 1.27</text>
+<text x="1107" y="302" dy="0.34em" font-size="15" font-weight="700" text-anchor="middle" fill="#007562">1.24 / 1.11</text>
+<rect x="36" y="320" width="1128" height="30" rx="2" fill="#eff4f6"/>
+<text x="44" y="335" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#132e40">Fixed axes</text>
+<text x="268" y="335" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">1.00 / 1.11</text>
+<text x="383" y="335" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">1.19 / 1.18</text>
+<text x="498" y="335" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">0.93 / 1.06</text>
+<text x="613" y="335" dy="0.34em" font-size="15" font-weight="700" text-anchor="middle" fill="#2460a7">1.03 / 1.12</text>
+<text x="762" y="335" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">1.01 / 1.02</text>
+<text x="877" y="335" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">0.98 / 1.06</text>
+<text x="992" y="335" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">1.18 / 0.75</text>
+<text x="1107" y="335" dy="0.34em" font-size="15" font-weight="700" text-anchor="middle" fill="#007562">1.05 / 0.93</text>
+<text x="44" y="368" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#132e40">Prior gated</text>
+<text x="268" y="368" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">0.89 / 0.91</text>
+<text x="383" y="368" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">1.20 / 1.18</text>
+<text x="498" y="368" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">6.59 / 5.05</text>
+<text x="613" y="368" dy="0.34em" font-size="15" font-weight="700" text-anchor="middle" fill="#2460a7">1.92 / 1.76</text>
+<text x="762" y="368" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">0.82 / 0.83</text>
+<text x="877" y="368" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">1.03 / 1.13</text>
+<text x="992" y="368" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">6.88 / 5.46</text>
+<text x="1107" y="368" dy="0.34em" font-size="15" font-weight="700" text-anchor="middle" fill="#007562">1.80 / 1.73</text>
+<rect x="36" y="386" width="1128" height="30" rx="2" fill="#eff4f6"/>
+<text x="44" y="401" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#132e40">OpenTuner</text>
+<text x="268" y="401" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">1.21 / 1.29</text>
+<text x="383" y="401" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">1.10 / 1.20</text>
+<text x="498" y="401" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">6.31 / 6.60</text>
+<text x="613" y="401" dy="0.34em" font-size="15" font-weight="700" text-anchor="middle" fill="#2460a7">2.03 / 2.17</text>
+<text x="762" y="401" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">1.16 / 1.13</text>
+<text x="877" y="401" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">1.25 / 1.20</text>
+<text x="992" y="401" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">7.76 / 6.42</text>
+<text x="1107" y="401" dy="0.34em" font-size="15" font-weight="700" text-anchor="middle" fill="#007562">2.24 / 2.05</text>
+<text x="44" y="434" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#132e40">Library</text>
+<text x="268" y="434" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">1.74 / 1.79</text>
+<text x="383" y="434" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">0.99 / 1.04</text>
+<text x="498" y="434" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">11.90 / 9.77</text>
+<text x="613" y="434" dy="0.34em" font-size="15" font-weight="700" text-anchor="middle" fill="#2460a7">2.73 / 2.63</text>
+<text x="762" y="434" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">1.60 / 1.55</text>
+<text x="877" y="434" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">1.16 / 1.10</text>
+<text x="992" y="434" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">12.41 / 11.45</text>
+<text x="1107" y="434" dy="0.34em" font-size="15" font-weight="700" text-anchor="middle" fill="#007562">2.85 / 2.69</text>
+<rect x="36" y="452" width="1128" height="30" rx="2" fill="#eff4f6"/>
+<text x="44" y="467" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#132e40">V11 controller</text>
+<text x="268" y="467" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">1.09 / 1.17</text>
+<text x="383" y="467" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">1.04 / 1.08</text>
+<text x="498" y="467" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">11.58 / 8.99</text>
+<text x="613" y="467" dy="0.34em" font-size="15" font-weight="700" text-anchor="middle" fill="#2460a7">2.36 / 2.25</text>
+<text x="762" y="467" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">1.14 / 1.15</text>
+<text x="877" y="467" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">1.02 / 0.89</text>
+<text x="992" y="467" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">13.06 / 10.92</text>
+<text x="1107" y="467" dy="0.34em" font-size="15" font-weight="700" text-anchor="middle" fill="#007562">2.47 / 2.24</text>
+<text x="44" y="500" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#132e40">V12 cooperative</text>
+<text x="268" y="500" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">1.24 / 1.26</text>
+<text x="383" y="500" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">1.33 / 1.37</text>
+<text x="498" y="500" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">11.51 / 12.68</text>
+<text x="613" y="500" dy="0.34em" font-size="15" font-weight="700" text-anchor="middle" fill="#2460a7">2.67 / 2.80</text>
+<text x="762" y="500" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">1.15 / 1.19</text>
+<text x="877" y="500" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">1.17 / 1.21</text>
+<text x="992" y="500" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#132e40">12.17 / 10.41</text>
+<text x="1107" y="500" dy="0.34em" font-size="15" font-weight="700" text-anchor="middle" fill="#007562">2.54 / 2.46</text>
+<text x="36" y="540" dy="0.34em" font-size="15" font-weight="400" text-anchor="start" fill="#496071">Ratios are reference / candidate. All inputs and outputs are copied on each request; first-time registration is outside the warm clock.</text>
+<text x="36" y="567" dy="0.34em" font-size="15" font-weight="400" text-anchor="start" fill="#496071">V11 and V12 are separate searches. V12 uses cooperative templates and model edits. Timing differences between identical sources are noise.</text>
+<path d="M36 593H1164" fill="none" stroke="#d3dfe5" stroke-width="1.5"/>
+<text x="36" y="620" dy="0.34em" font-size="23" font-weight="700" text-anchor="start" fill="#132e40">Routing  ·  speedup over CPU Dijkstra</text>
+<text x="36" y="651" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">Both orders use the same routing files. Each pair gives canonical / permuted order; the three seeds index searches.</text>
+<text x="44" y="695" dy="0.34em" font-size="16" font-weight="700" text-anchor="start" fill="#496071">Frozen selection</text>
+<text x="350" y="695" dy="0.34em" font-size="16" font-weight="700" text-anchor="middle" fill="#496071">Seed 101</text>
+<text x="580" y="695" dy="0.34em" font-size="16" font-weight="700" text-anchor="middle" fill="#496071">Seed 202</text>
+<text x="810" y="695" dy="0.34em" font-size="16" font-weight="700" text-anchor="middle" fill="#496071">Seed 303</text>
+<text x="1040" y="695" dy="0.34em" font-size="16" font-weight="700" text-anchor="middle" fill="#496071">Three-seed GM</text>
+<rect x="36" y="714" width="1128" height="30" rx="2" fill="#eff4f6"/>
+<text x="44" y="729" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#132e40">Naive AI</text>
+<text x="350" y="729" dy="0.34em" font-size="16" font-weight="400" text-anchor="middle" fill="#132e40">4.22 / 4.62</text>
+<text x="580" y="729" dy="0.34em" font-size="16" font-weight="400" text-anchor="middle" fill="#132e40">6.51 / 7.90</text>
+<text x="810" y="729" dy="0.34em" font-size="16" font-weight="400" text-anchor="middle" fill="#132e40">5.29 / 6.84</text>
+<text x="1040" y="729" dy="0.34em" font-size="16" font-weight="700" text-anchor="middle" fill="#007562">5.26 / 6.30</text>
+<text x="44" y="760" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#132e40">Kernel-Only</text>
+<text x="350" y="760" dy="0.34em" font-size="16" font-weight="400" text-anchor="middle" fill="#132e40">3.87 / 3.84</text>
+<text x="580" y="760" dy="0.34em" font-size="16" font-weight="400" text-anchor="middle" fill="#132e40">3.76 / 3.72</text>
+<text x="810" y="760" dy="0.34em" font-size="16" font-weight="400" text-anchor="middle" fill="#132e40">3.78 / 3.89</text>
+<text x="1040" y="760" dy="0.34em" font-size="16" font-weight="700" text-anchor="middle" fill="#007562">3.80 / 3.81</text>
+<rect x="36" y="776" width="1128" height="30" rx="2" fill="#eff4f6"/>
+<text x="44" y="791" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#132e40">Fixed axes</text>
+<text x="350" y="791" dy="0.34em" font-size="16" font-weight="400" text-anchor="middle" fill="#132e40">8.09 / 5.82</text>
+<text x="580" y="791" dy="0.34em" font-size="16" font-weight="400" text-anchor="middle" fill="#132e40">5.52 / 5.36</text>
+<text x="810" y="791" dy="0.34em" font-size="16" font-weight="400" text-anchor="middle" fill="#132e40">4.86 / 5.75</text>
+<text x="1040" y="791" dy="0.34em" font-size="16" font-weight="700" text-anchor="middle" fill="#007562">6.01 / 5.64</text>
+<text x="44" y="822" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#132e40">Prior gated</text>
+<text x="350" y="822" dy="0.34em" font-size="16" font-weight="400" text-anchor="middle" fill="#132e40">7.75 / 5.20</text>
+<text x="580" y="822" dy="0.34em" font-size="16" font-weight="400" text-anchor="middle" fill="#132e40">7.90 / 5.23</text>
+<text x="810" y="822" dy="0.34em" font-size="16" font-weight="400" text-anchor="middle" fill="#132e40">6.77 / 5.52</text>
+<text x="1040" y="822" dy="0.34em" font-size="16" font-weight="700" text-anchor="middle" fill="#007562">7.46 / 5.32</text>
+<rect x="36" y="838" width="1128" height="30" rx="2" fill="#eff4f6"/>
+<text x="44" y="853" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#132e40">V11 controller</text>
+<text x="350" y="853" dy="0.34em" font-size="16" font-weight="400" text-anchor="middle" fill="#132e40">6.53 / 7.03</text>
+<text x="580" y="853" dy="0.34em" font-size="16" font-weight="400" text-anchor="middle" fill="#132e40">6.56 / 7.09</text>
+<text x="810" y="853" dy="0.34em" font-size="16" font-weight="400" text-anchor="middle" fill="#132e40">7.14 / 6.65</text>
+<text x="1040" y="853" dy="0.34em" font-size="16" font-weight="700" text-anchor="middle" fill="#007562">6.74 / 6.92</text>
+<text x="44" y="884" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#132e40">Serial GPU</text>
+<text x="350" y="884" dy="0.34em" font-size="16" font-weight="400" text-anchor="middle" fill="#132e40">2.51 / 2.53</text>
+<text x="580" y="884" dy="0.34em" font-size="16" font-weight="400" text-anchor="middle" fill="#132e40">2.61 / 2.51</text>
+<text x="810" y="884" dy="0.34em" font-size="16" font-weight="400" text-anchor="middle" fill="#132e40">2.57 / 2.63</text>
+<text x="1040" y="884" dy="0.34em" font-size="16" font-weight="700" text-anchor="middle" fill="#007562">2.57 / 2.56</text>
+<text x="36" y="923" dy="0.34em" font-size="15" font-weight="400" text-anchor="start" fill="#496071">All 59 queries in 12 files matched CPU status, length and ordered arc IDs. V12 reuses the V11 routing observations.</text>
+<path d="M36 952H1164" fill="none" stroke="#d3dfe5" stroke-width="1.5"/>
+<text x="36" y="979" dy="0.34em" font-size="23" font-weight="700" text-anchor="start" fill="#132e40">Common host registration  ·  new-shape request latency (ms)</text>
+<text x="36" y="1010" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">Each cell gives V11 / V12 runs. V12 is a post hoc diagnostic. All kernels use the same transfer policy within a run.</text>
+<text x="44" y="1052" dy="0.34em" font-size="16" font-weight="700" text-anchor="start" fill="#496071">Workload</text>
+<text x="370" y="1052" dy="0.34em" font-size="16" font-weight="700" text-anchor="middle" fill="#496071">Baseline</text>
+<text x="590" y="1052" dy="0.34em" font-size="16" font-weight="700" text-anchor="middle" fill="#496071">V11 / V12 kernel</text>
+<text x="810" y="1052" dy="0.34em" font-size="16" font-weight="700" text-anchor="middle" fill="#496071">OpenTuner</text>
+<text x="1040" y="1052" dy="0.34em" font-size="16" font-weight="700" text-anchor="middle" fill="#496071">Library</text>
+<rect x="36" y="1071" width="1128" height="30" rx="2" fill="#eff4f6"/>
+<text x="44" y="1086" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#132e40">GEMM + SiLU</text>
+<text x="370" y="1086" dy="0.34em" font-size="16" font-weight="400" text-anchor="middle" fill="#132e40">2.015 / 2.057</text>
+<text x="590" y="1086" dy="0.34em" font-size="16" font-weight="400" text-anchor="middle" fill="#132e40">2.027 / 2.000</text>
+<text x="810" y="1086" dy="0.34em" font-size="16" font-weight="400" text-anchor="middle" fill="#132e40">1.760 / 1.678</text>
+<text x="1040" y="1086" dy="0.34em" font-size="16" font-weight="400" text-anchor="middle" fill="#132e40">1.271 / 1.163</text>
+<text x="44" y="1118" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#132e40">CSR SpMV</text>
+<text x="370" y="1118" dy="0.34em" font-size="16" font-weight="400" text-anchor="middle" fill="#132e40">0.998 / 0.893</text>
+<text x="590" y="1118" dy="0.34em" font-size="16" font-weight="400" text-anchor="middle" fill="#132e40">0.892 / 0.834</text>
+<text x="810" y="1118" dy="0.34em" font-size="16" font-weight="400" text-anchor="middle" fill="#132e40">0.883 / 0.961</text>
+<text x="1040" y="1118" dy="0.34em" font-size="16" font-weight="400" text-anchor="middle" fill="#132e40">1.026 / 0.974</text>
+<rect x="36" y="1135" width="1128" height="30" rx="2" fill="#eff4f6"/>
+<text x="44" y="1150" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#132e40">SDPA</text>
+<text x="370" y="1150" dy="0.34em" font-size="16" font-weight="400" text-anchor="middle" fill="#132e40">13.428 / 13.418</text>
+<text x="590" y="1150" dy="0.34em" font-size="16" font-weight="400" text-anchor="middle" fill="#132e40">1.066 / 1.072</text>
+<text x="810" y="1150" dy="0.34em" font-size="16" font-weight="400" text-anchor="middle" fill="#132e40">1.866 / 1.861</text>
+<text x="1040" y="1150" dy="0.34em" font-size="16" font-weight="400" text-anchor="middle" fill="#132e40">0.766 / 0.781</text>
 </svg>
