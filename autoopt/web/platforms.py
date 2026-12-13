@@ -15,6 +15,7 @@ from ..v2.schemas import ROOT, RUNS
 STUDY = RUNS / "paper-exp10-platforms"
 V10 = RUNS / "paper-v10-self-evolving"
 FIGURES = ROOT.parent / "docs" / "figures"
+FIGURE_IDS = range(1, 12)
 TASKS = {
     "cuda_flash_attention": "1 · Flash attention",
     "cuda_gemm_epilogue": "2 · GEMM epilogue",
@@ -199,7 +200,7 @@ def clusters(target=None):
 
 
 def figure(index):
-    if index not in range(1, 11):
+    if index not in FIGURE_IDS:
         raise ValueError("unknown figure")
     return FIGURES / f"f{index}.svg"
 
@@ -449,7 +450,7 @@ def overview(read):
         "simulator": simulator(read),
         "transfers": [item for item, *_ in comparisons(read)],
         "spmv": list(spmv(read)),
-        "figures": [i for i in range(1, 11) if figure(i).is_file()],
+        "figures": [i for i in FIGURE_IDS if figure(i).is_file()],
         "worker": {
             "markers": worker.get("markers"),
             "arms": arms,

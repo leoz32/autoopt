@@ -1,0 +1,659 @@
+{
+  "accounting": {
+    "events": {
+      "lease_request": 417,
+      "lease_return": 417
+    },
+    "failed_leases": {
+      "csr": 3
+    },
+    "leases": {
+      "csr": 12,
+      "direct": 72,
+      "search": 333
+    },
+    "model_calls": 0
+  },
+  "by_seed": [
+    {
+      "abba": 0.9573154717651442,
+      "baab": 0.9218466261262415,
+      "both": 0.9394136670206312,
+      "n": 6,
+      "same": false,
+      "seed": 101,
+      "split": "replay",
+      "template": "1e3c0beab54db575",
+      "v13": "bd5529ae4edf77a0",
+      "wins": 0,
+      "workload": "open_gemm_silu"
+    },
+    {
+      "abba": 0.9795180374581576,
+      "baab": 1.0580520431245117,
+      "both": 1.0180280255523007,
+      "n": 6,
+      "same": true,
+      "seed": 101,
+      "split": "replay",
+      "template": "fab2f060a89adea0",
+      "v13": "fab2f060a89adea0",
+      "wins": 3,
+      "workload": "open_spmv_csr"
+    },
+    {
+      "abba": 0.9956043729347516,
+      "baab": 1.009467330389925,
+      "both": 1.002511889441207,
+      "n": 6,
+      "same": true,
+      "seed": 101,
+      "split": "replay",
+      "template": "229267278064afb8",
+      "v13": "229267278064afb8",
+      "wins": 3,
+      "workload": "open_sdpa"
+    },
+    {
+      "abba": 1.010583740154023,
+      "baab": 1.0197859033645962,
+      "both": 1.0151743950566043,
+      "n": 6,
+      "same": false,
+      "seed": 202,
+      "split": "replay",
+      "template": "52947b20c9d06a8c",
+      "v13": "bd5529ae4edf77a0",
+      "wins": 4,
+      "workload": "open_gemm_silu"
+    },
+    {
+      "abba": 0.9995544291620021,
+      "baab": 1.0410853927637804,
+      "both": 1.0201085802368781,
+      "n": 6,
+      "same": false,
+      "seed": 202,
+      "split": "replay",
+      "template": "77737cc622e7a0b6",
+      "v13": "0d91f6d8f4df8e1a",
+      "wins": 3,
+      "workload": "open_spmv_csr"
+    },
+    {
+      "abba": 0.9871271045722121,
+      "baab": 1.013572524446415,
+      "both": 1.000262421232917,
+      "n": 6,
+      "same": false,
+      "seed": 202,
+      "split": "replay",
+      "template": "a20dce4f9dd39bdc",
+      "v13": "eac2cbab50daa045",
+      "wins": 3,
+      "workload": "open_sdpa"
+    },
+    {
+      "abba": 0.9692277261748246,
+      "baab": 0.9319251107483467,
+      "both": 0.9503934217237836,
+      "n": 6,
+      "same": false,
+      "seed": 303,
+      "split": "replay",
+      "template": "52947b20c9d06a8c",
+      "v13": "019e8cc543579d6f",
+      "wins": 1,
+      "workload": "open_gemm_silu"
+    },
+    {
+      "abba": 0.9362092989251724,
+      "baab": 1.049553544856054,
+      "both": 0.9912627242129686,
+      "n": 6,
+      "same": false,
+      "seed": 303,
+      "split": "replay",
+      "template": "39afdd217b6666ae",
+      "v13": "fab2f060a89adea0",
+      "wins": 4,
+      "workload": "open_spmv_csr"
+    },
+    {
+      "abba": 1.006397085194937,
+      "baab": 1.0140368635320158,
+      "both": 1.0102097523479157,
+      "n": 6,
+      "same": false,
+      "seed": 303,
+      "split": "replay",
+      "template": "2a71d04f4b7b8ed3",
+      "v13": "a20dce4f9dd39bdc",
+      "wins": 5,
+      "workload": "open_sdpa"
+    },
+    {
+      "abba": 0.8938843580334394,
+      "baab": 0.85927678884439,
+      "both": 0.876409767613987,
+      "n": 2,
+      "same": false,
+      "seed": 101,
+      "split": "transfer",
+      "template": "1e3c0beab54db575",
+      "v13": "bd5529ae4edf77a0",
+      "wins": 0,
+      "workload": "open_gemm_silu"
+    },
+    {
+      "abba": 0.9992538147549689,
+      "baab": 0.9912008497793752,
+      "both": 0.9952191870791115,
+      "n": 2,
+      "same": true,
+      "seed": 101,
+      "split": "transfer",
+      "template": "fab2f060a89adea0",
+      "v13": "fab2f060a89adea0",
+      "wins": 0,
+      "workload": "open_spmv_csr"
+    },
+    {
+      "abba": 0.9961054180851314,
+      "baab": 1.0296902496291744,
+      "both": 1.0127586270207982,
+      "n": 2,
+      "same": true,
+      "seed": 101,
+      "split": "transfer",
+      "template": "229267278064afb8",
+      "v13": "229267278064afb8",
+      "wins": 1,
+      "workload": "open_sdpa"
+    },
+    {
+      "abba": 1.0236381715619765,
+      "baab": 1.0151985876683802,
+      "both": 1.0194096458505588,
+      "n": 2,
+      "same": false,
+      "seed": 202,
+      "split": "transfer",
+      "template": "52947b20c9d06a8c",
+      "v13": "bd5529ae4edf77a0",
+      "wins": 2,
+      "workload": "open_gemm_silu"
+    },
+    {
+      "abba": 0.9786592611525768,
+      "baab": 1.0151176982098544,
+      "both": 0.9967217949422801,
+      "n": 2,
+      "same": false,
+      "seed": 202,
+      "split": "transfer",
+      "template": "77737cc622e7a0b6",
+      "v13": "0d91f6d8f4df8e1a",
+      "wins": 1,
+      "workload": "open_spmv_csr"
+    },
+    {
+      "abba": 1.0370315302777322,
+      "baab": 0.9984692919593551,
+      "both": 1.0175677558649026,
+      "n": 2,
+      "same": false,
+      "seed": 202,
+      "split": "transfer",
+      "template": "a20dce4f9dd39bdc",
+      "v13": "eac2cbab50daa045",
+      "wins": 1,
+      "workload": "open_sdpa"
+    },
+    {
+      "abba": 1.078082117363,
+      "baab": 0.9827554039867723,
+      "both": 1.0293158051735094,
+      "n": 2,
+      "same": false,
+      "seed": 303,
+      "split": "transfer",
+      "template": "52947b20c9d06a8c",
+      "v13": "019e8cc543579d6f",
+      "wins": 1,
+      "workload": "open_gemm_silu"
+    },
+    {
+      "abba": 0.9460502552611223,
+      "baab": 0.9726146392767778,
+      "both": 0.9592404952661767,
+      "n": 2,
+      "same": false,
+      "seed": 303,
+      "split": "transfer",
+      "template": "39afdd217b6666ae",
+      "v13": "fab2f060a89adea0",
+      "wins": 0,
+      "workload": "open_spmv_csr"
+    },
+    {
+      "abba": 1.006963508104156,
+      "baab": 1.0136813666357816,
+      "both": 1.010316853787653,
+      "n": 2,
+      "same": false,
+      "seed": 303,
+      "split": "transfer",
+      "template": "2a71d04f4b7b8ed3",
+      "v13": "a20dce4f9dd39bdc",
+      "wins": 2,
+      "workload": "open_sdpa"
+    },
+    {
+      "abba": 0.9043364800843816,
+      "baab": 0.866290625160548,
+      "both": 0.8851091541091349,
+      "n": 2,
+      "same": false,
+      "seed": 101,
+      "split": "extra",
+      "template": "1e3c0beab54db575",
+      "v13": "bd5529ae4edf77a0",
+      "wins": 0,
+      "workload": "open_gemm_silu"
+    },
+    {
+      "abba": 1.0080864782325911,
+      "baab": 0.9774277816233911,
+      "both": 0.992638771207038,
+      "n": 2,
+      "same": true,
+      "seed": 101,
+      "split": "extra",
+      "template": "fab2f060a89adea0",
+      "v13": "fab2f060a89adea0",
+      "wins": 1,
+      "workload": "open_spmv_csr"
+    },
+    {
+      "abba": 0.9997680518600766,
+      "baab": 0.9707722794581294,
+      "both": 0.9851634943671126,
+      "n": 2,
+      "same": true,
+      "seed": 101,
+      "split": "extra",
+      "template": "229267278064afb8",
+      "v13": "229267278064afb8",
+      "wins": 0,
+      "workload": "open_sdpa"
+    },
+    {
+      "abba": 1.0005179637009256,
+      "baab": 0.9530387383089725,
+      "both": 0.9764898247196396,
+      "n": 2,
+      "same": false,
+      "seed": 202,
+      "split": "extra",
+      "template": "52947b20c9d06a8c",
+      "v13": "bd5529ae4edf77a0",
+      "wins": 1,
+      "workload": "open_gemm_silu"
+    },
+    {
+      "abba": 0.8654047488237153,
+      "baab": 1.0297312596304176,
+      "both": 0.943999111279449,
+      "n": 2,
+      "same": false,
+      "seed": 202,
+      "split": "extra",
+      "template": "77737cc622e7a0b6",
+      "v13": "0d91f6d8f4df8e1a",
+      "wins": 1,
+      "workload": "open_spmv_csr"
+    },
+    {
+      "abba": 1.0166656498091724,
+      "baab": 0.9813131004571145,
+      "both": 0.9988329795028226,
+      "n": 2,
+      "same": false,
+      "seed": 202,
+      "split": "extra",
+      "template": "a20dce4f9dd39bdc",
+      "v13": "eac2cbab50daa045",
+      "wins": 1,
+      "workload": "open_sdpa"
+    },
+    {
+      "abba": 1.0399550344119102,
+      "baab": 1.0612652758044279,
+      "both": 1.0505561224510374,
+      "n": 2,
+      "same": false,
+      "seed": 303,
+      "split": "extra",
+      "template": "52947b20c9d06a8c",
+      "v13": "019e8cc543579d6f",
+      "wins": 2,
+      "workload": "open_gemm_silu"
+    },
+    {
+      "abba": 1.02955520892719,
+      "baab": 0.9375388373200998,
+      "both": 0.9824703524964252,
+      "n": 2,
+      "same": false,
+      "seed": 303,
+      "split": "extra",
+      "template": "39afdd217b6666ae",
+      "v13": "fab2f060a89adea0",
+      "wins": 1,
+      "workload": "open_spmv_csr"
+    },
+    {
+      "abba": 1.0096553744534598,
+      "baab": 1.017467076794575,
+      "both": 1.0135536998181665,
+      "n": 2,
+      "same": false,
+      "seed": 303,
+      "split": "extra",
+      "template": "2a71d04f4b7b8ed3",
+      "v13": "a20dce4f9dd39bdc",
+      "wins": 2,
+      "workload": "open_sdpa"
+    }
+  ],
+  "csr": {
+    "extra": {
+      "abba": 1.267100257388376,
+      "abba_ms": [
+        1.3994015,
+        1.10386
+      ],
+      "baab": 0.9772534462333764,
+      "baab_ms": [
+        1.332684,
+        1.356884
+      ],
+      "row": 77
+    },
+    "replay": {
+      "abba": 1.039219248351434,
+      "abba_ms": [
+        0.9307035,
+        0.8961745
+      ],
+      "baab": 1.026051628590668,
+      "baab_ms": [
+        0.9247295,
+        0.9013344999999999
+      ],
+      "row": 74
+    },
+    "transfer": {
+      "abba": 0.9747012035574105,
+      "abba_ms": [
+        1.0395615,
+        1.0674355
+      ],
+      "baab": 0.9937100986441418,
+      "baab_ms": [
+        1.0612705,
+        1.0712305
+      ],
+      "row": 79
+    }
+  },
+  "dispatch": {
+    "change": "Use the matching workload for fresh-input instrumentation and binary namespacing. The shared CSR helper otherwise hardcodes SpMV. No changes to training, selection, shapes, execution, scoring or lease policy.",
+    "dispatch_sha256": "bcb0e488ed05315ad53d68f465a9cd259a25cf2ffaeb68c4f2b6a66b2eb0b602",
+    "protocol": "867882fff60e4faf9649a2e9db3f0bbfa220228f53a9cb433aa532276c4a8fc3",
+    "registered_utc": "2026-12-13T02:11:48.092050+00:00"
+  },
+  "evaluation_blocks": 45,
+  "fresh_checks": 27,
+  "protocol": {
+    "device": "a100",
+    "endpoint": "A = template-only, B = frozen V13. One independent fresh A/B check per cell. Primary: geometric mean of within-cell ABBA request ratios across three seeds and three original workloads, no exclusion of source ties. BAAB and both-order result, other shapes and changed-source subset are descriptive. Three timing blocks for each original cell, one per additional cell. Each block uses one GPU lease and seven repetitions per arm. Equal search slots, unequal model and time costs. No significance or counterfactual claim. Keep all invalids, no partial aggregate.",
+    "method": "template_only",
+    "model": null,
+    "old_roster": "fe71499126ceebeca046e9cac3747a89071d1efd57e86520de982e363e872626",
+    "registered_utc": "2026-12-13T02:08:56.138464+00:00",
+    "seeds": [
+      101,
+      202,
+      303
+    ],
+    "shapes": {
+      "extra": {
+        "open_gemm_silu": [
+          987,
+          1127,
+          941,
+          54047
+        ],
+        "open_sdpa": [
+          19,
+          217,
+          96,
+          54047
+        ],
+        "open_spmv_csr": [
+          68993,
+          94331,
+          37,
+          54047
+        ]
+      },
+      "replay": {
+        "open_gemm_silu": [
+          1024,
+          1024,
+          1024,
+          101
+        ],
+        "open_sdpa": [
+          32,
+          256,
+          64,
+          101
+        ],
+        "open_spmv_csr": [
+          49157,
+          131071,
+          24,
+          101
+        ]
+      },
+      "transfer": {
+        "open_gemm_silu": [
+          1153,
+          897,
+          1025,
+          81173
+        ],
+        "open_sdpa": [
+          28,
+          289,
+          64,
+          81173
+        ],
+        "open_spmv_csr": [
+          57577,
+          112997,
+          24,
+          81173
+        ]
+      }
+    },
+    "sources": {
+      "v10_engine": "5faa0007c69514d150866795a4005ef56ec0976ee76eb5a5df2a082faa538459",
+      "v11_replay": "b88f74589d435c8edfb8241d389ff289dd4d333a36f2a43416e4b4b79542d895",
+      "v14_sparse_check": "3ab03e2782a04da065c5db7fe8f3fa6639899f46f4a8375428e50e511015b973",
+      "v14_study": "9851e81c26f4d465a180568df215a5fa4d2a102b35ba154b11d4614c7a680db1",
+      "v14_template": "45a9471e66a0d3aeaea123ae3074462c5581157ec205ff41233991e35dcfc56b"
+    },
+    "training": "Post hoc ablation. Re-run all nine 3x4 searches without calls to the model. Keep V13's eight automatic decisions. Replace slots 7,8,11,12 with the unseen geometry/host combination minimizing the product of constituent best successful L1 request times, ties by geometry index then first host slot. No access to previous candidates during training. Keep V13 L0, L1, L2 paired 1.015 gate and strongest passing lower pair. All control choices are closed before their first evaluation on the known V13 inputs.",
+    "v13_dependencies": {
+      "providers": "17d3adc1b4345e55da2e438999397564ca3f3dc09aa22f8b5206814b3ee5bf73",
+      "v10_cuda_policy": "d70201901e55010446ad7a10f7f2260b5242eb1849a06cab6b2821f6de9e8b9d",
+      "v10_engine": "5faa0007c69514d150866795a4005ef56ec0976ee76eb5a5df2a082faa538459",
+      "v10_open_audit": "9667aae761af2e96e169cafb76dd2c3f3c5add925c720c51cae3b17fcacaadf2",
+      "v10_open_cuda": "74f6749f5ebf43d21dbd29577691b673fde10449ae353e9e67f28e138abc3555",
+      "v10_open_opentuner": "40b619d4a34a768195bf91d66a8cf2dffa83bf3a2e7224d44dd15c09b5568e55",
+      "v11_cuda": "1acdd2b0a6ac7ed83ec42af0a67bed5ce1eae1280d4e6f9bac84953cf2bb23ed",
+      "v11_replay": "b88f74589d435c8edfb8241d389ff289dd4d333a36f2a43416e4b4b79542d895",
+      "v12_cooperative": "5e0c9847c19e2e1fee6bbf22da0f89186616c420bd4d22d8da8b344b73227b56",
+      "v13_controls": "11de748a687f87d02317a4a1d475b7e57c7cf8a15189bbf46a150d3b70bae5a3",
+      "v13_operators": "f04efd49ef5672645a0283e85d86ff55019a62f40286a0885250a06269f43d03",
+      "v13_sparse": "c31daf5ee0baf911aa5206785380d47097014f76456ee8cd4ba15b45b26622db",
+      "v13_study": "e0c92d9ebf23b55e169844c4a3d81573d25eb06c634d92e804a2b1c51533e6ca",
+      "v13_tiles": "b49187a244e362d2a6f18210129dac82d85dc09df9b43622581a81781ce42f8e"
+    },
+    "workloads": [
+      "open_gemm_silu",
+      "open_spmv_csr",
+      "open_sdpa"
+    ]
+  },
+  "raw_sha256": "6f405d60de39d9a8f15e79afea71d54acf14493eac2d3749de520e952c807b85",
+  "same_source": 2,
+  "splits": {
+    "extra": {
+      "changed": {
+        "abba": 0.9787781076206885,
+        "baab": 0.9761574939703591,
+        "both": 0.9774669225544472,
+        "n": 14,
+        "wins": 8
+      },
+      "identical": {
+        "abba": 1.0039186493183017,
+        "baab": 0.9740943463403543,
+        "both": 0.9888940693960109,
+        "n": 4,
+        "wins": 1
+      },
+      "open_gemm_silu": {
+        "abba": 0.979918223154227,
+        "baab": 0.9568988683374801,
+        "both": 0.9683401462293888,
+        "n": 6,
+        "wins": 3
+      },
+      "open_sdpa": {
+        "abba": 1.0086725189135135,
+        "baab": 0.9896503352863104,
+        "both": 0.9991161576797994,
+        "n": 6,
+        "wins": 3
+      },
+      "open_spmv_csr": {
+        "abba": 0.9648405951679421,
+        "baab": 0.9808425122435214,
+        "both": 0.9728086519347259,
+        "n": 6,
+        "wins": 3
+      },
+      "overall": {
+        "abba": 0.9843099235928703,
+        "baab": 0.9756986394094018,
+        "both": 0.9799948230509873,
+        "n": 18,
+        "wins": 9
+      }
+    },
+    "replay": {
+      "changed": {
+        "abba": 0.9805780135445757,
+        "baab": 0.9976830687331588,
+        "both": 0.9890935656880077,
+        "n": 42,
+        "wins": 20
+      },
+      "identical": {
+        "abba": 0.9875284509632153,
+        "baab": 1.0334742238616823,
+        "both": 1.0102401691679748,
+        "n": 12,
+        "wins": 6
+      },
+      "open_gemm_silu": {
+        "abba": 0.9787784627983076,
+        "baab": 0.9568625623473468,
+        "both": 0.9677584760071006,
+        "n": 18,
+        "wins": 5
+      },
+      "open_sdpa": {
+        "abba": 0.9963450042535837,
+        "baab": 1.0123568216710244,
+        "both": 1.004319003999208,
+        "n": 18,
+        "wins": 11
+      },
+      "open_spmv_csr": {
+        "abba": 0.9713981649417814,
+        "baab": 1.0495408038430454,
+        "both": 1.0097138262322927,
+        "n": 18,
+        "wins": 10
+      },
+      "overall": {
+        "abba": 0.982118315483863,
+        "baab": 1.0055279990726051,
+        "both": 0.9937542274732954,
+        "n": 54,
+        "wins": 26
+      }
+    },
+    "transfer": {
+      "changed": {
+        "abba": 0.9932568764908187,
+        "baab": 0.9781450736391293,
+        "both": 0.985672014717717,
+        "n": 14,
+        "wins": 7
+      },
+      "identical": {
+        "abba": 0.9976783744873198,
+        "baab": 1.0102622681472246,
+        "both": 1.0039506051051494,
+        "n": 4,
+        "wins": 1
+      },
+      "open_gemm_silu": {
+        "abba": 0.9954662737501189,
+        "baab": 0.9499698939671214,
+        "both": 0.972452050500304,
+        "n": 6,
+        "wins": 3
+      },
+      "open_sdpa": {
+        "abba": 1.0132197933712639,
+        "baab": 1.0138668549672614,
+        "both": 1.013543272532506,
+        "n": 6,
+        "wins": 4
+      },
+      "open_spmv_csr": {
+        "abba": 0.9744072593156266,
+        "baab": 0.9928255745586958,
+        "both": 0.9835733053942655,
+        "n": 6,
+        "wins": 1
+      },
+      "overall": {
+        "abba": 0.994237735129174,
+        "baab": 0.9851928268417701,
+        "both": 0.9897049483682852,
+        "n": 18,
+        "wins": 8
+      }
+    }
+  }
+}

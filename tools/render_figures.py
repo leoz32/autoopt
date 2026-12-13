@@ -1092,6 +1092,180 @@ def matched_a100(v10):
     fig.save(10)
 
 
+def multiseed_a100(study, ablation):
+    """Separate normalized replays from direct, same-card comparisons."""
+    f = Figure(
+        1084,
+        "A100   /   Three searches per workload",
+        "Warm request speedup over the original GPU program. Each timed arm includes input and output transfers.",
+    )
+    tasks = ("open_gemm_silu", "open_spmv_csr", "open_sdpa")
+    labels = ("GEMM + SiLU", "CSR SpMV", "SDPA")
+
+    def section(y, number, label):
+        f.box(36, y - 15, 35, 30, INK, 5)
+        f.text(53.5, y, number, 16, WHITE, True, "middle")
+        f.text(84, y, label, 21, INK, True)
+
+    section(121, "1", "Original shapes")
+    f.text(
+        1160,
+        121,
+        "ABBA order   /   geometric means   /   bars scaled by column",
+        16,
+        MUTED,
+        False,
+        "end",
+    )
+    columns = (266, 485, 704, 934)
+    for x, label in zip(columns, (*labels, "Overall"), strict=True):
+        f.text(x, 166, label, 17, MUTED, True)
+    methods = (
+        ("kernel_only", "Kernel-Only"),
+        ("naive_ai", "Naive AI"),
+        ("opentuner", "OpenTuner"),
+        ("cooperative_evolve", "V12 cooperative"),
+        ("stream_evolve", "V13"),
+        ("vendor", "Library reference"),
+    )
+    values = []
+    for key, name in methods:
+        d = study["splits"]["replay"][key]["ABBA"]
+        values.append(
+            [d["tasks"][w]["speedup"] if d["tasks"][w] else None for w in tasks]
+            + [d["gm"]]
+        )
+    maxima = [max(v for v in col if v is not None) for col in zip(*values, strict=True)]
+    for i, ((key, name), row) in enumerate(zip(methods, values, strict=True)):
+        y = 207 + 40 * i
+        primary = key == "stream_evolve"
+        color = TEAL if primary else AMBER if key == "vendor" else BLUE
+        if primary:
+            f.box(36, y - 19, 1128, 38, MINT, 5)
+        f.text(48, y, name, 18, color if primary else INK, primary)
+        for x, v, limit in zip(columns, row, maxima, strict=True):
+            if v is None:
+                f.text(x, y, "Unavailable", 16, MUTED)
+                continue
+            f.box(x, y - 6, 109, 12, WHITE if primary else PALE, 3)
+            f.box(x, y - 6, 109 * v / limit, 12, color, 3)
+            f.text(
+                x + 193, y, f"{v:.3f}×", 17, TEAL if primary else INK, primary, "end"
+            )
+    f.text(
+        38,
+        451,
+        "The original cuSPARSE wrapper failed when the sparsity pattern changed. Its later repair is a separate measurement.",
+        16,
+        MUTED,
+    )
+    f.path("M36 477 H1164")
+    section(510, "2", "Same-card checks")
+    f.text(
+        1160,
+        510,
+        "Reference time divided by V13 time   /   above 1× favors V13",
+        16,
+        MUTED,
+        False,
+        "end",
+    )
+    f.key(38, 551, BLUE, "ABBA")
+    f.key(141, 551, TEAL, "BAAB")
+    scale = lambda x: 342 + (x - 0.8) * 410
+    for tick in (1, 1.25, 1.5, 1.75, 2, 2.25):
+        x = scale(tick)
+        f.path(f"M{x} 570 V737", MUTED if tick == 1 else GRID, 2 if tick == 1 else 1)
+        f.text(x, 551, f"{tick:g}×", 15, MUTED, True, "middle")
+    f.text(1149, 551, "Mean   /   wins", 16, MUTED, True, "end")
+    direct = study["confirmations"]
+    for i, (test, name) in enumerate(
+        zip(
+            direct["contrasts"],
+            ("GEMM vs original GPU", "GEMM vs OpenTuner", "SpMV vs OpenTuner"),
+            strict=True,
+        )
+    ):
+        y = 595 + 58 * i
+        f.text(38, y - 8, name, 17, INK, True)
+        f.text(38, y + 13, "Original shapes" if i == 0 else "Second shapes", 15, MUTED)
+        rows = [
+            r
+            for r in direct["rows"]
+            if r["split"] == test["split"] and r["workload"] == test["workload"]
+        ]
+        if len(rows) != 18 or any(not 0.8 <= r["ratio"] <= 2.4 for r in rows):
+            raise ValueError("Unexpected direct comparison range")
+        for r in rows:
+            dy = (-10 if r["order"] == "ABBA" else 10) + (r["seed"] // 101 - 2) * 5
+            color = BLUE if r["order"] == "ABBA" else TEAL
+            f.lines.append(
+                f'<circle cx="{scale(r["ratio"]):.2f}" cy="{y + dy}" r="4.6" stroke="white" stroke-width="0.8" fill="{color}"/>'
+            )
+        f.text(
+            1149,
+            y,
+            f"{test['both']:.3f}×   /   {test['wins']}/{test['n']}",
+            17,
+            INK,
+            True,
+            "end",
+        )
+    f.text(
+        38,
+        762,
+        "Each point is one timing order within a paired block. The 18 points per row come from three searches and three blocks per search.",
+        16,
+        MUTED,
+    )
+    f.path("M36 790 H1164")
+    section(826, "3", "What do four model slots add?")
+    f.text(
+        1160,
+        826,
+        "Template-only time divided by V13 time   /   above 1× favors V13",
+        16,
+        MUTED,
+        False,
+        "end",
+    )
+    xs = (359, 541, 712, 886, 1074)
+    f.text(48, 867, "Input suite", 16, MUTED, True)
+    f.row(867, zip(xs, (*labels, "ABBA mean", "BAAB mean")), 16, MUTED, True)
+    for i, (key, name) in enumerate(
+        zip(
+            ("replay", "transfer", "extra"),
+            ("Original", "Second", "Third"),
+            strict=True,
+        )
+    ):
+        row = ablation["splits"][key]
+        y = 907 + i * 38
+        if i % 2 == 0:
+            f.box(36, y - 18, 1128, 36, PALE, 4)
+        f.text(48, y, name, 17, INK, True)
+        scores = [row[w]["abba"] for w in tasks] + [
+            row["overall"][k] for k in ("abba", "baab")
+        ]
+        for x, v in zip(xs, scores, strict=True):
+            f.text(x, y, f"{v:.3f}×", 17, TEAL if v >= 1 else AMBER, x == 886, "middle")
+    f.text(
+        38,
+        1026,
+        f"Both searches used 12 slots. The control used four template combinations in place of model edits. Identical choices in {ablation['same_source']}/9 searches.",
+        16,
+        INK,
+    )
+    f.text(
+        38,
+        1056,
+        "Post hoc comparison on known inputs. The original suite has three blocks per search, the other suites one. Inference costs differ.",
+        16,
+        MUTED,
+    )
+    f.save(11)
+
+
 def main():
     OUTPUT.mkdir(parents=True, exist_ok=True)
     sim = read(STUDY / "sim/summary.json")
@@ -1108,6 +1282,10 @@ def main():
     boundaries(eda, v10)
     operations(sim)
     matched_a100(v10)
+    multiseed_a100(
+        read(RUNS / "paper-v13-multiseed/v13_summary.json"),
+        read(RUNS / "paper-v14-ablation/v14_summary.json"),
+    )
 
 
 if __name__ == "__main__":

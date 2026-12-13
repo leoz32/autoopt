@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1084" viewBox="0 0 1200 1084" role="img" aria-labelledby="title description">
+<title id="title">A100   /   Three searches per workload</title>
+<desc id="description">Warm request speedup over the original GPU program. Each timed arm includes input and output transfers.</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#496071"/></marker></defs>
+<rect x="0" y="0" width="1200" height="1084" rx="0" fill="#ffffff"/>
+<text x="36" y="43" dy="0.34em" font-size="29" font-weight="700" text-anchor="start" fill="#132e40">A100   /   Three searches per workload</text>
+<text x="36" y="78" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#496071">Warm request speedup over the original GPU program. Each timed arm includes input and output transfers.</text>
+<rect x="36" y="106" width="35" height="30" rx="5" fill="#132e40"/>
+<text x="53.5" y="121" dy="0.34em" font-size="16" font-weight="700" text-anchor="middle" fill="#ffffff">1</text>
+<text x="84" y="121" dy="0.34em" font-size="21" font-weight="700" text-anchor="start" fill="#132e40">Original shapes</text>
+<text x="1160" y="121" dy="0.34em" font-size="16" font-weight="400" text-anchor="end" fill="#496071">ABBA order   /   geometric means   /   bars scaled by column</text>
+<text x="266" y="166" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#496071">GEMM + SiLU</text>
+<text x="485" y="166" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#496071">CSR SpMV</text>
+<text x="704" y="166" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#496071">SDPA</text>
+<text x="934" y="166" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#496071">Overall</text>
+<text x="48" y="207" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">Kernel-Only</text>
+<rect x="266" y="201" width="109" height="12" rx="3" fill="#eff4f6"/>
+<rect x="266" y="201" width="61.3905" height="12" rx="3" fill="#2460a7"/>
+<text x="459" y="207" dy="0.34em" font-size="17" font-weight="400" text-anchor="end" fill="#132e40">1.221×</text>
+<rect x="485" y="201" width="109" height="12" rx="3" fill="#eff4f6"/>
+<rect x="485" y="201" width="86.2093" height="12" rx="3" fill="#2460a7"/>
+<text x="678" y="207" dy="0.34em" font-size="17" font-weight="400" text-anchor="end" fill="#132e40">1.013×</text>
+<rect x="704" y="201" width="109" height="12" rx="3" fill="#eff4f6"/>
+<rect x="704" y="201" width="11.3048" height="12" rx="3" fill="#2460a7"/>
+<text x="897" y="207" dy="0.34em" font-size="17" font-weight="400" text-anchor="end" fill="#132e40">1.252×</text>
+<rect x="934" y="201" width="109" height="12" rx="3" fill="#eff4f6"/>
+<rect x="934" y="201" width="39.6053" height="12" rx="3" fill="#2460a7"/>
+<text x="1127" y="207" dy="0.34em" font-size="17" font-weight="400" text-anchor="end" fill="#132e40">1.157×</text>
+<text x="48" y="247" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">Naive AI</text>
+<rect x="266" y="241" width="109" height="12" rx="3" fill="#eff4f6"/>
+<rect x="266" y="241" width="59.6301" height="12" rx="3" fill="#2460a7"/>
+<text x="459" y="247" dy="0.34em" font-size="17" font-weight="400" text-anchor="end" fill="#132e40">1.186×</text>
+<rect x="485" y="241" width="109" height="12" rx="3" fill="#eff4f6"/>
+<rect x="485" y="241" width="84.3578" height="12" rx="3" fill="#2460a7"/>
+<text x="678" y="247" dy="0.34em" font-size="17" font-weight="400" text-anchor="end" fill="#132e40">0.991×</text>
+<rect x="704" y="241" width="109" height="12" rx="3" fill="#eff4f6"/>
+<rect x="704" y="241" width="22.7448" height="12" rx="3" fill="#2460a7"/>
+<text x="897" y="247" dy="0.34em" font-size="17" font-weight="400" text-anchor="end" fill="#132e40">2.519×</text>
+<rect x="934" y="241" width="109" height="12" rx="3" fill="#eff4f6"/>
+<rect x="934" y="241" width="49.1591" height="12" rx="3" fill="#2460a7"/>
+<text x="1127" y="247" dy="0.34em" font-size="17" font-weight="400" text-anchor="end" fill="#132e40">1.436×</text>
+<text x="48" y="287" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">OpenTuner</text>
+<rect x="266" y="281" width="109" height="12" rx="3" fill="#eff4f6"/>
+<rect x="266" y="281" width="62.8045" height="12" rx="3" fill="#2460a7"/>
+<text x="459" y="287" dy="0.34em" font-size="17" font-weight="400" text-anchor="end" fill="#132e40">1.249×</text>
+<rect x="485" y="281" width="109" height="12" rx="3" fill="#eff4f6"/>
+<rect x="485" y="281" width="94.4262" height="12" rx="3" fill="#2460a7"/>
+<text x="678" y="287" dy="0.34em" font-size="17" font-weight="400" text-anchor="end" fill="#132e40">1.109×</text>
+<rect x="704" y="281" width="109" height="12" rx="3" fill="#eff4f6"/>
+<rect x="704" y="281" width="61.2862" height="12" rx="3" fill="#2460a7"/>
+<text x="897" y="287" dy="0.34em" font-size="17" font-weight="400" text-anchor="end" fill="#132e40">6.787×</text>
+<rect x="934" y="281" width="109" height="12" rx="3" fill="#eff4f6"/>
+<rect x="934" y="281" width="72.2651" height="12" rx="3" fill="#2460a7"/>
+<text x="1127" y="287" dy="0.34em" font-size="17" font-weight="400" text-anchor="end" fill="#132e40">2.111×</text>
+<text x="48" y="327" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">V12 cooperative</text>
+<rect x="266" y="321" width="109" height="12" rx="3" fill="#eff4f6"/>
+<rect x="266" y="321" width="84.5766" height="12" rx="3" fill="#2460a7"/>
+<text x="459" y="327" dy="0.34em" font-size="17" font-weight="400" text-anchor="end" fill="#132e40">1.682×</text>
+<rect x="485" y="321" width="109" height="12" rx="3" fill="#eff4f6"/>
+<rect x="485" y="321" width="97.9379" height="12" rx="3" fill="#2460a7"/>
+<text x="678" y="327" dy="0.34em" font-size="17" font-weight="400" text-anchor="end" fill="#132e40">1.150×</text>
+<rect x="704" y="321" width="109" height="12" rx="3" fill="#eff4f6"/>
+<rect x="704" y="321" width="84.1425" height="12" rx="3" fill="#2460a7"/>
+<text x="897" y="327" dy="0.34em" font-size="17" font-weight="400" text-anchor="end" fill="#132e40">9.318×</text>
+<rect x="934" y="321" width="109" height="12" rx="3" fill="#eff4f6"/>
+<rect x="934" y="321" width="89.7813" height="12" rx="3" fill="#2460a7"/>
+<text x="1127" y="327" dy="0.34em" font-size="17" font-weight="400" text-anchor="end" fill="#132e40">2.622×</text>
+<rect x="36" y="348" width="1128" height="38" rx="5" fill="#d1eee5"/>
+<text x="48" y="367" dy="0.34em" font-size="18" font-weight="700" text-anchor="start" fill="#007562">V13</text>
+<rect x="266" y="361" width="109" height="12" rx="3" fill="#ffffff"/>
+<rect x="266" y="361" width="109" height="12" rx="3" fill="#007562"/>
+<text x="459" y="367" dy="0.34em" font-size="17" font-weight="700" text-anchor="end" fill="#007562">2.168×</text>
+<rect x="485" y="361" width="109" height="12" rx="3" fill="#ffffff"/>
+<rect x="485" y="361" width="109" height="12" rx="3" fill="#007562"/>
+<text x="678" y="367" dy="0.34em" font-size="17" font-weight="700" text-anchor="end" fill="#007562">1.280×</text>
+<rect x="704" y="361" width="109" height="12" rx="3" fill="#ffffff"/>
+<rect x="704" y="361" width="104.975" height="12" rx="3" fill="#007562"/>
+<text x="897" y="367" dy="0.34em" font-size="17" font-weight="700" text-anchor="end" fill="#007562">11.625×</text>
+<rect x="934" y="361" width="109" height="12" rx="3" fill="#ffffff"/>
+<rect x="934" y="361" width="109" height="12" rx="3" fill="#007562"/>
+<text x="1127" y="367" dy="0.34em" font-size="17" font-weight="700" text-anchor="end" fill="#007562">3.184×</text>
+<text x="48" y="407" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#132e40">Library reference</text>
+<rect x="266" y="401" width="109" height="12" rx="3" fill="#eff4f6"/>
+<rect x="266" y="401" width="90.0996" height="12" rx="3" fill="#ab4b0b"/>
+<text x="459" y="407" dy="0.34em" font-size="17" font-weight="400" text-anchor="end" fill="#132e40">1.792×</text>
+<text x="485" y="407" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">Unavailable</text>
+<rect x="704" y="401" width="109" height="12" rx="3" fill="#eff4f6"/>
+<rect x="704" y="401" width="109" height="12" rx="3" fill="#ab4b0b"/>
+<text x="897" y="407" dy="0.34em" font-size="17" font-weight="400" text-anchor="end" fill="#132e40">12.070×</text>
+<text x="934" y="407" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">Unavailable</text>
+<text x="38" y="451" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">The original cuSPARSE wrapper failed when the sparsity pattern changed. Its later repair is a separate measurement.</text>
+<path d="M36 477 H1164" fill="none" stroke="#d3dfe5" stroke-width="1.5"/>
+<rect x="36" y="495" width="35" height="30" rx="5" fill="#132e40"/>
+<text x="53.5" y="510" dy="0.34em" font-size="16" font-weight="700" text-anchor="middle" fill="#ffffff">2</text>
+<text x="84" y="510" dy="0.34em" font-size="21" font-weight="700" text-anchor="start" fill="#132e40">Same-card checks</text>
+<text x="1160" y="510" dy="0.34em" font-size="16" font-weight="400" text-anchor="end" fill="#496071">Reference time divided by V13 time   /   above 1× favors V13</text>
+<rect x="38" y="544" width="14" height="14" rx="2" fill="#2460a7"/>
+<text x="61" y="551" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">ABBA</text>
+<rect x="141" y="544" width="14" height="14" rx="2" fill="#007562"/>
+<text x="164" y="551" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#132e40">BAAB</text>
+<path d="M424.0 570 V737" fill="none" stroke="#496071" stroke-width="2"/>
+<text x="424" y="551" dy="0.34em" font-size="15" font-weight="700" text-anchor="middle" fill="#496071">1×</text>
+<path d="M526.5 570 V737" fill="none" stroke="#d3dfe5" stroke-width="1"/>
+<text x="526.5" y="551" dy="0.34em" font-size="15" font-weight="700" text-anchor="middle" fill="#496071">1.25×</text>
+<path d="M629.0 570 V737" fill="none" stroke="#d3dfe5" stroke-width="1"/>
+<text x="629" y="551" dy="0.34em" font-size="15" font-weight="700" text-anchor="middle" fill="#496071">1.5×</text>
+<path d="M731.5 570 V737" fill="none" stroke="#d3dfe5" stroke-width="1"/>
+<text x="731.5" y="551" dy="0.34em" font-size="15" font-weight="700" text-anchor="middle" fill="#496071">1.75×</text>
+<path d="M834.0 570 V737" fill="none" stroke="#d3dfe5" stroke-width="1"/>
+<text x="834" y="551" dy="0.34em" font-size="15" font-weight="700" text-anchor="middle" fill="#496071">2×</text>
+<path d="M936.5 570 V737" fill="none" stroke="#d3dfe5" stroke-width="1"/>
+<text x="936.5" y="551" dy="0.34em" font-size="15" font-weight="700" text-anchor="middle" fill="#496071">2.25×</text>
+<text x="1149" y="551" dy="0.34em" font-size="16" font-weight="700" text-anchor="end" fill="#496071">Mean   /   wins</text>
+<text x="38" y="587" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#132e40">GEMM vs original GPU</text>
+<text x="38" y="608" dy="0.34em" font-size="15" font-weight="400" text-anchor="start" fill="#496071">Original shapes</text>
+<circle cx="920.37" cy="580" r="4.6" stroke="white" stroke-width="0.8" fill="#2460a7"/>
+<circle cx="925.30" cy="600" r="4.6" stroke="white" stroke-width="0.8" fill="#007562"/>
+<circle cx="909.33" cy="585" r="4.6" stroke="white" stroke-width="0.8" fill="#2460a7"/>
+<circle cx="938.32" cy="605" r="4.6" stroke="white" stroke-width="0.8" fill="#007562"/>
+<circle cx="850.16" cy="590" r="4.6" stroke="white" stroke-width="0.8" fill="#2460a7"/>
+<circle cx="808.59" cy="610" r="4.6" stroke="white" stroke-width="0.8" fill="#007562"/>
+<circle cx="889.15" cy="585" r="4.6" stroke="white" stroke-width="0.8" fill="#2460a7"/>
+<circle cx="910.01" cy="605" r="4.6" stroke="white" stroke-width="0.8" fill="#007562"/>
+<circle cx="864.38" cy="590" r="4.6" stroke="white" stroke-width="0.8" fill="#2460a7"/>
+<circle cx="829.43" cy="610" r="4.6" stroke="white" stroke-width="0.8" fill="#007562"/>
+<circle cx="896.82" cy="580" r="4.6" stroke="white" stroke-width="0.8" fill="#2460a7"/>
+<circle cx="939.09" cy="600" r="4.6" stroke="white" stroke-width="0.8" fill="#007562"/>
+<circle cx="826.81" cy="590" r="4.6" stroke="white" stroke-width="0.8" fill="#2460a7"/>
+<circle cx="817.63" cy="610" r="4.6" stroke="white" stroke-width="0.8" fill="#007562"/>
+<circle cx="951.52" cy="580" r="4.6" stroke="white" stroke-width="0.8" fill="#2460a7"/>
+<circle cx="897.15" cy="600" r="4.6" stroke="white" stroke-width="0.8" fill="#007562"/>
+<circle cx="911.70" cy="585" r="4.6" stroke="white" stroke-width="0.8" fill="#2460a7"/>
+<circle cx="891.09" cy="605" r="4.6" stroke="white" stroke-width="0.8" fill="#007562"/>
+<text x="1149" y="595" dy="0.34em" font-size="17" font-weight="700" text-anchor="end" fill="#132e40">2.128×   /   18/18</text>
+<text x="38" y="645" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#132e40">GEMM vs OpenTuner</text>
+<text x="38" y="666" dy="0.34em" font-size="15" font-weight="400" text-anchor="start" fill="#496071">Second shapes</text>
+<circle cx="609.72" cy="638" r="4.6" stroke="white" stroke-width="0.8" fill="#2460a7"/>
+<circle cx="597.89" cy="658" r="4.6" stroke="white" stroke-width="0.8" fill="#007562"/>
+<circle cx="634.17" cy="643" r="4.6" stroke="white" stroke-width="0.8" fill="#2460a7"/>
+<circle cx="706.92" cy="663" r="4.6" stroke="white" stroke-width="0.8" fill="#007562"/>
+<circle cx="622.89" cy="648" r="4.6" stroke="white" stroke-width="0.8" fill="#2460a7"/>
+<circle cx="627.92" cy="668" r="4.6" stroke="white" stroke-width="0.8" fill="#007562"/>
+<circle cx="675.71" cy="643" r="4.6" stroke="white" stroke-width="0.8" fill="#2460a7"/>
+<circle cx="698.90" cy="663" r="4.6" stroke="white" stroke-width="0.8" fill="#007562"/>
+<circle cx="624.73" cy="648" r="4.6" stroke="white" stroke-width="0.8" fill="#2460a7"/>
+<circle cx="648.38" cy="668" r="4.6" stroke="white" stroke-width="0.8" fill="#007562"/>
+<circle cx="582.23" cy="638" r="4.6" stroke="white" stroke-width="0.8" fill="#2460a7"/>
+<circle cx="594.64" cy="658" r="4.6" stroke="white" stroke-width="0.8" fill="#007562"/>
+<circle cx="626.34" cy="648" r="4.6" stroke="white" stroke-width="0.8" fill="#2460a7"/>
+<circle cx="616.54" cy="668" r="4.6" stroke="white" stroke-width="0.8" fill="#007562"/>
+<circle cx="579.02" cy="638" r="4.6" stroke="white" stroke-width="0.8" fill="#2460a7"/>
+<circle cx="576.77" cy="658" r="4.6" stroke="white" stroke-width="0.8" fill="#007562"/>
+<circle cx="709.29" cy="643" r="4.6" stroke="white" stroke-width="0.8" fill="#2460a7"/>
+<circle cx="671.66" cy="663" r="4.6" stroke="white" stroke-width="0.8" fill="#007562"/>
+<text x="1149" y="653" dy="0.34em" font-size="17" font-weight="700" text-anchor="end" fill="#132e40">1.508×   /   18/18</text>
+<text x="38" y="703" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#132e40">SpMV vs OpenTuner</text>
+<text x="38" y="724" dy="0.34em" font-size="15" font-weight="400" text-anchor="start" fill="#496071">Second shapes</text>
+<circle cx="457.26" cy="696" r="4.6" stroke="white" stroke-width="0.8" fill="#2460a7"/>
+<circle cx="401.91" cy="716" r="4.6" stroke="white" stroke-width="0.8" fill="#007562"/>
+<circle cx="488.67" cy="701" r="4.6" stroke="white" stroke-width="0.8" fill="#2460a7"/>
+<circle cx="525.63" cy="721" r="4.6" stroke="white" stroke-width="0.8" fill="#007562"/>
+<circle cx="531.35" cy="706" r="4.6" stroke="white" stroke-width="0.8" fill="#2460a7"/>
+<circle cx="479.83" cy="726" r="4.6" stroke="white" stroke-width="0.8" fill="#007562"/>
+<circle cx="506.08" cy="701" r="4.6" stroke="white" stroke-width="0.8" fill="#2460a7"/>
+<circle cx="498.93" cy="721" r="4.6" stroke="white" stroke-width="0.8" fill="#007562"/>
+<circle cx="501.72" cy="706" r="4.6" stroke="white" stroke-width="0.8" fill="#2460a7"/>
+<circle cx="491.99" cy="726" r="4.6" stroke="white" stroke-width="0.8" fill="#007562"/>
+<circle cx="388.09" cy="696" r="4.6" stroke="white" stroke-width="0.8" fill="#2460a7"/>
+<circle cx="414.29" cy="716" r="4.6" stroke="white" stroke-width="0.8" fill="#007562"/>
+<circle cx="530.89" cy="706" r="4.6" stroke="white" stroke-width="0.8" fill="#2460a7"/>
+<circle cx="489.05" cy="726" r="4.6" stroke="white" stroke-width="0.8" fill="#007562"/>
+<circle cx="483.72" cy="696" r="4.6" stroke="white" stroke-width="0.8" fill="#2460a7"/>
+<circle cx="491.57" cy="716" r="4.6" stroke="white" stroke-width="0.8" fill="#007562"/>
+<circle cx="404.50" cy="701" r="4.6" stroke="white" stroke-width="0.8" fill="#2460a7"/>
+<circle cx="422.02" cy="721" r="4.6" stroke="white" stroke-width="0.8" fill="#007562"/>
+<text x="1149" y="711" dy="0.34em" font-size="17" font-weight="700" text-anchor="end" fill="#132e40">1.113×   /   13/18</text>
+<text x="38" y="762" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">Each point is one timing order within a paired block. The 18 points per row come from three searches and three blocks per search.</text>
+<path d="M36 790 H1164" fill="none" stroke="#d3dfe5" stroke-width="1.5"/>
+<rect x="36" y="811" width="35" height="30" rx="5" fill="#132e40"/>
+<text x="53.5" y="826" dy="0.34em" font-size="16" font-weight="700" text-anchor="middle" fill="#ffffff">3</text>
+<text x="84" y="826" dy="0.34em" font-size="21" font-weight="700" text-anchor="start" fill="#132e40">What do four model slots add?</text>
+<text x="1160" y="826" dy="0.34em" font-size="16" font-weight="400" text-anchor="end" fill="#496071">Template-only time divided by V13 time   /   above 1× favors V13</text>
+<text x="48" y="867" dy="0.34em" font-size="16" font-weight="700" text-anchor="start" fill="#496071">Input suite</text>
+<text x="359" y="867" dy="0.34em" font-size="16" font-weight="700" text-anchor="middle" fill="#496071">GEMM + SiLU</text>
+<text x="541" y="867" dy="0.34em" font-size="16" font-weight="700" text-anchor="middle" fill="#496071">CSR SpMV</text>
+<text x="712" y="867" dy="0.34em" font-size="16" font-weight="700" text-anchor="middle" fill="#496071">SDPA</text>
+<text x="886" y="867" dy="0.34em" font-size="16" font-weight="700" text-anchor="middle" fill="#496071">ABBA mean</text>
+<text x="1074" y="867" dy="0.34em" font-size="16" font-weight="700" text-anchor="middle" fill="#496071">BAAB mean</text>
+<rect x="36" y="889" width="1128" height="36" rx="4" fill="#eff4f6"/>
+<text x="48" y="907" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#132e40">Original</text>
+<text x="359" y="907" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#ab4b0b">0.979×</text>
+<text x="541" y="907" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#ab4b0b">0.971×</text>
+<text x="712" y="907" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#ab4b0b">0.996×</text>
+<text x="886" y="907" dy="0.34em" font-size="17" font-weight="700" text-anchor="middle" fill="#ab4b0b">0.982×</text>
+<text x="1074" y="907" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#007562">1.006×</text>
+<text x="48" y="945" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#132e40">Second</text>
+<text x="359" y="945" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#ab4b0b">0.995×</text>
+<text x="541" y="945" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#ab4b0b">0.974×</text>
+<text x="712" y="945" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#007562">1.013×</text>
+<text x="886" y="945" dy="0.34em" font-size="17" font-weight="700" text-anchor="middle" fill="#ab4b0b">0.994×</text>
+<text x="1074" y="945" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#ab4b0b">0.985×</text>
+<rect x="36" y="965" width="1128" height="36" rx="4" fill="#eff4f6"/>
+<text x="48" y="983" dy="0.34em" font-size="17" font-weight="700" text-anchor="start" fill="#132e40">Third</text>
+<text x="359" y="983" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#ab4b0b">0.980×</text>
+<text x="541" y="983" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#ab4b0b">0.965×</text>
+<text x="712" y="983" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#007562">1.009×</text>
+<text x="886" y="983" dy="0.34em" font-size="17" font-weight="700" text-anchor="middle" fill="#ab4b0b">0.984×</text>
+<text x="1074" y="983" dy="0.34em" font-size="17" font-weight="400" text-anchor="middle" fill="#ab4b0b">0.976×</text>
+<text x="38" y="1026" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#132e40">Both searches used 12 slots. The control used four template combinations in place of model edits. Identical choices in 2/9 searches.</text>
+<text x="38" y="1056" dy="0.34em" font-size="16" font-weight="400" text-anchor="start" fill="#496071">Post hoc comparison on known inputs. The original suite has three blocks per search, the other suites one. Inference costs differ.</text>
+</svg>

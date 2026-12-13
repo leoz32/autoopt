@@ -414,6 +414,9 @@ def history(revision):
 
 
 def inspect():
+    from verify_multiseed import verify_multiseed
+    from verify_ablation import verify_ablation
+
     total = files = expanded = largest = 0
     for path in sorted(ROOT.rglob("*")):
         rel = path.relative_to(ROOT)
@@ -464,8 +467,8 @@ def inspect():
         ):
             raise ValueError("Missing Studio capture")
     figures = ROOT / "docs/figures"
-    if {p.name for p in figures.glob("*.svg")} != {f"f{i}.svg" for i in range(1, 11)}:
-        raise ValueError("Expected ten generated SVG figures")
+    if {p.name for p in figures.glob("*.svg")} != {f"f{i}.svg" for i in range(1, 12)}:
+        raise ValueError("Expected eleven generated SVG figures")
     if total >= 30_000_000:
         raise ValueError(f"Release payload is {total:,} bytes (limit 30 MB)")
     return dict(
@@ -475,6 +478,8 @@ def inspect():
         expanded_records_checked=expanded,
         verified_study_manifests=verify_current_records(),
         verified_v10_records=verify_v10(),
+        verified_v13_records=verify_multiseed(),
+        verified_v14_records=verify_ablation(),
         verified_platform_records=verify_platforms(),
         credential_matches=0,
         cjk_matches=0,

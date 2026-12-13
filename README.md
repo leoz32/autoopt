@@ -9,7 +9,7 @@ AutoOpt searches for changes to GPU programs, simulated microarchitecture and ho
 
 A faster sparse kernel can lose its advantage when the caller sorts rows and restores output order. A routing algorithm can win on query time and lose on process time. AutoOpt records both measurements, preserves failed predictions and evaluates the selected implementation on a reserved input.
 
-[Quickstart](#quickstart) · [GPU targets](#gpu-targets) · [Studio gallery](#web-studio) · [Results](#recorded-experiments) · [Offline verification](#offline-verification)
+[Quickstart](#quickstart) · [GPU targets](#gpu-targets) · [Studio gallery](#web-studio) · [Three-seed CUDA results](#a100-three-seed-cuda-comparison) · [Results](#recorded-experiments) · [Offline verification](#offline-verification)
 
 ## Universal NVIDIA GPU Target Selector & Auto-Detection
 
@@ -198,9 +198,38 @@ Across 36 three-seed CycleSim evolution trajectories (`B = 6 → 12 → 18`) rem
 | `OpenTuner-style` (AUC-Bandit) | Ampere `sm_86` (6 CUDA, 3 seeds) | 1.513× | 1.681× | 1.692× (`1.668..1.748`) | 0 |
 | `OpenTuner-style` (AUC-Bandit) | Ampere `sm_80` (6 CUDA, 3 seeds) | 1.760× | 1.596× | 1.673× (`1.609..1.679`) | 0 |
 
-### Matched A100 evaluation
+### A100 three-seed CUDA comparison
 
-AutoOpt-Evolve V11 tests whether a transfer policy carries over to a larger request. V12 adds cooperative kernel proposals to the CUDA search. All model searches used the same Codex Luna route and a budget of 12 decisions over three generations. The earlier fixed-axis and profile-gated searches, Naive AI, Kernel-Only, OpenTuner and library controls were replayed from their exact selected sources. Each row measures a separately chosen implementation. CUDA uses one search seed (101). The three workloads are different operations, not independent search replications.
+On the original inputs, V13 reduced warm request time by **3.184×** relative to the original GPU programs, averaged geometrically across GEMM with bias and SiLU, CSR SpMV and scaled dot-product attention (SDPA). OpenTuner reached **2.111×** on the same comparison. GEMM improved by **2.205×, 2.325× and 1.988×** for search seeds 101, 202 and 303. These are A100 measurements. The wider `sm_70–sm_120` range describes device discovery and code targeting.
+
+| Search or reference | GEMM + SiLU | CSR SpMV | SDPA | Overall | Reverse order | Second suite | Third suite |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Kernel-Only | 1.221× | 1.013× | 1.252× | 1.157× | 1.152× | 1.174× | — |
+| Naive AI | 1.186× | 0.991× | 2.519× | 1.436× | 1.460× | 1.447× | — |
+| OpenTuner | 1.249× | 1.109× | 6.787× | 2.111× | 2.063× | 2.014× | 2.120× |
+| V12 cooperative | 1.682× | 1.150× | 9.318× | 2.622× | 2.680× | 2.750× | — |
+| **V13** | **2.168×** | **1.280×** | **11.625×** | **3.184×** | **3.198×** | **2.894×** | **3.184×** |
+| Library reference | 1.792× | — | 12.070× | — | — | — | — |
+
+**Measurement.** Each search has three generations of four decisions. Model-assisted runs used Codex Luna. Some seed-101 controls reuse earlier sealed sources. Each suite fixes one input seed for every selected program. ABBA compares the original GPU program (A) with the selection (B) on one card, then BAAB checks the reverse order. Within each order we average two A/B ratios of seven-request arm medians. The overall columns use geometric means across searches and workloads. Each request includes all input and output transfers. Initial buffer registration and other first-call costs are outside the timed steady state. The separate CUPTI kernel activity ratios for V13 are 3.920×, 2.302× and 20.598× respectively.
+
+**Which changes survived?** V13 spends eight slots on generated changes to thread geometry, buffer registration and scheduling. Four slots allow model edits to CUDA C++. All nine selections registered host buffers. Only CSR seed 202 used multiple chunks. No GEMM winner overlapped multiple chunks. The nine selections contain seven distinct source texts. Six were first selected from automatic proposals, three from model edits. The automatic GEMM choice for seed 303 inherited a model-edited kernel. Source attribution alone cannot estimate the benefit of model calls.
+
+**Direct checks.** In a separate comparison, V13 beat the original GEMM program by 2.128× across both orders (18/18). On the second suite, V13 beat OpenTuner directly by 1.508× on GEMM (18/18) and 1.113× on CSR (13/18). Excluding seed 303, where OpenTuner retained the original CSR code at validation, the latter margin was 1.074× (7/12). Each count includes both orders of three blocks for each search. The second suite also exposes a regression against V12 on CSR (1.196× vs 1.315× relative to the original GPU program). The third suite compared V13, OpenTuner and library references only.
+
+![Original A100 request speedups, all direct timing orders and a matched-slot template comparison](docs/figures/f11.svg)
+
+**Matched-slot follow-up.** The V14 control keeps eight automatic decisions. In the four remaining slots, it recombines previously emitted kernels and host code using only the current search's L1 times. It uses the same two-pair L2 gate and makes zero model calls. We froze all nine choices before timing them directly against the V13 choices. The input suites were already known. The comparison matches search slots, with different inference and time costs.
+
+**The four model slots showed no consistent advantage.** On the original suite, the template-only time divided by V13 time was 0.982× in ABBA order and 1.006× in BAAB order. V13 won 26 of 54 timing orders. The seven searches with different selected sources gave 0.989× across both orders. The two with identical sources gave 1.010×. On the second and third suites the primary ratios were 0.994× and 0.984×. The comparison with OpenTuner measures the full search policy. Three seeds per workload cannot establish equivalence.
+
+**Library validation.** The cuBLAS controls include the SiLU epilogue or a separate softmax between two batched products. The original cuSPARSE wrapper failed all three changed-pattern checks, leaving 114 of 117 valid replay cells. Fixed structure with changed values passed. Rebuilding just the CSR descriptor on each call passed the full changed-pattern check on all three suites. Charging that work to the request gave ABBA / BAAB speedups of 1.039× / 1.026×, 0.975× / 0.994× and 1.267× / 0.977×. These post hoc results remain separate. A dash denotes an unmeasured comparison or an excluded invalid result. Library controls use their own host paths and give reference points for those implementations.
+
+[Three-seed summary](autoopt/runs/paper-v13-multiseed/v13_summary.json) · [Selections and raw arms](autoopt/runs/paper-v13-multiseed/v13_sessions.json.xz) · [Follow-up summary](autoopt/runs/paper-v14-ablation/v14_summary.json) · [Template and CSR observations](autoopt/runs/paper-v14-ablation/v14_sessions.json.xz)
+
+### Earlier single-seed CUDA and three-seed routing evaluation
+
+AutoOpt-Evolve V11 tests whether a transfer policy carries over to a larger request. V12 adds cooperative kernel proposals to the CUDA search. All model searches used the same Codex Luna route and a budget of 12 decisions over three generations. The earlier fixed-axis and profile-gated searches, Naive AI, Kernel-Only, OpenTuner and library controls were replayed from their exact selected sources. Each row measures a separately chosen implementation. This earlier CUDA comparison uses one search seed (101).
 
 V11 tests direct registration of stable caller buffers and charges a slot for that edit. V12 is a separate model-assisted search. Its five automatic slots use a kernel and host factorial and two additional block sizes from the same code generator available to OpenTuner. It uses no tuner scores. The other seven slots allow direct CUDA C++ edits. Both versions were frozen before the first replay. All slots count, including rejected code and automatic proposals.
 
@@ -219,7 +248,7 @@ The reference and candidate run in ABBA order on a single device. Each arm repor
 
 A star marks the original reference program retained by validation. Its measured ratio can differ from one due to timing noise. GEMM uses cuBLAS with an activation epilogue, SpMV uses cuSPARSE and SDPA uses two batched cuBLAS products with explicit softmax. These controls use the original transfer path. With identical registered transfers on the new shapes, the geometric mean of OpenTuner latency divided by V11 latency is 1.146×. The same comparison with the library is 0.803×.
 
-In a post hoc extension, we repeated the shared-host experiment with the V12 kernel. Relative to that kernel, the ratios of OpenTuner and library latency to V12 latency were 1.188× and 0.791× (geometric means). The SDPA fast path was validated only at head dimension 64. Other head dimensions are outside the validated domain.
+In a post hoc extension, we repeated the shared-host experiment with the V12 kernel. Relative to that kernel, the ratios of OpenTuner and library latency to V12 latency were 1.188× and 0.791× (geometric means). The earlier SDPA experiment covers head dimension 64. The third suite above also tests dimension 96 for the listed methods.
 
 Routing uses a common packed capacity domain of 16, 32 and 64. V11 merges equivalent execution settings on the development data. V12 changes only the CUDA search and shares these routing measurements. Each entry gives speedup over CPU Dijkstra in the canonical tile order. Every arm checks status, length and the exact arc sequence for 59 queries over 12 files. Ten files reuse unweighted adjacency seen in development. The edge-weighted graphs differ. Permuting the same files tests sensitivity to order.
 
@@ -233,7 +262,7 @@ Routing uses a common packed capacity domain of 16, 32 and 64. V11 merges equiva
 
 The operational criterion requires a CUDA geometric mean at least 10% above Naive AI and at least equal to Kernel-Only and OpenTuner. Both routing summaries must exceed Naive AI and Kernel-Only by at least 10%. These are effect sizes. Three routing seeds do not establish statistical significance.
 
-Both controllers met the joint criterion. On the original shapes V12 achieved 1.315× the geometric mean speedup of OpenTuner. On the additional shapes SDPA accounted for the advantage over OpenTuner. GEMM and SpMV were both slower. With the same registered transfers, the library remained faster overall.
+Both V11 and V12 met the earlier joint criterion. On the original shapes V12 achieved 1.315× the geometric mean speedup of OpenTuner. On the additional shapes SDPA accounted for the advantage over OpenTuner. GEMM and SpMV were both slower. With the same registered transfers, the library remained faster overall.
 
 On routing, V11 reduced the geometric mean GPU wall time relative to Naive AI by a factor of 1.241. Seed 202 was effectively tied (34.015 vs 33.978 ms). The prior gated controller led on the canonical order, while V11 led after permutation. V11 and V12 share these routing results.
 
@@ -275,6 +304,8 @@ Run the release check in a fresh full clone before creating local run state. It 
 
 ```sh
 python3 -B tools/check_publication.py
+python3 -B tools/verify_multiseed.py
+python3 -B tools/verify_ablation.py
 python3 -B tools/release_check.py --history HEAD
 python3 -B -m autoopt.v2.check_gpu_targets
 python3 -B -m autoopt.v2.verify_gpu
@@ -282,6 +313,15 @@ python3 -B -m autoopt.web.check_http
 python3 -B tools/render_figures.py
 git diff --exit-code -- docs/figures
 ```
+
+To inspect a sealed implementation on Linux or macOS, extract its exact CUDA translation units, changed-input checks and timing records into a new directory. These commands validate the archive digests and use no GPU or model. The original vendor CSR record retains the failed validation and has no score.
+
+```sh
+python3 -B tools/extract_cuda.py --workload open_gemm_silu --method stream_evolve --seed 101 --output ../gemm-s101
+python3 -B tools/extract_cuda.py --workload open_spmv_csr --method vendor_refresh --output ../csr-refresh
+```
+
+The archives include all selected sources. Some earlier intermediate Naive AI and Kernel-Only trials retain identifiers, checks and metrics only. The multiseed ledger records 228 model calls, 222 replies, five errors and one interrupted call without a final receipt.
 
 For interactive tests install Chrome or Chromium and a recent Node.js with global WebSocket support. Set `CHROME_EXECUTABLE` when needed. Run `python3 -B -m autoopt.web.check_ui` and `python3 -B -m autoopt.web.check_platforms --browser`. Use `check_ui --capture-demo` through the same module to refresh the gallery.
 
