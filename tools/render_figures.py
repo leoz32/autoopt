@@ -1,8 +1,10 @@
 """Render the Studio figures from the public evidence using Python alone."""
 
 import json
+import sys
 from html import escape
 from itertools import permutations
+from math import log2
 from pathlib import Path
 from statistics import geometric_mean, mean
 
@@ -1266,12 +1268,69 @@ def multiseed_a100(study, ablation):
     f.save(11)
 
 
+def paired_requests():
+    """Show reference dependence and equal-work timing on separate scales."""
+    sys.path.insert(0, str(ROOT))
+    try:
+        from autoopt.v2.paired_evidence import results
+    finally:
+        sys.path.pop(0)
+    data = results()
+    six = data["six"]
+    f = Figure(
+        692,
+        "What changes the measured gain?",
+        "Each point divides reference time by candidate time. A ratio above 1 favors the candidate.",
+    )
+    f.box(36, 112, 1128, 258, PALE, 10)
+    f.text(58, 143, "A100   /   Six search seeds per workload", 22, INK, True)
+    f.text(58, 174, "Equal work across GEMM, CSR SpMV and attention. Matching compilation keys contribute a ratio of 1.", 17, MUTED)
+    f.row(210, [(158, "Reference / candidate"), (886, "New values"), (1052, "New sizes")], 16, MUTED, True)
+
+    def x(v):
+        return 346 + (v - .90)*3000
+
+    for v in (.90, .95, 1., 1.03, 1.05):
+        pos=x(v)
+        f.path(f"M{pos:g} 228 V350", INK if v==1 else GRID, 2 if v==1 else 1)
+        f.text(pos, 210, f"{v:.2f}", 15, MUTED, v==1, "middle")
+    for i,(role,label) in enumerate((("TN","Template / Neutral"), ("TH","Template / Guided"), ("MH","Full menu / Guided"))):
+        y = 246+43*i
+        f.text(58, y, label, 18, INK, True)
+        for j, (p, color) in enumerate((("data", BLUE), ("resize", TEAL))):
+            value = six["panels"][p][role]["combined"]["gm"][0]
+            row=y-6+12*j
+            f.path(f"M{x(1):g} {row} H{x(value):.2f}", color, 3)
+            f.box(x(value)-5, row-5, 10, 10, color, 5 if j==0 else 0)
+            f.text(886+166*j, y, f"{value:.3f}×", 21, color, True, "middle")
+    f.text(58, 406, "Shared H20   /   Two views of the same requests", 22, INK, True)
+    f.text(58, 437, "Original divided by jointly optimized time. The logarithmic scale spans 1× to 128×.", 17, MUTED)
+    f.row(474, [(886, "Arm medians"), (1052, "Equal work")], 16, MUTED, True)
+    for j in range(8):
+        pos=305+70*j
+        f.path(f"M{pos:g} 492 V618", GRID, 1)
+        f.text(pos, 474, str(2**j), 15, MUTED, False, "middle")
+    for i,(task,label) in enumerate((("GEMM","GEMM + SiLU"), ("CSR","CSR SpMV"), ("SDPA","Attention"))):
+        row = data["crossed"]["H20"][task]
+        y=509+45*i
+        f.text(58, y, label, 18, INK, True)
+        a,b=(305+70*log2(row[k]) for k in ("joint","total"))
+        f.path(f"M{a:.2f} {y} H{b:.2f}", GRID, 5)
+        for j,(v,p,color) in enumerate(((row["joint"],a,AMBER),(row["total"],b,TEAL))):
+            f.box(p-6, y-6, 12,12,color,6 if j==0 else 0)
+            f.text(886+166*j, y, f"{v:.2f}×", 21, color, True, "middle")
+    f.path("M36 638 H1164", GRID, 1)
+    f.text(58, 664, "Equal work includes every timed request. The full menu uses a separate search budget.", 17, MUTED)
+    f.save(12)
+
+
 def main():
     OUTPUT.mkdir(parents=True, exist_ok=True)
     sim = read(STUDY / "sim/summary.json")
     cuda = read(STUDY / "cuda/summary.json")
     eda = read(STUDY / "eda/summary.json")
     v10 = read(V10_PATH)
+    paired_requests()
     architecture(v10)
     workflow()
     matrix(sim["sessions"] + cuda["sessions"] + eda["sessions"])

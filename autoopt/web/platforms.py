@@ -15,7 +15,7 @@ from ..v2.schemas import ROOT, RUNS
 STUDY = RUNS / "paper-exp10-platforms"
 V10 = RUNS / "paper-v10-self-evolving"
 FIGURES = ROOT.parent / "docs" / "figures"
-FIGURE_IDS = range(1, 12)
+FIGURE_IDS = range(1, 13)
 TASKS = {
     "cuda_flash_attention": "1 · Flash attention",
     "cuda_gemm_epilogue": "2 · GEMM epilogue",

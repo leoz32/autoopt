@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="692" viewBox="0 0 1200 692" role="img" aria-labelledby="title description">
+<title id="title">What changes the measured gain?</title>
+<desc id="description">Each point divides reference time by candidate time. A ratio above 1 favors the candidate.</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#496071"/></marker></defs>
+<rect x="0" y="0" width="1200" height="692" rx="0" fill="#ffffff"/>
+<text x="36" y="43" dy="0.34em" font-size="29" font-weight="700" text-anchor="start" fill="#132e40">What changes the measured gain?</text>
+<text x="36" y="78" dy="0.34em" font-size="18" font-weight="400" text-anchor="start" fill="#496071">Each point divides reference time by candidate time. A ratio above 1 favors the candidate.</text>
+<rect x="36" y="112" width="1128" height="258" rx="10" fill="#eff4f6"/>
+<text x="58" y="143" dy="0.34em" font-size="22" font-weight="700" text-anchor="start" fill="#132e40">A100   /   Six search seeds per workload</text>
+<text x="58" y="174" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">Equal work across GEMM, CSR SpMV and attention. Matching compilation keys contribute a ratio of 1.</text>
+<text x="158" y="210" dy="0.34em" font-size="16" font-weight="700" text-anchor="middle" fill="#496071">Reference / candidate</text>
+<text x="886" y="210" dy="0.34em" font-size="16" font-weight="700" text-anchor="middle" fill="#496071">New values</text>
+<text x="1052" y="210" dy="0.34em" font-size="16" font-weight="700" text-anchor="middle" fill="#496071">New sizes</text>
+<path d="M346 228 V350" fill="none" stroke="#d3dfe5" stroke-width="1"/>
+<text x="346" y="210" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#496071">0.90</text>
+<path d="M496 228 V350" fill="none" stroke="#d3dfe5" stroke-width="1"/>
+<text x="496" y="210" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#496071">0.95</text>
+<path d="M646 228 V350" fill="none" stroke="#132e40" stroke-width="2"/>
+<text x="646" y="210" dy="0.34em" font-size="15" font-weight="700" text-anchor="middle" fill="#496071">1.00</text>
+<path d="M736 228 V350" fill="none" stroke="#d3dfe5" stroke-width="1"/>
+<text x="736" y="210" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#496071">1.03</text>
+<path d="M796 228 V350" fill="none" stroke="#d3dfe5" stroke-width="1"/>
+<text x="796" y="210" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#496071">1.05</text>
+<text x="58" y="246" dy="0.34em" font-size="18" font-weight="700" text-anchor="start" fill="#132e40">Template / Neutral</text>
+<path d="M646 240 H662.36" fill="none" stroke="#2460a7" stroke-width="3"/>
+<rect x="657.357" y="235" width="10" height="10" rx="5" fill="#2460a7"/>
+<text x="886" y="246" dy="0.34em" font-size="21" font-weight="700" text-anchor="middle" fill="#2460a7">1.005×</text>
+<path d="M646 252 H651.37" fill="none" stroke="#007562" stroke-width="3"/>
+<rect x="646.367" y="247" width="10" height="10" rx="0" fill="#007562"/>
+<text x="1052" y="246" dy="0.34em" font-size="21" font-weight="700" text-anchor="middle" fill="#007562">1.002×</text>
+<text x="58" y="289" dy="0.34em" font-size="18" font-weight="700" text-anchor="start" fill="#132e40">Template / Guided</text>
+<path d="M646 283 H750.98" fill="none" stroke="#2460a7" stroke-width="3"/>
+<rect x="745.978" y="278" width="10" height="10" rx="5" fill="#2460a7"/>
+<text x="886" y="289" dy="0.34em" font-size="21" font-weight="700" text-anchor="middle" fill="#2460a7">1.035×</text>
+<path d="M646 295 H699.52" fill="none" stroke="#007562" stroke-width="3"/>
+<rect x="694.521" y="290" width="10" height="10" rx="0" fill="#007562"/>
+<text x="1052" y="289" dy="0.34em" font-size="21" font-weight="700" text-anchor="middle" fill="#007562">1.018×</text>
+<text x="58" y="332" dy="0.34em" font-size="18" font-weight="700" text-anchor="start" fill="#132e40">Full menu / Guided</text>
+<path d="M646 326 H431.37" fill="none" stroke="#2460a7" stroke-width="3"/>
+<rect x="426.365" y="321" width="10" height="10" rx="5" fill="#2460a7"/>
+<text x="886" y="332" dy="0.34em" font-size="21" font-weight="700" text-anchor="middle" fill="#2460a7">0.928×</text>
+<path d="M646 338 H438.98" fill="none" stroke="#007562" stroke-width="3"/>
+<rect x="433.98" y="333" width="10" height="10" rx="0" fill="#007562"/>
+<text x="1052" y="332" dy="0.34em" font-size="21" font-weight="700" text-anchor="middle" fill="#007562">0.931×</text>
+<text x="58" y="406" dy="0.34em" font-size="22" font-weight="700" text-anchor="start" fill="#132e40">Shared H20   /   Two views of the same requests</text>
+<text x="58" y="437" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">Original divided by jointly optimized time. The logarithmic scale spans 1× to 128×.</text>
+<text x="886" y="474" dy="0.34em" font-size="16" font-weight="700" text-anchor="middle" fill="#496071">Arm medians</text>
+<text x="1052" y="474" dy="0.34em" font-size="16" font-weight="700" text-anchor="middle" fill="#496071">Equal work</text>
+<path d="M305 492 V618" fill="none" stroke="#d3dfe5" stroke-width="1"/>
+<text x="305" y="474" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#496071">1</text>
+<path d="M375 492 V618" fill="none" stroke="#d3dfe5" stroke-width="1"/>
+<text x="375" y="474" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#496071">2</text>
+<path d="M445 492 V618" fill="none" stroke="#d3dfe5" stroke-width="1"/>
+<text x="445" y="474" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#496071">4</text>
+<path d="M515 492 V618" fill="none" stroke="#d3dfe5" stroke-width="1"/>
+<text x="515" y="474" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#496071">8</text>
+<path d="M585 492 V618" fill="none" stroke="#d3dfe5" stroke-width="1"/>
+<text x="585" y="474" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#496071">16</text>
+<path d="M655 492 V618" fill="none" stroke="#d3dfe5" stroke-width="1"/>
+<text x="655" y="474" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#496071">32</text>
+<path d="M725 492 V618" fill="none" stroke="#d3dfe5" stroke-width="1"/>
+<text x="725" y="474" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#496071">64</text>
+<path d="M795 492 V618" fill="none" stroke="#d3dfe5" stroke-width="1"/>
+<text x="795" y="474" dy="0.34em" font-size="15" font-weight="400" text-anchor="middle" fill="#496071">128</text>
+<text x="58" y="509" dy="0.34em" font-size="18" font-weight="700" text-anchor="start" fill="#132e40">GEMM + SiLU</text>
+<path d="M713.44 509 H423.38" fill="none" stroke="#d3dfe5" stroke-width="5"/>
+<rect x="707.437" y="503" width="12" height="12" rx="6" fill="#ab4b0b"/>
+<text x="886" y="509" dy="0.34em" font-size="21" font-weight="700" text-anchor="middle" fill="#ab4b0b">57.08×</text>
+<rect x="417.377" y="503" width="12" height="12" rx="0" fill="#007562"/>
+<text x="1052" y="509" dy="0.34em" font-size="21" font-weight="700" text-anchor="middle" fill="#007562">3.23×</text>
+<text x="58" y="554" dy="0.34em" font-size="18" font-weight="700" text-anchor="start" fill="#132e40">CSR SpMV</text>
+<path d="M416.18 554 H405.41" fill="none" stroke="#d3dfe5" stroke-width="5"/>
+<rect x="410.176" y="548" width="12" height="12" rx="6" fill="#ab4b0b"/>
+<text x="886" y="554" dy="0.34em" font-size="21" font-weight="700" text-anchor="middle" fill="#ab4b0b">3.01×</text>
+<rect x="399.41" y="548" width="12" height="12" rx="0" fill="#007562"/>
+<text x="1052" y="554" dy="0.34em" font-size="21" font-weight="700" text-anchor="middle" fill="#007562">2.70×</text>
+<text x="58" y="599" dy="0.34em" font-size="18" font-weight="700" text-anchor="start" fill="#132e40">Attention</text>
+<path d="M779.67 599 H525.78" fill="none" stroke="#d3dfe5" stroke-width="5"/>
+<rect x="773.668" y="593" width="12" height="12" rx="6" fill="#ab4b0b"/>
+<text x="886" y="599" dy="0.34em" font-size="21" font-weight="700" text-anchor="middle" fill="#ab4b0b">109.97×</text>
+<rect x="519.781" y="593" width="12" height="12" rx="0" fill="#007562"/>
+<text x="1052" y="599" dy="0.34em" font-size="21" font-weight="700" text-anchor="middle" fill="#007562">8.90×</text>
+<path d="M36 638 H1164" fill="none" stroke="#d3dfe5" stroke-width="1"/>
+<text x="58" y="664" dy="0.34em" font-size="17" font-weight="400" text-anchor="start" fill="#496071">Equal work includes every timed request. The full menu uses a separate search budget.</text>
+</svg>

@@ -339,6 +339,8 @@ def verify_platforms():
         ("autoopt.v2.exp10_sim_report", "--verify"),
         ("autoopt.v2.verify_gpu",),
         ("autoopt.v2.check_gpu_targets",),
+        ("autoopt.v2.check_timeslice",),
+        ("autoopt.v2.paired_evidence",),
         ("autoopt.v2.v4_release_check",),
         ("autoopt.v2.check_eda",),
         ("autoopt.v2.check_flagships",),
@@ -467,8 +469,8 @@ def inspect():
         ):
             raise ValueError("Missing Studio capture")
     figures = ROOT / "docs/figures"
-    if {p.name for p in figures.glob("*.svg")} != {f"f{i}.svg" for i in range(1, 12)}:
-        raise ValueError("Expected eleven generated SVG figures")
+    if {p.name for p in figures.glob("*.svg")} != {f"f{i}.svg" for i in range(1, 13)}:
+        raise ValueError("Expected twelve generated SVG figures")
     if total >= 30_000_000:
         raise ValueError(f"Release payload is {total:,} bytes (limit 30 MB)")
     return dict(

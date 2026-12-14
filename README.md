@@ -9,7 +9,7 @@ AutoOpt searches for changes to GPU programs, simulated microarchitecture and ho
 
 A faster sparse kernel can lose its advantage when the caller sorts rows and restores output order. A routing algorithm can win on query time and lose on process time. AutoOpt records both measurements, preserves failed predictions and evaluates the selected implementation on a reserved input.
 
-[Quickstart](#quickstart) · [GPU targets](#gpu-targets) · [Studio gallery](#web-studio) · [Three-seed CUDA results](#a100-three-seed-cuda-comparison) · [Results](#recorded-experiments) · [Offline verification](#offline-verification)
+[Quickstart](#quickstart) · [GPU targets](#gpu-targets) · [Studio gallery](#web-studio) · [Paired CUDA measurements](#paired-cuda-measurements) · [Three-seed CUDA results](#a100-three-seed-cuda-comparison) · [Results](#recorded-experiments) · [Offline verification](#offline-verification)
 
 ## Universal NVIDIA GPU Target Selector & Auto-Detection
 
@@ -198,6 +198,18 @@ Across 36 three-seed CycleSim evolution trajectories (`B = 6 → 12 → 18`) rem
 | `OpenTuner-style` (AUC-Bandit) | Ampere `sm_86` (6 CUDA, 3 seeds) | 1.513× | 1.681× | 1.692× (`1.668..1.748`) | 0 |
 | `OpenTuner-style` (AUC-Bandit) | Ampere `sm_80` (6 CUDA, 3 seeds) | 1.760× | 1.596× | 1.673× (`1.609..1.679`) | 0 |
 
+### Paired CUDA measurements
+
+**How much do model edits add?** A direct A100 comparison gives the model four of twelve decisions. Two attention edits beat their immediate parents by 1.12–1.17×. The template and model-assisted searches picked identical source in six of nine comparisons. The raw template-to-model time ratios were 1.0350× and 1.0444× in the two timing orders. Giving identical source a ratio of one reduced these to 1.0238× and 1.0227×.
+
+**Does the advantage transfer?** We measured the selected programs from two three-seed cohorts on common fresh inputs. Neutral prompts specify the edit boundary. Guided prompts also suggest an algorithm, such as grouping attention updates. With identical compilation keys tied, Guided reached 1.035× relative to Template on new values and 1.018× on new sizes. Neutral reached 1.005× and 1.002×. No comparison cleared the 3% rule in both cohorts on both panels. The independently selected full-menu reference uses a different budget.
+
+![A100 six-seed changes by reference and H20 latency versus equal-work time](docs/figures/f12.svg)
+
+**Which time matters?** On one shared H20 partition, the median-based GEMM ratio was 57.08×. Summing the same number of requests on each side gave 3.23×. [Paired timing](autoopt/v2/deployment_timing.py) checks both orders and retains every long request. Its configurable 9 ms threshold flags timing risk. It does not estimate a hardware time slice.
+
+Run `python3 -B -m autoopt.v2.paired_evidence` on a CPU to reconstruct the [measurements](autoopt/runs/paired-requests/README.md). The six-seed comparison reuses 48 distinct timed pairs for 216 comparisons. The 35,712 requests describe timing variability within those pairs.
+
 ### A100 three-seed CUDA comparison
 
 On the original inputs, V13 reduced warm request time by **3.184×** relative to the original GPU programs, averaged geometrically across GEMM with bias and SiLU, CSR SpMV and scaled dot-product attention (SDPA). OpenTuner reached **2.111×** on the same comparison. GEMM improved by **2.205×, 2.325× and 1.988×** for search seeds 101, 202 and 303. These are A100 measurements. The wider `sm_70–sm_120` range describes device discovery and code targeting.
@@ -306,6 +318,8 @@ Run the release check in a fresh full clone before creating local run state. It 
 python3 -B tools/check_publication.py
 python3 -B tools/verify_multiseed.py
 python3 -B tools/verify_ablation.py
+python3 -B -m autoopt.v2.paired_evidence
+python3 -B -m autoopt.v2.check_timeslice
 python3 -B tools/release_check.py --history HEAD
 python3 -B -m autoopt.v2.check_gpu_targets
 python3 -B -m autoopt.v2.verify_gpu
@@ -321,7 +335,7 @@ python3 -B tools/extract_cuda.py --workload open_gemm_silu --method stream_evolv
 python3 -B tools/extract_cuda.py --workload open_spmv_csr --method vendor_refresh --output ../csr-refresh
 ```
 
-The archives include all selected sources. Some earlier intermediate Naive AI and Kernel-Only trials retain identifiers, checks and metrics only. The multiseed ledger records 228 model calls, 222 replies, five errors and one interrupted call without a final receipt.
+The V13 and V14 archives include all selected sources. Some earlier intermediate Naive AI and Kernel-Only trials retain identifiers, checks and metrics only. The multiseed ledger records 228 model calls, 222 replies, five errors and one interrupted call without a final receipt.
 
 For interactive tests install Chrome or Chromium and a recent Node.js with global WebSocket support. Set `CHROME_EXECUTABLE` when needed. Run `python3 -B -m autoopt.web.check_ui` and `python3 -B -m autoopt.web.check_platforms --browser`. Use `check_ui --capture-demo` through the same module to refresh the gallery.
 

@@ -3,11 +3,18 @@
 import gzip
 import io
 import json
+import sys
 import unittest
 import zipfile
 
 from extract_cuda import bundle
-from release_check import inspect_content
+from release_check import ROOT, inspect_content
+
+sys.path.insert(0, str(ROOT))
+try:
+    from autoopt.v2 import paired_evidence as paired
+finally:
+    sys.path.pop(0)
 
 
 class PublicationTests(unittest.TestCase):
@@ -75,6 +82,43 @@ class EvidenceTests(unittest.TestCase):
     def test_unmeasured_method_is_unavailable(self):
         with self.assertRaises(ValueError):
             bundle("open_gemm_silu", "naive_ai", 101, "extra")
+
+
+class PairedMeasurements(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = paired.load()
+        cls.results = paired.results()
+
+    def test_six_seed_grid(self):
+        data = self.results["six"]
+        self.assertEqual((data["pairs"], data["requests"]), (48, 35712))
+        self.assertEqual(data["elements"], 54059928)
+        for panel, expected in (("data", 1.034993), ("resize", 1.017840)):
+            treated = data["panels"][panel]["TH"]["combined"]
+            self.assertEqual(treated["same"], 13)
+            self.assertAlmostEqual(treated["gm"][0], expected, places=6)
+        self.assertFalse(any(data["stable"].values()))
+
+    def test_order_and_identity(self):
+        program = self.results["direct"]["fragments"]
+        self.assertEqual(program["same"], 6)
+        self.assertGreater(min(program["raw"]), 1.03)
+        self.assertLess(max(program["adjusted"]), 1.03)
+        shared = self.results["crossed"]["H20"]["GEMM"]
+        self.assertAlmostEqual(shared["joint"], 57.076, places=3)
+        self.assertAlmostEqual(shared["total"], 3.229, places=3)
+
+    def test_missing_or_malformed_evidence(self):
+        d = self.data
+        with self.assertRaises(ValueError):
+            paired.direct(d["direct"][1:])
+        with self.assertRaises(ValueError):
+            paired.aggregate({**d["six"], "pairs": d["six"]["pairs"][1:]})
+        with self.assertRaises(ValueError):
+            paired.crossed({**d["crossed"], "A100": d["crossed"]["A100"][:-1]})
+        with self.assertRaises(ValueError):
+            paired.order_blocks(d["six"]["pairs"][0]["samples"][:-1])
 
 
 if __name__ == "__main__":
