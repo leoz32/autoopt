@@ -11,22 +11,20 @@ A faster sparse kernel can lose its advantage when the caller sorts rows and res
 
 [Quickstart](#quickstart) · [GPU targets](#gpu-targets) · [Studio gallery](#web-studio) · [Paired CUDA measurements](#paired-cuda-measurements) · [Three-seed CUDA results](#a100-three-seed-cuda-comparison) · [Results](#recorded-experiments) · [Offline verification](#offline-verification)
 
-## AutoOpt in 45 seconds
+## Explore Web Studio in 39 seconds
 
-[![Preview of a CPU routing replay and recorded GPU comparisons in Web Studio](docs/demo/preview.gif)](https://github.com/leoz32/autoopt/blob/main/docs/demo/walkthrough.mp4)
+[![Preview of a transfer comparison in AutoOpt Studio](docs/demo/preview.webp)](https://cdn.jsdelivr.net/gh/leoz32/autoopt@8fc4036d343b4bfd3f8d6a5eac601509acf56e38/docs/demo/walkthrough.mp4)
 
-**[Open the full video](https://github.com/leoz32/autoopt/blob/main/docs/demo/walkthrough.mp4)** · [Download MP4](https://raw.githubusercontent.com/leoz32/autoopt/main/docs/demo/walkthrough.mp4) · [Follow the commands](#quickstart)
+**[Play the captioned MP4](https://cdn.jsdelivr.net/gh/leoz32/autoopt@8fc4036d343b4bfd3f8d6a5eac601509acf56e38/docs/demo/walkthrough.mp4)** · [Download the recording](https://raw.githubusercontent.com/leoz32/autoopt/main/docs/demo/walkthrough.mp4) · [Start Web Studio](#quickstart)
 
-| Time | Try it yourself |
+This continuous screen recording uses archived experiments. You can follow along without a GPU or a model account.
+
+| Time | What to do |
 | --- | --- |
-| 0:00 | Clone the project and inspect the OpenROAD routing contract. |
-| 0:05 | [Run a CPU replay](#replay-a-routing-workload-on-the-cpu) and check the ordered paths, costs and status. |
-| 0:12 | Read the L1 board. In this run the candidate took 266.3 ms versus 299.9 ms for the reference. |
-| 0:18 | Start Web Studio and open **GPU Targets & Matrix**. |
-| 0:28 | Filter by Ampere GDDR6X and softmax cross-entropy. Compare replay, cold search and conditioned transfer in both timing orders. |
-| 0:39 | Open **Search Trajectories** and compare the best screening score with the held-out result. |
-
-The silent walkthrough condenses a local CPU run and uses archived Studio results. The CPU example requires a C++17 compiler. Neither part needs a GPU or a model account.
+| 0:00 | Open **GPU Targets & Matrix**. Filter by **Ampere GDDR6X** and **Softmax cross-entropy**. |
+| 0:12 | Click **Compare** on the first transfer. Cold search leads in both timing orders. Scroll down to compare stream counts and pinned staging. |
+| 0:24 | Open **Search Trajectories**, select **Tiled GEMM** and follow the curve to the trials table. |
+| 0:33 | Click **Inspect trial** to read the proposal and check the measured counters. |
 
 ## Universal NVIDIA GPU Target Selector & Auto-Detection
 
