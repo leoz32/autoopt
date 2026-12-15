@@ -11,6 +11,23 @@ A faster sparse kernel can lose its advantage when the caller sorts rows and res
 
 [Quickstart](#quickstart) · [GPU targets](#gpu-targets) · [Studio gallery](#web-studio) · [Paired CUDA measurements](#paired-cuda-measurements) · [Three-seed CUDA results](#a100-three-seed-cuda-comparison) · [Results](#recorded-experiments) · [Offline verification](#offline-verification)
 
+## AutoOpt in 45 seconds
+
+[![Preview of a CPU routing replay and recorded GPU comparisons in Web Studio](docs/demo/preview.gif)](https://github.com/leoz32/autoopt/blob/main/docs/demo/walkthrough.mp4)
+
+**[Open the full video](https://github.com/leoz32/autoopt/blob/main/docs/demo/walkthrough.mp4)** · [Download MP4](https://raw.githubusercontent.com/leoz32/autoopt/main/docs/demo/walkthrough.mp4) · [Follow the commands](#quickstart)
+
+| Time | Try it yourself |
+| --- | --- |
+| 0:00 | Clone the project and inspect the OpenROAD routing contract. |
+| 0:05 | [Run a CPU replay](#replay-a-routing-workload-on-the-cpu) and check the ordered paths, costs and status. |
+| 0:12 | Read the L1 board. In this run the candidate took 266.3 ms versus 299.9 ms for the reference. |
+| 0:18 | Start Web Studio and open **GPU Targets & Matrix**. |
+| 0:28 | Filter by Ampere GDDR6X and softmax cross-entropy. Compare replay, cold search and conditioned transfer in both timing orders. |
+| 0:39 | Open **Search Trajectories** and compare the best screening score with the held-out result. |
+
+The silent walkthrough condenses a local CPU run and uses archived Studio results. The CPU example requires a C++17 compiler. Neither part needs a GPU or a model account.
+
 ## Universal NVIDIA GPU Target Selector & Auto-Detection
 
 Discover local or remote devices from Volta through Blackwell (`sm_70–sm_120`). Select a target in the browser, inspect its compiler plan and run a measured workload. On a CPU-only machine, explore the archived experiments and run the standalone routing replay.
@@ -50,8 +67,8 @@ Install a C++17 compiler. The bundled capture contains 28 routing snapshots and 
 
 ```sh
 python3 autoopt/intake.py openroad-drt
-python3 -m autoopt.cli step --task openroad-drt --study reviewer-routing --budget-s 30
-python3 -m autoopt.cli board --study reviewer-routing
+python3 -m autoopt.cli step --task openroad-drt --study demo-routing --budget-s 30
+python3 -m autoopt.cli board --study demo-routing
 ```
 
 Other built-in contracts are `cuda-cnn`, `cyclesim-cnn` and `openroad-flow`. Their archived evidence is included. Fresh executions need the matching model, simulator or physical-design inputs. The CLI also accepts the original IDs stored in historical ledgers.
