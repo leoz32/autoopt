@@ -329,7 +329,18 @@ def matrix(sessions):
         key = row["task"], row["platform"], row["planner"], row["policy"]
         if key in index:
             raise ValueError(f"Duplicate primary score for {key}")
-        index[key] = row["speedup"]
+        index[key] = row["speedup"] if row["eligible"] else None
+    from verify_matrix import verify
+
+    for row in verify(Path(__file__).with_name("policy_matrix.csv")):
+        key = row["task"], row["target"], row["model"], row["policy"]
+        value = float(row["l3"]) if row["status"] == "eligible" else None
+        if row["source"] == "original":
+            if key not in index or index[key] != value:
+                raise ValueError(f"Original measurement changed: {key}, {index.get(key)}, {value}")
+        elif key in index:
+            raise ValueError(f"Overlapping policy sessions: {key}")
+        index[key] = value
     f.text(36, 142, "Workload", 18, INK, True)
     f.text(232, 142, "Target", 18, INK, True)
     for i, model in enumerate(MODELS.values()):
@@ -359,7 +370,7 @@ def matrix(sessions):
             for k, policy in enumerate(POLICIES):
                 x = 388 + 196 * j + 62 * k
                 key = task, node, model, policy
-                value = index.get(key)
+                value = index[key]
                 label = (
                     f"{value:.3f}"
                     if value is not None
@@ -387,7 +398,7 @@ def matrix(sessions):
     f.text(
         36,
         958,
-        "Single restricts edits to one layer. A dash marks an unassigned comparison. NE indicates a search with no evaluable edit.",
+        "Single restricts edits to one layer. NE indicates an ineligible session. Evaluated baseline selections count as parity.",
         17,
         MUTED,
     )

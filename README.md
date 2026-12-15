@@ -179,7 +179,20 @@ The archive separates physical request latency, deterministic simulated cycles a
 | CycleSim · 16 simulated multiprocessors · 64 KiB SRAM each | Cycles per workload | [Policy matrix](docs/figures/f3.svg) | [Trajectories](docs/figures/f4.svg) |
 | OpenROAD detailed routing · CPU host | Replay and native process time | [Worker results](docs/figures/f8.svg) | [Protocol](autoopt/v2/EDA_CPU.md) |
 
-CUDA entries are geometric means of held-out synchronized request ratios. Of 144 primary sessions, 143 yielded scores. One GLM sparse search exhausted its budget without an evaluable edit. The Hopper allocation exposed 8,806 MiB. Its sparse result is sensitive to long requests. Luna Full scored 28.215× using the registered process medians and 3.433× when pooling arithmetic means across both orders. Memory labels describe the reference tier. Timers cannot isolate achieved memory bandwidth or cache behavior.
+The [policy matrix](tools/policy_matrix.csv) covers 276 six-decision sessions. Eligible scores cover 212 of 216 CUDA sessions, 38 of 48 simulator sessions and all 12 CPU routing sessions. The additional GLM and Qwen cohort contributes 81 eligible scores from 90 searches. NE is excluded. A measured search that retains its reference counts as parity.
+
+Run `python3 -B tools/verify_matrix.py` to reproduce the geometric means below. Each row matches all three policies on the same CUDA workload, target and model. React and Full can edit both host and kernel code. One keeps host settings fixed.
+
+| Model | Matched triples | ABBA React / One / Full | BAAB React / One / Full |
+| --- | ---: | --- | --- |
+| Luna | 18 | 2.129 / 1.513 / 2.204 | 2.421 / 1.444 / 2.358 |
+| Sol | 18 | 2.569 / 1.588 / 2.498 | 2.530 / 1.349 / 2.332 |
+| GLM | 16 | 1.945 / 1.261 / 2.022 | 2.159 / 1.252 / 1.974 |
+| Qwen | 17 | 2.413 / 1.393 / 2.223 | 2.409 / 1.236 / 2.605 |
+
+Across 69 triples, Full relative to One reaches 1.554× in ABBA and 1.751× in BAAB. Relative to React the ratios are 0.990× and 0.971×. Restricting the comparison to the 22 complete triples in the additional cohort gives 1.032× and 0.924× against React. These separate timing blocks do not establish a consistent advantage for Full over React.
+
+The Hopper allocation exposed 8,806 MiB. Its sparse result is sensitive to long requests. Luna Full scored 28.215× using the registered process medians and 3.433× when pooling arithmetic means across both orders. Memory labels describe the reference tier. Timers cannot isolate achieved memory bandwidth or cache behavior.
 
 ![Held-out results by workload, architecture tier, model and policy](docs/figures/f3.svg)
 
