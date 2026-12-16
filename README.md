@@ -11,7 +11,7 @@ A faster sparse kernel can lose its advantage when the caller sorts rows and res
 
 [Quickstart](#quickstart) · [GPU targets](#gpu-targets) · [Studio gallery](#web-studio) · [Paired CUDA measurements](#paired-cuda-measurements) · [Three-seed CUDA results](#a100-three-seed-cuda-comparison) · [Results](#recorded-experiments) · [Offline verification](#offline-verification)
 
-## Explore Web Studio in 39 seconds
+## Studio
 
 [![Preview of a transfer comparison in AutoOpt Studio](docs/demo/preview.webp)](https://cdn.jsdelivr.net/gh/leoz32/autoopt@8fc4036d343b4bfd3f8d6a5eac601509acf56e38/docs/demo/walkthrough.mp4)
 
