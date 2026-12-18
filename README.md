@@ -41,10 +41,10 @@ The archive's `README.md` maps each research question to its observation files a
 | Abstract, Table 1 | Request speedups over scalar CUDA | `original.json` | `original.py`, `verify.py` |
 | RQ1, Tables 2–3 | Kernel–host factorial and matched host paths | `factorial.json`, `deployment.json` | `verify.py` |
 | RQ1, external matrices | 1.441× → 1.009× against OpenTuner | `williams.json` | `williams.py`, `williams_score.py` |
-| RQ2, Table 4, Figures 3–4 | Template versus model-assisted search, parent comparisons | `paired.json`, `choices.json`, `guidance.json` | `robustness.py`, `contributions.py`, `selection.py` |
+| RQ2, Table 4, Figures 4–5 | Template versus model-assisted search, parent comparisons | `paired.json`, `choices.json`, `guidance.json` | `robustness.py`, `contributions.py`, `selection.py` |
 | RQ2, Table 5 | Six-seed replay of Template, Neutral and Guided | `six.json`, `common.json` | `cohorts.py`, `six_score.py`, `common_replay.py` |
-| RQ3, Figure 5 | H20 request distributions, median versus total time | `factorial.json`, `temporal.json` | `deployment_timing.py`, `timing_outcomes.py` |
-| RQ3, Figure 6 | Policy matrix across targets and models | this repository: `tools/policy_matrix.csv` | `python3 -B tools/verify_matrix.py` |
+| RQ3, Figure 6 | H20 request distributions, median versus total time | `factorial.json`, `temporal.json` | `deployment_timing.py`, `timing_outcomes.py` |
+| RQ3, Figure 7 | Policy matrix across targets and models | this repository: `tools/policy_matrix.csv` | `python3 -B tools/verify_matrix.py` |
 | RQ4 | Routing preparation, file order and batch width | `domains.json`, `order.json` | `cpu_control.py`, `routing_order.py`, `batch_width.py` |
 | RQ5 | CycleSim budget sweep | `domains.json` | `domains.py` |
 
