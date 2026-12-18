@@ -2,14 +2,74 @@
 
 [![Artifact verification](https://github.com/leoz32/autoopt/actions/workflows/ci.yml/badge.svg)](https://github.com/leoz32/autoopt/actions/workflows/ci.yml)
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-32658a)
-![NVIDIA Volta through Blackwell](https://img.shields.io/badge/NVIDIA-sm__70–sm__120-477619)
+![Measured on A100, RTX 3090 and H20](https://img.shields.io/badge/measured-A100%20%C2%B7%20RTX%203090%20%C2%B7%20H20-477619)
+![Targets sm_70 to sm_120](https://img.shields.io/badge/targets-sm__70–sm__120-6b7a3a)
 [![License](https://img.shields.io/badge/license-MIT-48566a)](LICENSE)
 
 AutoOpt searches for changes to GPU programs, simulated microarchitecture and host software. It uses profiles and previous experiments to choose **where to intervene** and **which measurement can justify adopting the change**.
 
 A faster sparse kernel can lose its advantage when the caller sorts rows and restores output order. A routing algorithm can win on query time and lose on process time. AutoOpt records both measurements, preserves failed predictions and evaluates the selected implementation on a reserved input.
 
-[Quickstart](#quickstart) · [GPU targets](#gpu-targets) · [Studio gallery](#web-studio) · [Paired CUDA measurements](#paired-cuda-measurements) · [Three-seed CUDA results](#a100-three-seed-cuda-comparison) · [Results](#recorded-experiments) · [Offline verification](#offline-verification)
+[Paper](#paper) · [Quickstart](#quickstart) · [GPU targets](#gpu-targets) · [Studio gallery](#web-studio) · [Paired CUDA measurements](#paired-cuda-measurements) · [Three-seed CUDA results](#a100-three-seed-cuda-comparison) · [Results](#recorded-experiments) · [Offline verification](#offline-verification) · [Earlier experiments](docs/HISTORY.md)
+
+## Paper
+
+**AutoOpt: Attributing GPU Speedups to Kernels, Host Code, and Model Edits.** Zhu Yifan, 2026.
+
+The paper asks which layer and which decision produced a measured GPU speedup. It replays selected kernels under a common host schedule, compares every model edit with its immediate parent, and retains every synchronized request.
+
+- **Host code explains most of the sparse advantage.** On the seven SuiteSparse Williams matrices, AutoOpt ran 1.441× as fast as OpenTuner. With the selected kernels kept and the host code matched, the ratio fell to 1.009×.
+- **Model edits rarely change the selected program.** With four of twelve decisions reserved for the model, guided edits changed 5 of 18 A100 selections, all in attention. Counting identical implementations as ties, guided search gave 1.035× over templates on new values and 1.018× on new shapes; a neutral prompt gave 1.005× and 1.002×.
+- **The timing metric can change the conclusion.** On a shared H20, the same GEMM requests gave 57.08× by median latency and 3.23× by total elapsed time.
+
+### Reproduce the paper's numbers
+
+The replication archive contains the observations, exact CUDA sources and scripts behind every table. It needs only the Python standard library, with no GPU, compiler, network or model account.
+
+```sh
+curl -LO https://github.com/leoz32/autoopt/releases/download/v1.0-paper/autoopt-replication.zip
+shasum -a 256 autoopt-replication.zip   # 8439361706f2fbc3aac947d9a25bcda03347a79e24d5d934c716b36e144d8048
+unzip autoopt-replication.zip -d autoopt-replication && cd autoopt-replication
+python3 -B verify.py              # recompute every ratio and check every digest (about 5 s)
+python3 -B report.py > tables.md  # the paper's tables as Markdown
+```
+
+The archive's `README.md` maps each research question to its observation files and reconstruction scripts. The commands under [Offline verification](#offline-verification) check the separate records stored in this repository.
+
+| Paper | What it reproduces | Archive files | Script |
+| --- | --- | --- | --- |
+| Abstract, Table 1 | Request speedups over scalar CUDA | `original.json` | `original.py`, `verify.py` |
+| RQ1, Tables 2–3 | Kernel–host factorial and matched host paths | `factorial.json`, `deployment.json` | `verify.py` |
+| RQ1, external matrices | 1.441× → 1.009× against OpenTuner | `williams.json` | `williams.py`, `williams_score.py` |
+| RQ2, Table 4, Figures 3–4 | Template versus model-assisted search, parent comparisons | `paired.json`, `choices.json`, `guidance.json` | `robustness.py`, `contributions.py`, `selection.py` |
+| RQ2, Table 5 | Six-seed replay of Template, Neutral and Guided | `six.json`, `common.json` | `cohorts.py`, `six_score.py`, `common_replay.py` |
+| RQ3, Figure 5 | H20 request distributions, median versus total time | `factorial.json`, `temporal.json` | `deployment_timing.py`, `timing_outcomes.py` |
+| RQ3, Figure 6 | Policy matrix across targets and models | this repository: `tools/policy_matrix.csv` | `python3 -B tools/verify_matrix.py` |
+| RQ4 | Routing preparation, file order and batch width | `domains.json`, `order.json` | `cpu_control.py`, `routing_order.py`, `batch_width.py` |
+| RQ5 | CycleSim budget sweep | `domains.json` | `domains.py` |
+
+### Names in the paper and in this repository
+
+| Paper | Repository and archives |
+| --- | --- |
+| AutoOpt (original search: 8 automatic + 4 model decisions) | V13, `stream_evolve` |
+| Coop. (5 automatic + 7 model decisions) | V12 cooperative, `cooperative_evolve` |
+| Template (matched slots, zero model calls) | V14 matched-slot control |
+| Independent, Structured, Fragments, Shared, Neutral, Guided | Follow-up policies in the replication archive |
+| Suites I, II, III | Original, second and third input suites |
+| Luna, Sol, GLM, Qwen | `gpt-6-luna`, `gpt-6.2-sol`, `glm-5.3`, `qwen4-max` |
+| React, One, Full | Policies in the [policy matrix](tools/policy_matrix.csv) |
+
+### Citation
+
+```bibtex
+@misc{zhu2026autoopt,
+  title        = {AutoOpt: Attributing {GPU} Speedups to Kernels, Host Code, and Model Edits},
+  author       = {Zhu, Yifan},
+  year         = {2026},
+  howpublished = {\url{https://github.com/leoz32/autoopt}}
+}
+```
 
 ## Studio
 
@@ -26,7 +86,7 @@ This continuous screen recording uses archived experiments. You can follow along
 | 0:24 | Open **Search Trajectories**, select **Tiled GEMM** and follow the curve to the trials table. |
 | 0:33 | Click **Inspect trial** to read the proposal and check the measured counters. |
 
-## Universal NVIDIA GPU Target Selector & Auto-Detection
+## System overview
 
 Discover local or remote devices from Volta through Blackwell (`sm_70–sm_120`). Select a target in the browser, inspect its compiler plan and run a measured workload. On a CPU-only machine, explore the archived experiments and run the standalone routing replay.
 
@@ -210,7 +270,7 @@ On four matched CycleSim workloads, Luna Full achieved 1.533×. Pooling history 
 
 ![CycleSim component ablations and matched model controls](docs/figures/f6.svg)
 
-### Multi-generation self-evolution & external anchors
+### Multi-generation self-evolution and external anchors
 
 Across 36 three-seed CycleSim evolution trajectories (`B = 6 → 12 → 18`) removing the negative-evidence static cost divisor in favor of boundary-aligned promotion, `AutoOpt-Evolve` triggers 6 zero-LLM-call online `2×2` cross-layer joins (including a `+453`-cycle super-additive LayerNorm join) and distills 32 positive and 38 refuted mechanism cards:
 
@@ -228,7 +288,7 @@ Across 36 three-seed CycleSim evolution trajectories (`B = 6 → 12 → 18`) rem
 
 ### Paired CUDA measurements
 
-**How much do model edits add?** A direct A100 comparison gives the model four of twelve decisions. Two attention edits beat their immediate parents by 1.12–1.17×. The template and model-assisted searches picked identical source in six of nine comparisons. The raw template-to-model time ratios were 1.0350× and 1.0444× in the two timing orders. Giving identical source a ratio of one reduced these to 1.0238× and 1.0227×.
+**How much do model edits add?** A direct A100 comparison gives the model four of twelve decisions. Two attention edits beat their immediate parents by 1.12–1.17×. The template and model-assisted searches picked identical source in six of nine comparisons. The raw template-to-model time ratios were 1.035× and 1.044× in the two timing orders. Giving identical source a ratio of one reduced these to 1.024× and 1.023×.
 
 **Does the advantage transfer?** We measured the selected programs from two three-seed cohorts on common fresh inputs. Neutral prompts specify the edit boundary. Guided prompts also suggest an algorithm, such as grouping attention updates. With identical compilation keys tied, Guided reached 1.035× relative to Template on new values and 1.018× on new sizes. Neutral reached 1.005× and 1.002×. No comparison cleared the 3% rule in both cohorts on both panels. The independently selected full-menu reference uses a different budget.
 
@@ -266,71 +326,6 @@ On the original inputs, V13 reduced warm request time by **3.184×** relative to
 **Library validation.** The cuBLAS controls include the SiLU epilogue or a separate softmax between two batched products. The original cuSPARSE wrapper failed all three changed-pattern checks, leaving 114 of 117 valid replay cells. Fixed structure with changed values passed. Rebuilding just the CSR descriptor on each call passed the full changed-pattern check on all three suites. Charging that work to the request gave ABBA / BAAB speedups of 1.039× / 1.026×, 0.975× / 0.994× and 1.267× / 0.977×. These post hoc results remain separate. A dash denotes an unmeasured comparison or an excluded invalid result. Library controls use their own host paths and give reference points for those implementations.
 
 [Three-seed summary](autoopt/runs/paper-v13-multiseed/v13_summary.json) · [Selections and raw arms](autoopt/runs/paper-v13-multiseed/v13_sessions.json.xz) · [Follow-up summary](autoopt/runs/paper-v14-ablation/v14_summary.json) · [Template and CSR observations](autoopt/runs/paper-v14-ablation/v14_sessions.json.xz)
-
-### Earlier single-seed CUDA and three-seed routing evaluation
-
-AutoOpt-Evolve V11 tests whether a transfer policy carries over to a larger request. V12 adds cooperative kernel proposals to the CUDA search. All model searches used the same Codex Luna route and a budget of 12 decisions over three generations. The earlier fixed-axis and profile-gated searches, Naive AI, Kernel-Only, OpenTuner and library controls were replayed from their exact selected sources. Each row measures a separately chosen implementation. This earlier CUDA comparison uses one search seed (101).
-
-V11 tests direct registration of stable caller buffers and charges a slot for that edit. V12 is a separate model-assisted search. Its five automatic slots use a kernel and host factorial and two additional block sizes from the same code generator available to OpenTuner. It uses no tuner scores. The other seven slots allow direct CUDA C++ edits. Both versions were frozen before the first replay. All slots count, including rejected code and automatic proposals.
-
-The reference and candidate run in ABBA order on a single device. Each arm reports the median of seven synchronized steady-state requests. The score averages the two adjacent reference-to-candidate ratios. Each request transfers all inputs and outputs. The first call, including any registration, is separate. The additional shapes use a different input seed. Reverse order (BAAB) and changed-input checks are available in the archive.
-
-| Method | GEMM + SiLU | CSR SpMV | SDPA | Geometric mean | BAAB GM | New shapes (ABBA) |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Naive AI | 1.200× | 1.048× * | 1.140× * | 1.128× | 1.061× | 1.088× |
-| Kernel-Only | 0.990× * | 1.158× | 1.346× | 1.155× | 1.042× | 1.239× |
-| Fixed axes | 0.996× * | 1.189× | 0.931× * | 1.033× | 1.116× | 1.054× |
-| Prior gated | 0.894× | 1.202× | 6.589× | 1.920× | 1.762× | 1.803× |
-| V11 transfer | 1.092× | 1.043× | 11.585× | 2.363× | 2.247× | 2.475× |
-| V12 cooperative | 1.242× | 1.333× | 11.514× | 2.672× | 2.797× | 2.541× |
-| OpenTuner 0.8.8 | 1.212× | 1.096× | 6.314× | 2.032× | 2.172× | 2.240× |
-| Library | 1.742× | 0.985× | 11.902× | 2.734× | 2.628× | 2.847× |
-
-A star marks the original reference program retained by validation. Its measured ratio can differ from one due to timing noise. GEMM uses cuBLAS with an activation epilogue, SpMV uses cuSPARSE and SDPA uses two batched cuBLAS products with explicit softmax. These controls use the original transfer path. With identical registered transfers on the new shapes, the geometric mean of OpenTuner latency divided by V11 latency is 1.146×. The same comparison with the library is 0.803×.
-
-In a post hoc extension, we repeated the shared-host experiment with the V12 kernel. Relative to that kernel, the ratios of OpenTuner and library latency to V12 latency were 1.188× and 0.791× (geometric means). The earlier SDPA experiment covers head dimension 64. The third suite above also tests dimension 96 for the listed methods.
-
-Routing uses a common packed capacity domain of 16, 32 and 64. V11 merges equivalent execution settings on the development data. V12 changes only the CUDA search and shares these routing measurements. Each entry gives speedup over CPU Dijkstra in the canonical tile order. Every arm checks status, length and the exact arc sequence for 59 queries over 12 files. Ten files reuse unweighted adjacency seen in development. The edge-weighted graphs differ. Permuting the same files tests sensitivity to order.
-
-| Method | 101 | 202 | 303 | Median | Geometric mean | Permuted GM |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Naive AI | 4.215× | 6.511× | 5.294× | 5.294× | 5.257× | 6.296× |
-| Kernel-Only | 3.875× | 3.764× | 3.776× | 3.776× | 3.805× | 3.813× |
-| Fixed axes | 8.093× | 5.522× | 4.856× | 5.522× | 6.009× | 5.638× |
-| Prior gated | 7.755× | 7.896× | 6.770× | 7.755× | 7.456× | 5.317× |
-| V11 transfer | 6.529× | 6.561× | 7.136× | 6.561× | 6.736× | 6.920× |
-
-The operational criterion requires a CUDA geometric mean at least 10% above Naive AI and at least equal to Kernel-Only and OpenTuner. Both routing summaries must exceed Naive AI and Kernel-Only by at least 10%. These are effect sizes. Three routing seeds do not establish statistical significance.
-
-Both V11 and V12 met the earlier joint criterion. On the original shapes V12 achieved 1.315× the geometric mean speedup of OpenTuner. On the additional shapes SDPA accounted for the advantage over OpenTuner. GEMM and SpMV were both slower. With the same registered transfers, the library remained faster overall.
-
-On routing, V11 reduced the geometric mean GPU wall time relative to Naive AI by a factor of 1.241. Seed 202 was effectively tied (34.015 vs 33.978 ms). The prior gated controller led on the canonical order, while V11 led after permutation. V11 and V12 share these routing results.
-
-The [summary](autoopt/runs/paper-v10-self-evolving/v10_summary.json) and [source and timing archive](autoopt/runs/paper-v10-self-evolving/v10_sessions.json.xz) store these runs under `matched_a100`. The verifier recomputes both orders, the held-out comparisons and the timing diagnostics from the archived observations. Submillisecond fields ending in `_ms` may use engineering notation and always denote milliseconds.
-
-![Matched A100 results with order and shape sensitivity](docs/figures/f10.svg)
-
-### Earlier experiments under mixed search conditions
-
-On an NVIDIA A100 (Ampere `sm_80`), each model search received 12 decisions over three generations on seed 101. The frozen driver measured synchronized L3 request latency against the original program. A separate paired CUPTI replay measured GPU kernel activity for each sealed model choice. The table reports request speedup in ABBA order.
-
-| L3 workload | Naive AI | Kernel-Only | AutoOpt-Evolve | OpenTuner | Vendor library |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| GEMM + bias + SiLU | 1.000× (baseline) | 1.484× | 1.075× | 1.274× | 1.627× (cuBLAS) |
-| CSR SpMV | 0.993× | 1.001× | 1.000× (baseline) | 1.108× | 0.998× (cuSPARSE) |
-| SDPA | 4.531× | 9.847× | 6.440× | 6.492× | 11.686× (cuBLAS + softmax) |
-
-OpenTuner 0.8.8 searched a finite configuration space on the same workloads with the same 12-decision budget. The vendor controls ran inside the same evaluator. The SDPA control uses two cuBLAS batched GEMMs and a stable softmax. These controls report CUDA event times. A baseline label denotes a sealed reference program after the L2 gate. The six-workload OpenTuner-style series above uses a separate typed evaluator.
-
-For detailed routing, each method was checked against CPU Dijkstra on all 12 held-out tiles. Each cell gives speedup over CPU / serial GPU. The model and legal packed batch sizes changed after seed 101, so the seeds represent two search conditions.
-
-| Seed | Model | Packed batch sizes | Naive AI | Kernel-Only | AutoOpt-Evolve |
-| ---: | --- | --- | ---: | ---: | ---: |
-| 101 | GLM Flash | 4, 8, 16, 32, 64 | 6.566× / 2.714× | 3.473× / 1.455× | 2.370× / 1.001× |
-| 202 | Codex Luna | 16, 32, 64 | 7.638× / 3.220× | 3.497× / 1.370× | 3.357× / 1.359× |
-| 303 | Codex Luna | 16, 32, 64 | 3.716× / 1.569× | 2.556× / 0.992× | 5.652× / 2.301× |
-
-On seed 101, the L1 log records maze API error `-1` for a packed candidate with capacity four on a five-query tile. The L1 champion reserved eight slots per tile, while the first L2 tile required nine. The L2 gate selected the serial configuration. The packed API returns `-1` when a tile exceeds that capacity, before workspace allocation. Later runs used packed capacities of 16, 32 or 64 for datasets with up to ten queries per tile. On the earlier `sm_86` routing run, AutoOpt-Evolve reached 12.685× over CPU and 2.361× over serial GPU. [Aggregated measurements](autoopt/runs/paper-v10-self-evolving/v10_summary.json) · [Compressed session records](autoopt/runs/paper-v10-self-evolving/v10_sessions.json.xz)
 
 ### Does a local gain survive integration?
 

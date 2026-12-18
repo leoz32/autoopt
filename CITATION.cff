@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use AutoOpt or its recorded measurements, please cite the paper below."
+title: "AutoOpt"
+type: software
+license: MIT
+repository-code: "https://github.com/leoz32/autoopt"
+authors:
+  - family-names: Zhu
+    given-names: Yifan
+    affiliation: "School of Engineering Science, University of Chinese Academy of Sciences"
+keywords:
+  - GPU performance
+  - autotuning
+  - LLM code generation
+  - benchmarking methodology
+  - speedup attribution
+preferred-citation:
+  type: unpublished
+  title: "AutoOpt: Attributing GPU Speedups to Kernels, Host Code, and Model Edits"
+  authors:
+    - family-names: Zhu
+      given-names: Yifan
+      affiliation: "School of Engineering Science, University of Chinese Academy of Sciences"
+  year: 2026
+  url: "https://github.com/leoz32/autoopt"
